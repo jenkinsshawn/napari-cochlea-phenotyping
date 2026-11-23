@@ -94,10 +94,19 @@ if "CLICK_OUTLINES" not in _given:   # the outlines the saved clicks name cells 
 if "MODELS" not in _given: MODELS = os.path.join(DATA_ROOT, "models")            # trained classifiers
 if "PUBLIC" not in _given: PUBLIC = os.path.join(DATA_ROOT, "public")            # public data (VASCilia)
 if "RESULTS" not in _given:
-    RESULTS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results_" + OFFICIAL_RUN) \
-        if not _override else os.path.join(DATA_ROOT, "results")
+    # project layout: <project>\harp\stereocilia\scripts and <project>\04_analysis\02_hair_cell_phenotypes_smad3_beta_catenin\results
+    _project = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+    _project_results = os.path.join(_project, "04_analysis", "02_hair_cell_phenotypes_smad3_beta_catenin", "results")
+    if _override:
+        RESULTS = os.path.join(DATA_ROOT, "results")
+    elif os.path.isdir(_project_results):
+        RESULTS = _project_results
+    else:
+        RESULTS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results_" + OFFICIAL_RUN)
 if "FIGURES" not in _given:   # figures go inside the results folder
     FIGURES = os.path.join(RESULTS, "figures")
+if "TUNING" not in _given:    # method-development tables made from the hand clicks
+    TUNING = os.path.join(RESULTS, "tuning")
 
 
 def mouse_of(field):
@@ -188,7 +197,7 @@ def stains_for(field, filters):
 
 
 # The plugin package holds the shared step code (one copy for the scripts and the napari plugin). Use the installed
-# package if there is one, otherwise the copy beside the scripts (Projects\confocal-phenotyping\napari-cochlea-phenotyping).
+# package if there is one, otherwise the copy beside the scripts (Projects\02_webber_lab\02_confocal\harp\napari-cochlea-phenotyping).
 import sys as _sys
 try:
     import napari_cochlea_phenotyping as _ncp  # noqa: F401

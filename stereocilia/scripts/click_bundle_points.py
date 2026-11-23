@@ -517,7 +517,7 @@ def reference(answers=None, out_name="bundle_points_reference.csv"):
         rows.append(rec)
     d = pd.DataFrame(rows)
     d["repeat"] = d["repeat"].astype(str).str.strip().str.lower().isin(["true", "1"])     # robust to how the csv stored it
-    out = os.path.join(PROJ, "results", "tuning"); os.makedirs(out, exist_ok=True)
+    out = os.path.join(S.TUNING); os.makedirs(out, exist_ok=True)
     d.to_csv(os.path.join(out, out_name), index=False)
     first = d[~d["repeat"]]
     print(f"answered {len(d)} ({len(first)} first readings): " + ", ".join(f"{k} {v}" for k, v in first.answer.value_counts().items()))
@@ -545,13 +545,13 @@ def axis_reference(answers=None, out_name="bundle_axis_reference.csv"):
         rows.append(rec)
     d = pd.DataFrame(rows)
     d["repeat"] = d["repeat"].astype(str).str.strip().str.lower().isin(["true", "1"])
-    shape = os.path.join(PROJ, "results", "tuning", "bundle_points_reference.csv")
+    shape = os.path.join(S.TUNING, "bundle_points_reference.csv")
     first = d[~d["repeat"]]
     if os.path.exists(shape):
         sh = pd.read_csv(shape); sh = sh[~sh["repeat"].astype(str).str.lower().eq("true")][["field", "cell", "answer", "direction_deg"]]
         first = first.merge(sh.rename(columns={"answer": "shape_answer", "direction_deg": "shape_direction_deg"}), on=["field", "cell"], how="left")
         first["facing_minus_shape_deg"] = (first.facing_deg - first.shape_direction_deg + 180) % 360 - 180
-    out = os.path.join(PROJ, "results", "tuning"); os.makedirs(out, exist_ok=True)
+    out = os.path.join(S.TUNING); os.makedirs(out, exist_ok=True)
     first["facing_toward_bend_deg"] = (first["facing_deg"] + 360) % 360 - 180      # same convention as the shape direction
     first.to_csv(os.path.join(out, out_name), index=False)
     print(f"answered {len(d)} ({len(first)} first readings): " + ", ".join(f"{k} {v}" for k, v in first.answer.value_counts().items()))

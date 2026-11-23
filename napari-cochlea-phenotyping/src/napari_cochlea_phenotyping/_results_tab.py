@@ -75,6 +75,10 @@ class ResultsTab(QWidget):
         self.redo_btn = QPushButton("Redo statistics with a genotype table...")
         self.redo_btn.setToolTip("Recompute every group test of this run from a table with columns mouse, group, without measuring again")
         self.redo_btn.clicked.connect(lambda: self.redo_statistics()); lay.addWidget(self.redo_btn)
+        self.import_btn = QPushButton("Import outlines from another tool...")
+        self.import_btn.setToolTip("Spatial statistics and group tests for hair cells from another tool: a cell table "
+                                   "(field, cell, x, y, row) or a folder of label images")
+        self.import_btn.clicked.connect(lambda: self.import_outlines()); lay.addWidget(self.import_btn)
         self._proc = None
 
     @staticmethod
@@ -246,6 +250,54 @@ class ResultsTab(QWidget):
         self.status.setText(f"Redoing the statistics with {what}{left}; this takes a few minutes...")
         self._proc.start(argv[0], argv[1:])
         return argv
+
+    def import_outlines(self, source: str = "", out_folder: str = "", pixel_um: float = 0.0, groups_csv: str = "",
+                        rows_csv: str = ""):
+        """Run import_outlines.py on a cell table or a folder of label images from another tool."""
+        from ._run import import_outlines_command
+        if not source:
+            kind, ok = QInputDialog.getItem(self, "Import outlines", "Hair cells from:", ["Cell table (CSV)", "Folder of label images"], 0, False)
+            if not ok: return None
+            if kind.startswith("Cell"):
+                source, _ = QFileDialog.getOpenFileName(self, "Cell table (columns field, cell, x, y, row)", "", "Tables (*.csv)")
+            else:
+                source = QFileDialog.getExistingDirectory(self, "Folder of label images (one per field)", "")
+                if source and not rows_csv:
+                    rows_csv, _ = QFileDialog.getOpenFileName(self, "Row of each cell (columns field, cell, row)", source, "Tables (*.csv)")
+            if not source: return None
+        if not pixel_um:
+            pixel_um, ok = QInputDialog.getDouble(self, "Pixel size", "Pixel size (um):", 0.108, 0.001, 10.0, 4)
+            if not ok: return None
+        if not groups_csv:
+            groups_csv, _ = QFileDialog.getOpenFileName(self, "Genotype table (columns mouse, group); cancel to skip the group tests",
+                                                        os.path.dirname(source), "Tables (*.csv)")
+        if not out_folder:
+            out_folder = QFileDialog.getExistingDirectory(self, "Folder for the results", os.path.dirname(source))
+            if not out_folder: return None
+        try:
+            argv, env = import_outlines_command(source, out_folder, pixel_um, groups_csv or "", rows_csv=rows_csv or "")
+        except (FileNotFoundError, ValueError) as e:
+            self.status.setText(f"<span style='color:{WARN}'>{e}</span>"); return None
+        pe = QProcessEnvironment()
+        for k, v in env.items(): pe.insert(k, v)
+        self._proc = QProcess(self); self._proc.setProcessEnvironment(pe); self._proc.setProcessChannelMode(QProcess.MergedChannels)
+        self._proc.setWorkingDirectory(os.path.dirname(argv[1]))
+        self._proc.finished.connect(lambda code, _status: self._import_done(code, out_folder))
+        self.import_btn.setEnabled(False)
+        self.status.setText("Spatial statistics of the imported hair cells; this takes a few minutes...")
+        self._proc.start(argv[0], argv[1:])
+        return argv
+
+    def _import_done(self, code: int, folder: str):
+        out = bytes(self._proc.readAll()).decode("utf-8", "replace") if self._proc is not None else ""
+        os.makedirs(folder, exist_ok=True)
+        with open(os.path.join(folder, "import_outlines_log.txt"), "w", encoding="utf-8") as fh: fh.write(out)
+        self.import_btn.setEnabled(True)
+        if code == 0:
+            last = [l for l in out.splitlines() if l.strip()][-1:] or [""]
+            self.status.setText(f"Imported: {last[0]}<br>Tables: spatial\\ and group_tests.csv in {folder}")
+        else:
+            self.status.setText(f"<span style='color:{WARN}'>The import stopped with an error; see import_outlines_log.txt in {folder}.</span>")
 
     def _redo_done(self, code: int, folder: str):
         out = bytes(self._proc.readAll()).decode("utf-8", "replace") if self._proc is not None else ""

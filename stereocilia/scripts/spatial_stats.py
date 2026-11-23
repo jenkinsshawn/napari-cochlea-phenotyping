@@ -7,11 +7,12 @@ into one cell. Only inner and outer hair cells are used (rows IHC, OHC1, OHC2, O
 
 Per field it computes
   Spacing and packing
-    spacing to the next cell along each row (um), its coefficient of variation, the regularity
+    spacing to the next cell along each row (um, the step between consecutive cells along the local row direction), its coefficient of variation, the regularity
     index (mean spacing / its standard deviation), gaps (spacing > 1.5 x local median: likely
     missing cells, with the number missing) and doubles (spacing < 0.5 x local median), distance
     between rows, stagger of second-row and third-row outer hair cells against the row next to
-    them (fraction of the spacing), number of neighbors on the neighbor network (Delaunay
+    them (offset from the nearest cell of that row as a fraction of the spacing: 0 aligned, 0.5
+    halfway), number of neighbors on the neighbor network (Delaunay
     triangulation of cell centers, edges longer than 2.5 x the median removed), and the share
     of interior outer hair cells with 6 neighbors.
   Orientation
@@ -21,8 +22,9 @@ Per field it computes
     share pointing inward, drift along the row (degrees per 100 um, circular-linear fit).
     Per cell: deviation from the row mean and local misorientation (deviation against the
     circular mean of neighbors' deviations). Orientation correlation with distance (correlation
-    of deviations between pairs of cells in 4 um distance bins) and the correlation length (first
-    distance where it falls below 0). Inner hair cells: direction not assessed.
+    of deviations between pairs of cells in 4 um distance bins). Inner hair cells: direction not
+    assessed. The correlation of every measure with distance, along and across the rows, and the
+    fitted correlation range are in spatial_covariance.py.
     Bundle axis (all rows): angle of the line joining the bundle's two arm ends, as an axis
     (axial statistics). It depends on the bundle outline, which in several fields covers the
     flat top of the cell rather than the V, so it is kept as a shape measure and not used for flags.
@@ -30,7 +32,14 @@ Per field it computes
     flags: misoriented (notch direction more than 45 degrees from the row mean), doubtful bundle shape, no bundle
     found, next to a gap; join counts (pairs of flagged neighbors) against 10,000 shuffles of
     each flag among cells of the same row in the field, given as an observed/expected ratio and
-    a one-sided P value; runs of flagged cells along each row against the same shuffles.
+    a one-sided P value; runs of flagged cells along each row against the same shuffles. Flags
+    next to gaps: share of misoriented, doubtful and missing bundles that sit next to a gap, against
+    the same shuffles.
+  Clustering of gaps
+    along a row: neighboring intervals that are both gaps; across the rows: gaps within one
+    spacing of a gap in the next row (inner hair cells and first row, first and second, second and
+    third); each against 2,000 shuffles of which intervals are gaps within each row, as an
+    observed/expected ratio and a one-sided P value.
   Hot spots
     local Moran's I of bundle span, V angle, height and local misorientation on the neighbor
     network (row-standardized), with 999 conditional shuffles per cell; P values adjusted by
@@ -71,6 +80,7 @@ PAINT = os.path.join(S.WORK, 'paint_stacks')
 CLEAR_V_UM = 0.5          # bundles bulging at least this far to one side of their chord have a readable direction
 N_SHUFFLE = 10000
 N_LOCAL = 999
+N_GAP_SHUFFLE = 2000
 RNG = np.random.default_rng(20261106)
 
 
@@ -82,9 +92,12 @@ def smooth_row_frame(t):
     away on the outer side of a joint all land on the joint, so outer hair cells got identical
     positions along the row. Signs and origin follow the types files (along increases the same
     way, across is positive toward the outer side, 0 at the first inner hair cell)."""
-    ih = t[t.row == "IHC"]
-    if len(ih) < 4:
+    ref = (t.row == "IHC").values
+    if ref.sum() < 4: ref = (t.row == "OHC1").values          # imported data without inner hair cells
+    if ref.sum() < 4: ref = np.ones(len(t), bool)
+    if ref.sum() < 4:
         return t
+    ih = t[ref]
     P = ih[["x", "y"]].values.astype(float); mu = P.mean(0); vt = np.linalg.svd(P - mu)[2]
     u_, v_ = (P - mu) @ vt[0], (P - mu) @ vt[1]
     coef = np.polyfit(u_, v_, 2)
@@ -98,7 +111,7 @@ def smooth_row_frame(t):
     along = arc[k] * PX; across = d * sgn * PX
     if np.corrcoef(along, t.along_um.fillna(0))[0, 1] < 0: along = -along
     if np.corrcoef(across, t.across_um.fillna(0))[0, 1] < 0: across = -across
-    t = t.copy(); t["along_um"] = along - along[(t.row == "IHC").values].min(); t["across_um"] = across
+    t = t.copy(); t["along_um"] = along - along[ref].min(); t["across_um"] = across
     # unit vectors along and across the row at each cell, in image x, y: tangent of the fitted curve at the
     # cell's nearest curve point (along increases with along_um; across points to increasing across_um)
     slope = np.polyval(np.polyder(coef), s[k]); tang = np.c_[np.ones_like(slope), slope]
@@ -128,7 +141,8 @@ def load_field(field):
     t["unit"] = np.where(t.row == "IHC", "I" + t.inner_cell_id.astype(str), "C" + t.cell.astype(str))
     g = t.groupby("unit")
     cells = g.agg(row=("row", "first"), cell=("cell", "min"), x=("x", "mean"), y=("y", "mean"),
-                  along_um=("along_um", "mean"), across_um=("across_um", "mean"), area_um2=("area_um2", "sum")).reset_index()
+                  along_um=("along_um", "mean"), across_um=("across_um", "mean"), area_um2=("area_um2", "sum"),
+                  along_dx=("along_dx", "mean"), along_dy=("along_dy", "mean")).reset_index()
     bpath = os.path.join(BUNDLES, field + "_bundles.csv")
     if os.path.exists(bpath):
         b = pd.read_csv(bpath)
@@ -266,7 +280,14 @@ def spacing(c):
     for r in ROWS:
         s = c[c.row == r].sort_values("along_um")
         if len(s) < 4: continue
-        d = np.diff(s.along_um.values)
+        # step between consecutive cells projected on the local row direction (the along coordinate is arc length on
+        # the inner hair cell curve, which stretches the outer rows where the organ bends)
+        if {"along_dx", "along_dy"} <= set(s.columns) and s.along_dx.notna().all():
+            tx = (s.along_dx.values[:-1] + s.along_dx.values[1:]) / 2; ty = (s.along_dy.values[:-1] + s.along_dy.values[1:]) / 2
+            nrm = np.hypot(tx, ty); tx, ty = tx / nrm, ty / nrm
+            d = np.abs(np.diff(s.x.values.astype(float)) * tx + np.diff(s.y.values.astype(float)) * ty) * PX
+        else:
+            d = np.diff(s.along_um.values)
         loc = pd.Series(d).rolling(5, center=True, min_periods=2).median().values
         loc = np.where(loc > 1.0, loc, np.nan)                               # under 1 um is not a usable spacing
         gap = d > 1.5 * loc; dbl = d < 0.5 * loc
@@ -291,7 +312,8 @@ def stagger(c, sp):
         k = np.searchsorted(b, a); k = np.clip(k, 1, len(b) - 1)
         prev = b[k - 1]; off = (a - prev) / s
         ok = (off >= 0) & (off <= 1.5)
-        out[f"stagger_{r}_vs_{ref}"] = float(np.median(off[ok] % 1)) if ok.any() else np.nan
+        fr = off[ok] % 1; fr = np.minimum(fr, 1 - fr)          # offset from the nearest cell: 0 aligned, 0.5 halfway
+        out[f"stagger_{r}_vs_{ref}"] = float(np.median(fr)) if ok.any() else np.nan
     return out
 
 
@@ -370,6 +392,51 @@ def join_count(flag, groups, E, valid):
                 ratio=obs / null.mean() if null.mean() > 0 else np.nan, p=float(((null >= obs).sum() + 1) / (N_SHUFFLE + 1)))
 
 
+def gap_clustering(c, sp):
+    """Do gaps in the rows bunch together? Along a row: pairs of neighboring intervals that are both gaps. Across the
+    rows: gaps in one row within one spacing (along) of a gap in the next row. P values from shuffling which
+    intervals are gaps within each row."""
+    iv = {}
+    for r in ROWS:
+        s = c[c.row == r].sort_values("along_um")
+        if len(s) < 4: continue
+        a = s.along_um.values
+        iv[r] = ((a[:-1] + a[1:]) / 2, s.gap_next.values[:-1].astype(bool))
+    spc = sp.set_index("row").spacing_median_um if len(sp) else pd.Series(dtype=float)
+    pairs = [(a, b) for a, b in zip(ROWS[:-1], ROWS[1:]) if a in iv and b in iv]
+
+    def stats(g):
+        along = sum(int((g[r][1:] & g[r][:-1]).sum()) for r in g)
+        across = 0
+        for a, b in pairs:
+            ma, mb = iv[a][0][g[a]], iv[b][0][g[b]]
+            if len(ma) and len(mb):
+                across += int((np.abs(ma[:, None] - mb[None, :]) < np.nanmean([spc.get(a, np.nan), spc.get(b, np.nan)])).sum())
+        return along, across
+    obs_g = {r: v[1] for r, v in iv.items()}
+    gaps = sum(int(v.sum()) for v in obs_g.values())
+    out = dict(gaps_total=gaps)
+    if gaps < 2:
+        return dict(out, gap_joins_along=np.nan, gap_joins_along_expected=np.nan, gap_joins_along_ratio=np.nan, gap_joins_along_p=np.nan,
+                    gap_pairs_across=np.nan, gap_pairs_across_expected=np.nan, gap_pairs_across_ratio=np.nan, gap_pairs_across_p=np.nan)
+    o_al, o_ac = stats(obs_g)
+    null = np.array([stats({r: v[RNG.permutation(len(v))] for r, v in obs_g.items()}) for _ in range(N_GAP_SHUFFLE)])
+    for k, (name, obs) in enumerate((("gap_joins_along", o_al), ("gap_pairs_across", o_ac))):
+        e = null[:, k].mean()
+        out.update({name: obs, f"{name}_expected": float(e), f"{name}_ratio": obs / e if e > 0 else np.nan,
+                    f"{name}_p": float(((null[:, k] >= obs).sum() + 1) / (N_GAP_SHUFFLE + 1))})
+    return out
+
+
+def flag_next_to_gap(c, flag):
+    """Share of flagged cells that sit next to a gap, against shuffling the flags within rows."""
+    g = c.flag_next_to_gap.values.astype(bool); f = c[flag].values.astype(bool)
+    if f.sum() < 2 or g.sum() == 0: return dict(observed=np.nan, expected=np.nan, ratio=np.nan, p=np.nan)
+    obs = int((f & g).sum()); sh = shuffles(f, c.row.to_numpy(dtype=str), N_SHUFFLE); null = (sh & g).sum(1)
+    return dict(observed=obs, expected=float(null.mean()), ratio=obs / null.mean() if null.mean() > 0 else np.nan,
+                p=float(((null >= obs).sum() + 1) / (N_SHUFFLE + 1)))
+
+
 def runs_along(c, flag, valid):
     """Number of runs of flagged cells along each row (fewer runs than expected = flags bunched)."""
     orders = [c[(c.row == r) & valid].sort_values("along_um").index.values for r in ROWS]
@@ -412,8 +479,12 @@ def bh(p):
 
 
 # ---------------- per field ----------------
-def run_field(field):
-    c = load_field(field)
+def run_field(field, c=None, draw=True):
+    """Spatial statistics of one field. c: cells table of another tool (import_outlines.py); default: Harp's own
+    outlines and bundles for the field."""
+    c = load_field(field) if c is None else c.reset_index(drop=True)
+    for col in ("notch_deg", "axis_deg", "shape_check"):
+        if col not in c: c[col] = np.nan
     if len(c) < 10:
         return None, None, None
     nb, hull = neighbor_graph(c)
@@ -450,6 +521,9 @@ def run_field(field):
         ru = runs_along(c, c[flag].values.astype(bool), valid)
         for k, v in jc.items(): rec[f"{flag}_{k}"] = v
         rec[f"{flag}_runs"] = ru["runs"]; rec[f"{flag}_expected_runs"] = ru["expected_runs"]; rec[f"{flag}_runs_p"] = ru["p"]
+    rec.update(gap_clustering(c, sp))
+    for flag in ("flag_misoriented", "flag_shape", "flag_no_bundle"):
+        for k, v in flag_next_to_gap(c, flag).items(): rec[f"{flag}_next_to_gap_{k}"] = v
     for meas in ("span_um", "v_angle_deg", "height_median_um", "local_misorient_deg"):
         if meas not in c: continue
         lm = local_moran(c[meas].values.astype(float), nb)
@@ -460,7 +534,7 @@ def run_field(field):
         c[f"hotspot_{meas}"] = np.where(hi, "high cluster", np.where(lo, "low cluster", ""))
         rec[f"hotspot_{meas}_high_cells"] = int(hi.sum()); rec[f"hotspot_{meas}_low_cells"] = int(lo.sum())
     cg.insert(0, "field", field)
-    picture(c, nb, field)
+    if draw: picture(c, nb, field)
     return c, rec, cg
 
 
@@ -493,7 +567,7 @@ def picture(c, nb, field):
                 h = c.hotspot_span_um == "high cluster"; l = c.hotspot_span_um == "low cluster"
                 ax.scatter(c.along_um[h], c.across_um[h], s=300, facecolors="none", edgecolors="black", lw=2, zorder=4, label="cluster of wide bundles")
                 ax.scatter(c.along_um[l], c.across_um[l], s=300, facecolors="none", edgecolors="black", lw=2, ls="--", zorder=4, label="cluster of narrow bundles")
-            ax.legend(loc="upper right", fontsize=8, ncol=3)
+            ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1.0), fontsize=8, frameon=False)
             ax.set_title("Rows (color) and flagged cells")
         ax.set_xlabel("Distance along the row (um)"); ax.set_ylabel("Distance across (um)"); ax.set_aspect("equal")
     fig.suptitle(field); fig.tight_layout()

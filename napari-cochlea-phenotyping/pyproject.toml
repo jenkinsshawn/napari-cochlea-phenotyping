@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "napari-cochlea-phenotyping"
-version = "0.1.0"
+version = "0.2.0"
 description = "Measure hair cells, stereocilia bundles and nuclei in confocal images of the cochlea, step by step in napari"
 readme = "README.md"
 license = {text = "BSD-3-Clause"}

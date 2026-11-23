@@ -112,7 +112,8 @@ def validate(path=None):
     out = pd.DataFrame(rows)
     for c in ["tip", "base", "height", "length"]: out["err_" + c] = out[c + "_um"] - out["true_" + c]
     out["err_lean"] = out.lean_deg - out.true_lean
-    path = path or os.path.join(os.path.dirname(HERE), "results", "tuning", "ihc_stereocilia_synthetic_validation.csv")
+    import pipeline_settings as S
+    path = path or os.path.join(S.TUNING, "ihc_stereocilia_synthetic_validation.csv")
     out.to_csv(path, index=False); return out
 
 

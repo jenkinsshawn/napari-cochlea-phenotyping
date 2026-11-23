@@ -1,7 +1,7 @@
 r"""Run step: the validated measurement pipeline on a confirmed dataset, in a separate process.
 
 The pipeline is the folder of step scripts (run_pipeline.py and the scripts it calls). It is found from the environment
-variable COCHLEA_PIPELINE_SCRIPTS, else beside the plugin source (Projects\confocal-phenotyping\stereocilia\scripts).
+variable COCHLEA_PIPELINE_SCRIPTS, else beside the plugin source (Projects\02_webber_lab\02_confocal\harp\stereocilia\scripts).
 A run writes a settings copy into the results folder that names the dataset_settings.json the user confirmed, the image
 folder, a work folder, the results folder, an annotations folder for this dataset's hand references (empty at first)
 and the trained models, then runs run_pipeline.py with it. Trained models are applied, never retrained, by a run.
@@ -179,6 +179,37 @@ def redo_statistics_command(results_folder: str, groups_csv: str = "", control: 
     run_copy = os.path.join(results_folder, SETTINGS_COPY)
     if os.path.exists(run_copy):
         env["CONFOCAL_SETTINGS"] = run_copy
+    return argv, env
+
+
+def import_outlines_command(source: str, out_folder: str, pixel_um: float, groups_csv: str = "", control: str = "",
+                            rows_csv: str = "", scripts_folder: Optional[str] = None, python: Optional[str] = None):
+    """Command and environment that run the spatial statistics and group tests on hair cells from another tool:
+    source is a cell table (.csv: field, cell, x, y, row) or a folder of label images (then rows_csv gives field,
+    cell, row). Returns (argv, env) or raises FileNotFoundError / ValueError."""
+    import sys
+    sc = scripts_folder or find_scripts_folder()
+    if not sc or not os.path.exists(os.path.join(sc, "import_outlines.py")):
+        raise FileNotFoundError(f"pipeline scripts not found; set {SCRIPTS_ENV}")
+    if not os.path.exists(source):
+        raise FileNotFoundError(source)
+    if not pixel_um > 0:
+        raise ValueError("pixel size must be above 0")
+    argv = [python or sys.executable, os.path.join(sc, "import_outlines.py")]
+    if os.path.isdir(source):
+        if not rows_csv or not os.path.exists(rows_csv):
+            raise FileNotFoundError("label images need a table with columns field, cell, row")
+        argv += ["--labels", source, "--rows", rows_csv]
+    else:
+        argv += ["--table", source]
+    argv += ["--pixel-um", f"{pixel_um:g}", "--out", out_folder]
+    if groups_csv:
+        if not os.path.exists(groups_csv): raise FileNotFoundError(groups_csv)
+        argv += ["--groups", groups_csv]
+    if control:
+        argv += ["--control", control]
+    env = dict(os.environ); env["PYTHONPATH"] = ""
+    env.setdefault("JOBLIB_MULTIPROCESSING", "0")
     return argv, env
 
 

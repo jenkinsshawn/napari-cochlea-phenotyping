@@ -36,6 +36,7 @@ Run (imaging env, scripts folder):  python phenotype_statistics.py
 import os, sys, glob, re, json, math, argparse, warnings
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pipeline_settings as S
+from cochlear_place import place_of_fields, adult_equivalent_khz
 import hair_cell_rows_classify as hrc
 from itertools import combinations
 import numpy as np, pandas as pd
@@ -133,6 +134,8 @@ def field_info(groups_csv=None):
         g = pd.read_csv(groups_csv); g = dict(zip(g.iloc[:, 0].astype(str).str.strip(), g.iloc[:, 1].astype(str).str.strip()))
         ft["group"] = ft.mouse.astype(str).map(g).where(lambda v: v.notna() & (v != "") & (v != "nan"))
     ft["damaged"] = ft.damaged.fillna(False).astype(bool)
+    ft["place_pct_from_apex"] = place_of_fields(ft.index, ft.turn, R)
+    ft["adult_equivalent_khz"] = adult_equivalent_khz(ft.place_pct_from_apex)
     return ft
 
 
@@ -146,7 +149,8 @@ def field_index(FT):
     for f in S.raw_fields():
         r = dict(field=f, mouse=S.mouse_of(f), stain_panel=panel.get(f, ""), measured=f in FT.index)
         if f in FT.index:
-            r.update(group=FT.group.get(f), turn=FT.turn.get(f), flagged=bool(FT.damaged.get(f)))
+            r.update(group=FT.group.get(f), turn=FT.turn.get(f), place_pct_from_apex=FT.place_pct_from_apex.get(f),
+                     adult_equivalent_khz=FT.adult_equivalent_khz.get(f), flagged=bool(FT.damaged.get(f)))
         reason = excl.get(f, "")
         r["flag_reason"] = reason if not reason.startswith("not measured") else ""
         r["not_measured_reason"] = reason if reason.startswith("not measured") else ("" if r["measured"] else "no measurement output")
@@ -295,11 +299,24 @@ def long_table(FT, drop_share=0.0, adjust=False):
                 if cols: add(FS[["field"] + cols].assign(cell_type=rw).rename(columns={c: c[len(rw) + 1:] for c in cols}), "cell_type", "spatial: " + fam, [c[len(rw) + 1:] for c in cols])
         allf = FS.assign(cell_type="all")
         add(allf, "cell_type", "spatial: spacing and packing", [c for c in ["row_distance_IHC_OHC1_um", "row_distance_OHC1_OHC2_um", "row_distance_OHC2_OHC3_um",
-            "stagger_OHC2_vs_OHC1", "stagger_OHC3_vs_OHC2", "ohc_interior_share_6_neighbors"] if c in FS])
+            "stagger_OHC2_vs_OHC1", "stagger_OHC3_vs_OHC2", "ohc_interior_share_6_neighbors",
+            "gap_joins_along_ratio", "gap_pairs_across_ratio"] if c in FS])
         allf = pd.concat([allf.copy(), pd.DataFrame({f"flag_{fl}_share": FS[f"flag_{fl}_flagged"] / FS.hair_cells.where(FS.hair_cells > 0)
                                        for fl in ["misoriented", "shape", "no_bundle", "any"] if f"flag_{fl}_flagged" in FS}, index=FS.index)], axis=1)
         add(allf, "cell_type", "spatial: orientation and clustering (not validated)",
-            [c for c in ["local_misorient_median_deg", "orientation_corr_length_um"] + [f"flag_{fl}_{k}" for fl in ["misoriented", "shape", "no_bundle", "any"] for k in ("share", "ratio")] if c in allf])
+            [c for c in ["local_misorient_median_deg"] + [f"flag_{fl}_{k}" for fl in ["misoriented", "shape", "no_bundle", "any"] for k in ("share", "ratio")]
+             + [f"flag_{fl}_next_to_gap_ratio" for fl in ["misoriented", "shape", "no_bundle"]] if c in allf])
+    # similarity of neighboring cells (spatial_covariance.py): global Moran's I of each measure per field
+    mp = os.path.join(R, "spatial", "moran_field.csv")
+    if os.path.exists(mp):
+        MO = pd.read_csv(mp).pivot_table(index=["field", "cell_type"], columns="measure", values="moran_I").reset_index()
+        ms_ = [c for c in MO.columns if c not in ("field", "cell_type")]
+        add(MO, "cell_type", "spatial: similarity of neighboring cells (Moran's I)", ms_)
+    # coupling between rows (spatial_covariance.py): Spearman correlation of matched cells in neighboring rows, per field
+    rp_ = os.path.join(R, "spatial", "row_coupling_field.csv")
+    if os.path.exists(rp_):
+        RC = pd.read_csv(rp_).pivot_table(index=["field", "rows"], columns="measure", values="spearman").reset_index()
+        add(RC, "rows", "spatial: coupling between rows", [c for c in RC.columns if c not in ("field", "rows")])
     # inner hair cell bundle height pooled per mouse: every standing, complete bundle with its outline on the bundle side
     # counts once (rows are bundles); a mouse with fewer than IHC_POOLED_MIN bundles is not assessed.
     try:
@@ -332,7 +349,7 @@ def long_table(FT, drop_share=0.0, adjust=False):
                                                   family="inner hair cell height (hand clicks)"))
             print("inner hair cell hand heights: bundles per mouse", h.field.map(FT.mouse).value_counts().sort_index().to_dict())
     LONG = pd.concat(L, ignore_index=True)
-    for c in ["group", "turn", "mouse"]: LONG[c] = LONG.field.map(FT[c])
+    for c in ["group", "turn", "mouse", "place_pct_from_apex"]: LONG[c] = LONG.field.map(FT[c])
     LONG["flagged"] = LONG.field.map(FT.damaged).fillna(False).astype(bool)
     if adjust and NA:
         pd.concat(NA, ignore_index=True).to_csv(os.path.join(R, "noise_adjustment_effects.csv"), index=False)
@@ -423,6 +440,18 @@ def analyze(d):
             return ((r0 @ r0 - r1 @ r1) / df1) / ((r1 @ r1) / df2) if df1 > 0 and df2 > 0 and r1 @ r1 > 0 else np.nan
         f0 = intF(codes)
         if np.isfinite(f0): out[0]["P_genotype_by_turn"] = float(np.mean(np.array([intF(a) for a in A]) >= f0 - 1e-12))
+    # genotype difference in the change along the cochlea: slope on place (% from apex) by genotype, same relabeling
+    if "place_pct_from_apex" in d and mg.nunique() >= 2 and (mg == ctl).any() and d.place_pct_from_apex.nunique() >= 3:
+        dp = d.dropna(subset=["place_pct_from_apex"])
+        A, codes = assignments(mg); mi = dp.mouse.map({m: i for i, m in enumerate(mg.index)}).values; kk = len(GR)
+        x = (dp.place_pct_from_apex.values - 50.0) / 100.0; y = dp.value.values
+        def slopeF(lab):
+            G = np.eye(kk)[lab[mi]]; X0 = np.c_[np.ones(len(y)), x, G[:, 1:]]; X1 = np.c_[X0, x[:, None] * G[:, 1:]]
+            r0 = y - X0 @ np.linalg.lstsq(X0, y, rcond=None)[0]; r1 = y - X1 @ np.linalg.lstsq(X1, y, rcond=None)[0]
+            df1 = np.linalg.matrix_rank(X1) - np.linalg.matrix_rank(X0); df2 = len(y) - np.linalg.matrix_rank(X1)
+            return ((r0 @ r0 - r1 @ r1) / df1) / ((r1 @ r1) / df2) if df1 > 0 and df2 > 0 and r1 @ r1 > 0 else np.nan
+        f0 = slopeF(codes)
+        if np.isfinite(f0): out[0]["P_genotype_by_place"] = float(np.mean(np.array([slopeF(a) for a in A]) >= f0 - 1e-12))
     return out
 
 
@@ -524,7 +553,7 @@ def main(argv=None):
             if d.mouse.nunique() < 3: continue
             for r in (analyze(d) if tested else [dict(turn="all turns")]): r.update(family=fam, cell_type=ct, measure=m, tested=tested); res.append(r)
         T = pd.DataFrame(res); a_ = T.turn == "all turns"
-        pcols = [c for c in T.columns if c == "P_three_group" or c == "P_genotype_by_turn" or (c.endswith("_P") and not c.endswith("two_groups_only_P"))]
+        pcols = [c for c in T.columns if c in ("P_three_group", "P_genotype_by_turn", "P_genotype_by_place") or (c.endswith("_P") and not c.endswith("two_groups_only_P"))]
         for col in pcols:
             T[col + "_adj"] = np.nan
             for _, idx in T[a_].groupby(["family", "cell_type"]).groups.items(): T.loc[idx, col + "_adj"] = bh(T.loc[idx, col].values)

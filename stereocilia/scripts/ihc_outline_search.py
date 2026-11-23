@@ -29,7 +29,7 @@ import synthetic_ihc_bundles as syn
 
 ANN = S.ANNOTATIONS; WORK = S.WORK
 STACKS_OLD, STACKS_V2 = os.path.join(WORK, "ihc_stacks"), os.path.join(WORK, "ihc_stacks_v2")
-OUT = os.path.join(os.path.dirname(HERE), "results", "tuning", "ihc_outline_search"); CACHE = os.path.join(WORK, "ihc_search_cache")
+OUT = os.path.join(S.TUNING, "ihc_outline_search"); CACHE = os.path.join(WORK, "ihc_search_cache")
 ISO, ZS = isc.ISO, isc.Z_SCALE
 NTHREADS = 24
 TOL = dict(height=1.0, length=1.0, lean=10.0, folded=1.0)
@@ -68,7 +68,7 @@ def standing_reference():
 
 
 def folded_reference():
-    p = os.path.join(os.path.dirname(HERE), "results", "tuning", "ihc_folded_paint_both_sets_vs_auto_2026-11-10.csv")
+    p = os.path.join(S.TUNING, "ihc_folded_paint_both_sets_vs_auto_2026-11-10.csv")
     f = pd.read_csv(p); f["mouse"] = f.field.str.split(" ").str[0]; f["kind"] = "folded"; f["stacks"] = STACKS_OLD
     f["turn"] = f.field.str.extract(r"(APEX|MIDDLE|BASE)", expand=False).str.lower()
     return f[["set", "item", "field", "cell", "group", "turn", "mouse", "kind", "stacks", "paint_ext"]]

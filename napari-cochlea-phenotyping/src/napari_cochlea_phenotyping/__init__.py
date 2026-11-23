@@ -1,5 +1,5 @@
 """Measure hair cells, stereocilia bundles and nuclei in confocal images of the cochlea."""
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 from ._device import Device, detect_device, cellpose_model_kwargs, run_with_memory_fallback
 from ._resampling import distinct_resamples, cluster_bootstrap, compare_groups_by_mouse, field_summary, small_sample_factor

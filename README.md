@@ -6,7 +6,8 @@ Harp is named after Helmholtz's picture of the cochlea as a harp, with each plac
 
 Automatic measurement of hair cells in confocal images of mouse cochlear whole mounts, as a napari plugin: stereocilia
 bundle shape and texture, inner hair cell bundles in 3D, the order and straightness of the outer hair cell rows,
-nucleus size and chromatin, and hair cell identity from Calb2, Ocm or PMCA2. Group comparisons are reported with and
+nucleus size and chromatin, hair cell identity from Calb2, Ocm or PMCA2, and the spatial organization of the cells
+along and across the rows. Hair cells found by other programs can be imported for the same spatial statistics. Group comparisons are reported with and
 without adjustment for imaging depth and tissue slope, in a Word report with CSV tables.
 
 ## Install (Windows)

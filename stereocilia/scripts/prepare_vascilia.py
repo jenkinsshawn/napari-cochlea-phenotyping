@@ -4,7 +4,7 @@ Source: VASCilia 3D stereocilia dataset (Kassim et al. 2026, PLoS Biology; Zenod
 CC-BY 4.0), E:\\Webber_confocal\\public\\vascilia\\VASCilia_3D_DataSet.zip. Each stack is a set of
 8-bit RGB slices (phalloidin in green) from an Airyscan microscope, 43 nm pixels, with one label
 image per slice whose ids are the same bundle across slices. The z step is not stored; 0.11 um
-is assumed, as in confocal-phenotyping\\pipeline\\vascilia_to_ims.py.
+is assumed, as in 02_webber_lab\\02_confocal\\pipeline\\vascilia_to_ims.py.
 
 Only the P5 stacks are used (P21 bundles are mature and less like P1). For each stack:
   1. extra blur so the sharper Airyscan images match this spinning-disk confocal (60x, NA 1.4):
