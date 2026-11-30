@@ -104,14 +104,14 @@ def fields(C, G):
     F = C.groupby(["field", "row"])[surf].median().reset_index()
     F["surface_area_cv"] = C.groupby(["field", "row"]).surface_area_um2.agg(lambda s: s.std() / s.mean()).values
     pol = []
-    for (f, rw), g in C.dropna(subset=["direction_deg"]).groupby(["field", "row"]):
-        if len(g) < 5: continue
+    # orientation from clean V bundles (V symmetry at least CLEAN_V; 5 degrees median error against hand clicks);
+    # irregular bundles enter through the V shape measures of phenotype_statistics.py
+    for (f, rw), g in C[C.v_symmetry >= CLEAN_V].dropna(subset=["direction_deg"]).groupby(["field", "row"]):
+        if len(g) < 3: continue
         a = g.sort_values("u").direction_deg.values; z = np.exp(1j * np.deg2rad(a)); R = np.abs(z.mean()); nd = np.abs(angdiff(a[1:], a[:-1]))
         pol.append(dict(field=f, row=rw, polarity_abs_dev_deg=np.median(np.abs(a)), polarity_share_off30=np.mean(np.abs(a) > 30),
                         polarity_signed_mean_deg=np.degrees(np.angle(z.mean())), polarity_circ_sd_deg=np.degrees(np.sqrt(-2 * np.log(max(R, 1e-9)))),
-                        polarity_neighbor_diff_deg=np.median(nd) if len(nd) else np.nan,
-                        polarity_v_symmetry=g.v_symmetry.median(), polarity_clean_v_share=float((g.v_symmetry >= CLEAN_V).mean()) if g.v_symmetry.notna().any() else np.nan,
-                        polarity_abs_dev_clean_v_deg=np.median(np.abs(g.direction_deg[g.v_symmetry >= CLEAN_V])) if (g.v_symmetry >= CLEAN_V).sum() >= 3 else np.nan))
+                        polarity_neighbor_diff_deg=np.median(nd) if len(nd) else np.nan))
     nuc = C[C.row.isin(NUC_ROWS)].groupby(["field", "row"])[["nucleus_area_um2", "nucleus_volume_um3", "nucleus_depth_um"]].median().reset_index()
     nuc["nucleus_paired_share"] = C[C.row.isin(NUC_ROWS)].groupby(["field", "row"]).nucleus_area_um2.apply(lambda s: s.notna().mean()).values
     return F.merge(G, on=["field", "row"], how="left").merge(pd.DataFrame(pol), on=["field", "row"], how="left").merge(nuc, on=["field", "row"], how="left")

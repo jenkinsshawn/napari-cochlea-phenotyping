@@ -231,8 +231,37 @@ def long_table(FT, drop_share=0.0, adjust=False):
     ro = os.path.join(R, "row_order_fields.csv")
     if os.path.exists(ro):   # straightness and order of the outer hair cell rows (row_order.py)
         add(pd.read_csv(ro), "row", "outer hair cell row order", ["row_line_deviation_um", "row_line_deviation_p90_um", "share_off_line", "share_out_of_order", "row_zigzag_um"])
-    add(CF, "row", "bundle polarity", ["polarity_abs_dev_deg", "polarity_share_off30", "polarity_signed_mean_deg", "polarity_circ_sd_deg", "polarity_neighbor_diff_deg",
-                                    "polarity_abs_dev_clean_v_deg", "polarity_v_symmetry", "polarity_clean_v_share"])
+    # bundle orientation (planar polarity), clean V bundles: tilt from straight outward and neighbor differences here,
+    # alignment, spread, drift and misorientation from spatial_stats below (same family)
+    add(CF, "row", "bundle orientation", ["polarity_abs_dev_deg", "polarity_share_off30", "polarity_signed_mean_deg", "polarity_neighbor_diff_deg"])
+    hp_ = os.path.join(R, "hair_cell_surface_polarity_cells.csv")
+    if os.path.exists(hp_):   # all outer hair cells of a field together (rows 1 to 3), clean V bundles
+        HP = pd.read_csv(hp_); HP = HP[HP.row.isin(["OHC1", "OHC2", "OHC3"]) & HP.direction_deg.notna()]
+        g_ = HP.groupby("field").direction_deg
+        PO = pd.DataFrame({"polarity_abs_dev_deg": g_.apply(lambda a: np.median(np.abs(a))), "polarity_share_off30": g_.apply(lambda a: np.mean(np.abs(a) > 30))})
+        PO = PO.where(g_.size().ge(10), axis=0).reset_index().assign(row="OHC")
+        add(PO, "row", "bundle orientation", ["polarity_abs_dev_deg", "polarity_share_off30"])
+    # outer hair cell bundle V shape (ohc_bundles_v2.py curve fit; span and bend depth checked against hand strokes,
+    # 17 Nov 2026): per field and row, medians of measured bundles and the share of bundles with a readable V
+    vp = os.path.join(R, "ohc_bundles_v2_cells.csv")
+    if os.path.exists(vp):
+        OB = pd.read_csv(vp); OB = OB[OB.row.isin(["OHC1", "OHC2", "OHC3"])].copy()
+        for c_ in ("readable", "measured"): OB[c_] = OB[c_].astype(str).str.lower().isin(["true", "1", "1.0"]).astype(float)
+        vs = ["span_um", "bend_depth_um", "rel_bend_depth", "bend_angle_deg", "arm_ratio", "length_um", "bowl_exponent"]
+        m_ = OB[OB.measured.astype(bool)]
+        VS = m_.groupby(["field", "row"])[vs].median().where(m_.groupby(["field", "row"]).size().ge(5), axis=0).reset_index()
+        VS = VS.merge(OB.groupby(["field", "row"]).readable.mean().rename("readable_share").reset_index(), on=["field", "row"], how="outer")
+        # all outer hair cells of a field together (rows 1 to 3), three times the cells per value
+        VA = m_.groupby("field")[vs].median().where(m_.groupby("field").size().ge(10), axis=0)
+        VA["readable_share"] = OB.groupby("field").readable.mean()
+        VS = pd.concat([VS, VA.reset_index().assign(row="OHC")], ignore_index=True)
+        VS[vs + ["readable_share"]] = VS[vs + ["readable_share"]].apply(pd.to_numeric, errors="coerce")
+        add(VS, "row", "outer hair cell bundle V shape", vs + ["readable_share"])
+    # pillar heads (pillar_heads.py) and row 1 bundle height (ohc1_bundle_height.py), per field
+    add(FT.reset_index().assign(cell_type="pillar"), "cell_type", "pillar heads",
+        [c for c in ["pillar_heads_per_100um", "pillar_head_width_um", "pillar_width_sd_um"] if c in FT])
+    if "ohc1_bundle_height_um" in FT:
+        add(FT.reset_index().assign(cell_type="OHC1"), "cell_type", "outer hair cell bundle height (row 1)", ["ohc1_bundle_height_um"])
     hn = os.path.join(R, "hair_cell_nuclei_fields.csv"); hi = os.path.join(R, "hair_cell_identity_fields.csv")
     NUC_M = ["volume_um3", "equivalent_diameter_um", "elongation", "sphericity", "dapi_total_rel", "dapi_mean_rel", "dapi_cv",
              "chromocenter_count", "chromocenter_share", "chromatin_glcm_contrast", "chromatin_glcm_homogeneity", "depth_um"]
@@ -293,20 +322,20 @@ def long_table(FT, drop_share=0.0, adjust=False):
     if os.path.exists(sp):
         FS = pd.read_csv(sp)
         rows_sp = {"spacing and packing": ["spacing_cv", "regularity_index", "gaps", "doubles"],
-                   "bundle direction": ["dir_R", "dir_circ_sd_deg", "dir_drift_deg_per_100um"],
-                   "orientation and clustering (not validated)": ["notch_R", "notch_circ_sd_deg", "notch_drift_deg_per_100um", "notch_share_pointing_inward", "axis_R", "axis_circ_sd_deg"]}
+                   "bundle orientation": ["dir_R", "dir_circ_sd_deg", "dir_drift_deg_per_100um"],
+                   "orientation and clustering (not validated)": ["axis_R", "axis_circ_sd_deg"]}
         for fam, ms in rows_sp.items():
             for rw in ["IHC", "OHC1", "OHC2", "OHC3"]:
                 cols = [f"{rw}_{m}" for m in ms if f"{rw}_{m}" in FS]
-                if cols: add(FS[["field"] + cols].assign(cell_type=rw).rename(columns={c: c[len(rw) + 1:] for c in cols}), "cell_type", "spatial: " + fam, [c[len(rw) + 1:] for c in cols])
+                if cols: add(FS[["field"] + cols].assign(cell_type=rw).rename(columns={c: c[len(rw) + 1:] for c in cols}), "cell_type", fam if fam == "bundle orientation" else "spatial: " + fam, [c[len(rw) + 1:] for c in cols])
         allf = FS.assign(cell_type="all")
         add(allf, "cell_type", "spatial: spacing and packing", [c for c in ["row_distance_IHC_OHC1_um", "row_distance_OHC1_OHC2_um", "row_distance_OHC2_OHC3_um",
             "stagger_OHC2_vs_OHC1", "stagger_OHC3_vs_OHC2", "ohc_interior_share_6_neighbors",
             "gap_joins_along_ratio", "gap_pairs_across_ratio"] if c in FS])
         allf = pd.concat([allf.copy(), pd.DataFrame({f"flag_{fl}_share": FS[f"flag_{fl}_flagged"] / FS.hair_cells.where(FS.hair_cells > 0)
                                        for fl in ["misoriented", "shape", "no_bundle", "any"] if f"flag_{fl}_flagged" in FS}, index=FS.index)], axis=1)
-        add(allf, "cell_type", "spatial: bundle direction",
-            [c for c in ["local_misorient_median_deg", "ohc_directed_share", "ohc_clean_v_share", "flag_misoriented_share", "flag_misoriented_ratio",
+        add(allf, "cell_type", "bundle orientation",
+            [c for c in ["local_misorient_median_deg", "flag_misoriented_share", "flag_misoriented_ratio",
                          "flag_misoriented_next_to_gap_ratio"] if c in allf])
         add(allf, "cell_type", "spatial: orientation and clustering (not validated)",
             [c for c in [f"flag_{fl}_{k}" for fl in ["shape", "no_bundle", "any"] for k in ("share", "ratio")]

@@ -173,9 +173,10 @@ def symmetry_directions(field, types):
     the line through that center about which the image best matches its mirror image (correlation, 1 degree
     steps); its end toward the outer side of the row is taken (bundles of the organ of Corti point outward).
     sym_deg: in the row frame (0 = straight across toward the outer side); sym_score: the correlation (V symmetry).
-    Every cell with a bundle outline whose window lies inside the image gets a direction; sym_status "clean V" when
-    sym_score is at least SYM_MIN_SCORE, else "irregular V". Leaving irregular Vs out would leave out the most
-    abnormal mutant bundles; their directions are less exact (median error 13.4 degrees against 5.3). Outer hair cell bundles point
+    sym_status "clean V" when sym_score is at least SYM_MIN_SCORE, else "irregular V" (lopsided, flattened or broken
+    bundles). sym_deg, used for all orientation measures, is given for clean Vs (median error 5.3 degrees against hand
+    clicks); sym_axis_deg for every bundle (irregular Vs 13.4 degrees). Irregular bundles are measured by the V shape
+    measures of ohc_bundles_v2.py (span, bend depth, opening angle, arm balance) instead. Outer hair cell bundles point
     away from the inner hair cells, so the outer end of the axis is taken; v_vertex_outward (correlation of
     distance from the axis with position along it, in the bundle outline, sign reversed) checks this from the V
     itself and is positive for 94% of the hand-clicked cells (load_field marks a cell "polarity unclear" when
@@ -222,7 +223,7 @@ def symmetry_directions(field, types):
                     # the axis falls toward the vertex. v_vertex_outward > 0: the vertex lies on the outer side.
                     bm = (Lb == max(cand)[1]) & dsk; ma = (dx * u[0] + dy * u[1])[bm]; mp = np.abs(-dx * u[1] + dy * u[0])[bm]
                     pol = float(-np.corrcoef(ma, mp)[0, 1]) if bm.sum() > 10 else np.nan
-                    rec.update(sym_deg=ang, sym_axis_deg=ang, sym_score=float(best[0]), v_vertex_outward=pol,
+                    rec.update(sym_deg=ang if best[0] >= SYM_MIN_SCORE else np.nan, sym_axis_deg=ang, sym_score=float(best[0]), v_vertex_outward=pol,
                                sym_status="clean V" if best[0] >= SYM_MIN_SCORE else "irregular V")
         rows.append(rec)
     return pd.DataFrame(rows)
