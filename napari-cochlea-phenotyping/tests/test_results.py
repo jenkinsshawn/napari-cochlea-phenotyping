@@ -6,7 +6,7 @@ import pandas as pd
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-from napari_cochlea_phenotyping._results import comparisons, open_results, smallest_p, status_level
+from napari_cochlea_phenotyping._results import KINDS, comparisons, open_results, smallest_p, status_level
 
 
 class FakeViewer:
@@ -96,3 +96,38 @@ def test_results_tab(tmp_path):
     assert names == ["inner hair cells", "outer hair cells OHC1", "outer hair cells OHC2"] and len(v.points) == 3
     assert np.allclose(data[0][1], [[2.0, 1.0]])                      # (y, x) in um at 0.1 um pixels
     assert t.open_table("not a table") is None
+
+
+def _statistics_folder(tmp):
+    """A results folder with phenotype statistics per turn and the maturity step's tables."""
+    base = dict(family="outer hair cell bundle V shape", cell_type="OHC1", measure="length_um", fields="flagged fields left out", tested=True)
+    rows = [dict(base, turn="all turns", control_mean=7.0, mutant_mean=6.0, mutant_difference=-1.0, mutant_P=0.2, mutant_P_adj=0.4,
+                 P_three_group=float("nan"), P_genotype_by_place=0.004, P_genotype_by_place_adj=0.03),
+            dict(base, turn="base", control_mean=8.6, mutant_mean=6.2), dict(base, turn="middle", control_mean=8.3, mutant_mean=5.8),
+            dict(base, turn="apex", control_mean=5.0, mutant_mean=6.0)]
+    pd.DataFrame(rows).to_csv(tmp / "phenotype_statistics_all.csv", index=False)
+    pd.DataFrame([dict(fields_set="flagged fields left out", phenotype_class="all phenotypes", group=g, mouse=m, slope=s)
+                  for g, m, s in [("control", "C0", 0.93), ("control", "C1", 1.07), ("mutant", "M0", 0.1), ("mutant", "M1", 0.3)]]).to_csv(tmp / "maturity_mice.csv", index=False)
+    pd.DataFrame([dict(fields_set="flagged fields left out", phenotype_class="all phenotypes", measure="gradient slope", phenotypes=103,
+                       comparison=c, P=p) for c, p in [("three groups", 0.039), ("mutant against control", 0.021)]]).to_csv(tmp / "maturity_tests.csv", index=False)
+    return tmp
+
+
+def test_along_cochlea_and_maturity(tmp_path):
+    r = open_results(str(_statistics_folder(tmp_path)))
+    a = r.comparisons(KINDS[0]); assert len(a) == 1 and a[0].difference == -1.0 and a[0].p == 0.2
+    c = r.comparisons(KINDS[1]); assert len(c) == 1
+    c = c[0]; assert abs(c.control_median - 3.6) < 1e-9 and abs(c.group_median - 0.2) < 1e-9 and abs(c.difference + 3.4) < 1e-9
+    assert c.p == 0.004 and c.p_adjusted == 0.03 and c.kind == KINDS[1]
+    m = r.maturity(); assert m["phenotypes"] == 103 and m["tests"]["three groups"] == 0.039 and [s for _, s in m["slopes"]["mutant"]] == [0.1, 0.3]
+
+
+def test_results_tab_along_cochlea(tmp_path):
+    _app()
+    from napari_cochlea_phenotyping._results_tab import ResultsTab
+    t = ResultsTab(FakeViewer()); assert t.load(str(_statistics_folder(tmp_path)))
+    assert "0.93, 1.07" in t.maturity.text() and "P 0.021" in t.maturity.text() and "103 phenotypes" in t.maturity.text()
+    t.p05_box.setChecked(False); assert t.table.rowCount() == 1 and t.table.horizontalHeaderItem(3).text() == "control"
+    t.kind_box.setCurrentIndex(1)
+    assert t.table.horizontalHeaderItem(6).text() == "P, genotype by place" and t.table.rowCount() == 1 and t.table.item(0, 5).text() == "-3.40"
+    t.p05_box.setChecked(True); assert t.table.rowCount() == 1          # P 0.004

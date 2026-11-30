@@ -58,7 +58,11 @@ TABLES = {   # results files shown in the tab: label -> file name in the results
     "outer hair cell row straightness and order": "row_order_fields.csv",
     "hair cell nuclei and chromatin per cell": "hair_cell_nuclei_cells.csv", "hair cell identity per cell": "hair_cell_identity_cells.csv",
     "least reliable bundles (ranking)": "bundle_reliability_cells.csv",
+    "maturity along the cochlea, per field": "maturity_fields.csv", "maturity along the cochlea, per mouse": "maturity_mice.csv",
+    "maturity along the cochlea, tests": "maturity_tests.csv", "maturity along the cochlea, phenotypes used": "maturity_panel.csv",
 }
+
+KINDS = ("difference in average", "difference in change along the cochlea")
 
 
 def label(measure: str) -> str:
@@ -109,6 +113,7 @@ class Comparison:
     difference_adjusted: float = float("nan")
     p_noise_adjusted: float = float("nan")
     name: str = ""
+    kind: str = "difference in average"
 
     @property
     def label(self) -> str:
@@ -166,9 +171,14 @@ def _readable():
         return lambda m: m.replace("_", " ")
 
 
-def phenotype_comparisons(T: pd.DataFrame, A: Optional[pd.DataFrame] = None, fields_used: str = "flagged fields left out") -> List[Comparison]:
+def phenotype_comparisons(T: pd.DataFrame, A: Optional[pd.DataFrame] = None, fields_used: str = "flagged fields left out",
+                          kind: str = KINDS[0]) -> List[Comparison]:
     """One entry per measure and group against the control, from phenotype_statistics_all.csv (all turns, damaged
-    fields left out), with the noise-adjusted difference and P from phenotype_statistics_all_noise_adjusted.csv."""
+    fields left out), with the noise-adjusted difference and P from phenotype_statistics_all_noise_adjusted.csv.
+    kind "difference in change along the cochlea": each group's change from apex to base (base turn mean minus apex
+    turn mean) against the control's change, with the genotype by place P (slope on place by genotype)."""
+    if kind == KINDS[1]:
+        return along_cochlea_comparisons(T, fields_used)
     key = ["family", "cell_type", "measure"]
     T = T[(T.fields == fields_used) & (T.turn == "all turns") & T.tested.astype(bool)]
     Ai = A[(A.fields == fields_used) & (A.turn == "all turns")].set_index(key) if A is not None else None
@@ -196,6 +206,48 @@ def phenotype_comparisons(T: pd.DataFrame, A: Optional[pd.DataFrame] = None, fie
     return out
 
 
+def along_cochlea_comparisons(T: pd.DataFrame, fields_used: str = "flagged fields left out") -> List[Comparison]:
+    key = ["family", "cell_type", "measure"]
+    T = T[T.fields == fields_used]
+    if "P_genotype_by_place" not in T: return []
+    groups = [c[:-5] for c in T.columns if c.endswith("_mean")]
+    if len(groups) < 2: return []
+    control, others = groups[0], groups[1:]; readable = _readable(); out = []
+    by_turn = {tn: d.set_index(key) for tn, d in T.groupby("turn")}
+    allt = T[(T.turn == "all turns") & T.tested.astype(bool) & T.P_genotype_by_place.notna()]
+    if "base" not in by_turn or "apex" not in by_turn: return []
+    for _, r in allt.iterrows():
+        k = tuple(r[key]); fam = str(r.family)
+        if k not in by_turn["base"].index or k not in by_turn["apex"].index: continue
+        b, a = by_turn["base"].loc[k], by_turn["apex"].loc[k]
+        if isinstance(b, pd.DataFrame): b = b.iloc[0]
+        if isinstance(a, pd.DataFrame): a = a.iloc[0]
+        lvl = "not validated" if ("not validated" in fam or r.get("robustness") == "unstable") else ("validated" if fam in HAND_FAMILIES else "partly checked")
+        dc = b.get(f"{control}_mean") - a.get(f"{control}_mean")
+        for g in others:
+            dg = b.get(f"{g}_mean") - a.get(f"{g}_mean")
+            w = ["not validated: no hand check for this family"] if lvl == "not validated" else []
+            out.append(Comparison(measure=r.measure, group=g, control_median=dc, group_median=dg, difference=dg - dc,
+                                  p=r.get("P_genotype_by_place"), p_adjusted=r.get("P_genotype_by_place_adj"), p_model=float("nan"),
+                                  mice_control=0, mice_group=0, level=lvl, kind=KINDS[1],
+                                  note=f"{fam}; change from apex to base (base minus apex turn mean); genotype by place P across all groups",
+                                  warnings=w, family=fam, cell_type=str(r.cell_type), name=f"{readable(r.measure)} ({CELLS.get(r.cell_type, r.cell_type)})"))
+    out.sort(key=lambda c: (LEVELS.index(c.level), c.p if c.p == c.p else 2.0))
+    return out
+
+
+def maturity_summary(M: Optional[pd.DataFrame], T: Optional[pd.DataFrame], fields_used: str = "flagged fields left out") -> Optional[dict]:
+    """Gradient slope per mouse (1 = control base-to-apex gradient, 0 = none) and its tests, from maturity_mice.csv and
+    maturity_tests.csv (all phenotypes), or None when the run has no maturity step."""
+    if M is None or T is None or M.empty: return None
+    m = M[(M.fields_set == fields_used) & (M.phenotype_class == "all phenotypes")]
+    t = T[(T.fields_set == fields_used) & (T.phenotype_class == "all phenotypes") & (T.measure == "gradient slope")]
+    if m.empty: return None
+    slopes = {g: d.sort_values("mouse")[["mouse", "slope"]].values.tolist() for g, d in m.groupby("group")}
+    tests = {r.comparison: float(r.P) for r in t.itertuples()}
+    return dict(slopes=slopes, tests=tests, phenotypes=int(t.phenotypes.iloc[0]) if len(t) else 0)
+
+
 @dataclass
 class Results:
     folder: str
@@ -207,13 +259,17 @@ class Results:
         p = self.tables.get(name)
         return pd.read_csv(p) if p and os.path.exists(p) else None
 
-    def comparisons(self) -> List[Comparison]:
+    def comparisons(self, kind: str = KINDS[0]) -> List[Comparison]:
         T = self.read("phenotype statistics (all measures, all turns and each turn)")
         if T is not None and not T.empty and "tested" in T:
-            return phenotype_comparisons(T, self.read("phenotype statistics, noise adjusted"))
+            return phenotype_comparisons(T, self.read("phenotype statistics, noise adjusted"), kind=kind)
+        if kind != KINDS[0]: return []
         G = self.read("group comparisons")
         if G is None or G.empty: return []
         return comparisons(G, self.read("fields"), self.control)
+
+    def maturity(self) -> Optional[dict]:
+        return maturity_summary(self.read("maturity along the cochlea, per mouse"), self.read("maturity along the cochlea, tests"))
 
     def missing(self) -> List[str]:
         return [k for k, p in self.tables.items() if not os.path.exists(p)]

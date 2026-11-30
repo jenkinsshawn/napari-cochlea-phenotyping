@@ -12,7 +12,7 @@ from qtpy.QtCore import QProcess, QProcessEnvironment
 from qtpy.QtWidgets import (QCheckBox, QComboBox, QFileDialog, QHBoxLayout, QHeaderView, QInputDialog, QLabel, QPushButton,
                             QSpinBox, QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget)
 
-from ._results import LEVEL_COLORS, LEVELS, TABLES, Results, open_results
+from ._results import KINDS, LEVEL_COLORS, LEVELS, TABLES, Results, open_results
 
 OK, WARN, GRAY = "#2e7d32", "#b26a00", "#757575"
 ROW_COLORS = {"OHC1": "#e53935", "OHC2": "#43a047", "OHC3": "#1e88e5", "OHC4": "#8e24aa"}
@@ -49,8 +49,17 @@ class ResultsTab(QWidget):
         self.cards = QTableWidget(0, 5); self.cards.setHorizontalHeaderLabels(["measure", "agreement", "95% interval", "documented", "reference"])
         self._setup(self.cards); lay.addWidget(self.cards)
 
+        lay.addWidget(QLabel("<b>Maturity along the cochlea</b>"))
+        self.maturity = QLabel(""); self.maturity.setWordWrap(True); self.maturity.setTextFormat(Qt.RichText)
+        self.maturity.setToolTip("Each field placed on the control base-to-apex gradient of every phenotype that follows place in "
+                                 "control cochleae (maturity_gradient.py); gradient slope per mouse: 1 = control gradient, 0 = none")
+        lay.addWidget(self.maturity)
         lay.addWidget(QLabel("<b>Group comparisons</b> (mouse-level P; hover a row for its notes)"))
         f = QHBoxLayout(); self.group_box = QComboBox(); self.group_box.currentIndexChanged.connect(lambda _: self._fill_comparisons())
+        self.kind_box = QComboBox(); self.kind_box.addItems(list(KINDS)); self.kind_box.currentIndexChanged.connect(lambda _: self._load_comparisons())
+        self.kind_box.setToolTip("difference in average: turn-adjusted group means; difference in change along the cochlea: "
+                                 "change from apex to base by genotype (genotype by place test)")
+        f.addWidget(self.kind_box)
         self.all_box = QCheckBox("include quality checks and measures that are not validated"); self.all_box.toggled.connect(lambda _: self._fill_comparisons())
         f.addWidget(self.group_box); f.addWidget(self.all_box, 1); lay.addLayout(f)
         self.p05_box = QCheckBox("P below 0.05 only"); self.p05_box.setChecked(True); self.p05_box.toggled.connect(lambda _: self._fill_comparisons()); f.addWidget(self.p05_box)
@@ -106,10 +115,31 @@ class ResultsTab(QWidget):
         miss = r.missing()
         if miss: txt += f"<br><span style='color:{WARN}'>not in this folder: {', '.join(miss)}</span>"
         self.status.setText(txt)
-        self._fill_cards(); self._comparisons = r.comparisons()
+        self._fill_cards(); self._fill_maturity(); self._load_comparisons(); return True
+
+    def _load_comparisons(self):
+        if self.results is None: return
+        r = self.results; kind = self.kind_box.currentText() or KINDS[0]; self._comparisons = r.comparisons(kind)
+        along = kind == KINDS[1]
+        self.table.setHorizontalHeaderLabels(["measure", "group", "status", "control change, apex to base" if along else "control",
+                                              "group change, apex to base" if along else "group value", "difference in change" if along else "difference",
+                                              "P, genotype by place" if along else "P", "adjusted P", "difference, noise adjusted", "P, noise adjusted"])
         groups = sorted({c.group for c in self._comparisons})
         self.group_box.blockSignals(True); self.group_box.clear(); self.group_box.addItems([f"all groups against {r.control}"] + [f"{g} against {r.control}" for g in groups])
-        self.group_box.blockSignals(False); self._fill_comparisons(); return True
+        self.group_box.blockSignals(False); self._fill_comparisons()
+
+    def _fill_maturity(self):
+        m = self.results.maturity() if self.results is not None else None
+        if not m:
+            self.maturity.setText(f"<span style='color:{GRAY}'>not in this run (pipeline step maturity_gradient.py)</span>"); return
+        ctl = self.results.control; parts = []
+        for g in [ctl] + sorted(k for k in m["slopes"] if k != ctl):
+            if g not in m["slopes"]: continue
+            vals = ", ".join(_fmt(s) for _, s in m["slopes"][g]); p = m["tests"].get(f"{g} against {ctl}")
+            parts.append(f"{g} {vals}" + (f" (P {_p(p)})" if p is not None else ""))
+        p3 = m["tests"].get("three groups")
+        self.maturity.setText(f"Gradient slope per mouse (1 = control gradient, 0 = none), {m['phenotypes']} phenotypes: " + "; ".join(parts)
+                              + (f"; all groups P {_p(p3)}" if p3 is not None else ""))
 
     def _fill_cards(self):
         V = self.results.read("validation cards"); self.cards.setRowCount(0)
