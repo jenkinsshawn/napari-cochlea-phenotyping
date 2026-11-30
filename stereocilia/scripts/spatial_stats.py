@@ -152,6 +152,10 @@ def load_field(field):
         cells = cells.merge(b, on="cell", how="left")
         cells = cells.merge(notches(field, t, b), on="cell", how="left")
         cells = cells.merge(symmetry_directions(field, t), on="cell", how="left")
+        # bundle presence: no bundle outline, cell top in focus and almost nothing above it = bundle missing or short
+        focus = cells.top_contrast >= TOP_IN_FOCUS
+        cells["bundle_absent"] = np.where(cells.row.str.startswith("OHC") & focus & cells.sym_status.isin(["no bundle"]) & (cells.above_ratio < ABOVE_MIN), 1.0,
+                                          np.where(cells.row.str.startswith("OHC") & focus & cells.above_ratio.notna(), 0.0, np.nan))
         unclear = (cells.v_vertex_outward < POLARITY_UNCLEAR) & (cells.notch_deg.abs() > 90)
         cells.loc[unclear, "sym_deg"] = np.nan; cells.loc[unclear, "sym_status"] = "polarity unclear"
     cells.insert(0, "field", field)
@@ -164,6 +168,11 @@ SYM_RADIUS_UM = 6.0          # window; cells whose window leaves the image get n
 SYM_MIN_SCORE = 0.79         # clean V from here up (the least symmetric quarter of hand-clicked bundles lies below)
 SYM_HALF_PX = 70
 POLARITY_UNCLEAR = -0.3     # V outline pointing inward this clearly (and the notch too): no direction for the cell
+TOP_PLANES_UM = (-0.3, 0.6)    # cell top (cuticular plate) planes of the paint stacks
+TOP_IN_FOCUS = 4.71            # cell top median over the field's dim end (10th percentile of top planes): in focus from here up
+ABOVE_MIN = 0.62               # 90th percentile above the top (SYM_PLANES_UM) over the top median: a bundle stands above from here up
+# both cutoffs are the 10th percentiles of outer hair cells with a bundle outline in the control fields (30 Nov 2026)
+PRESENCE_RADIUS_UM = 3.0
 
 
 def symmetry_directions(field, types):
@@ -188,6 +197,10 @@ def symmetry_directions(field, types):
     sel = (off >= SYM_PLANES_UM[0]) & (off <= SYM_PLANES_UM[1])
     if not sel.any(): return pd.DataFrame(columns=["cell", "sym_deg", "sym_score", "sym_status"])
     img = z["phal"][sel].astype(np.float32).mean(0)
+    tsel = (off >= TOP_PLANES_UM[0]) & (off <= TOP_PLANES_UM[1])
+    top = z["phal"][tsel].astype(np.float32).mean(0) if tsel.any() else np.zeros_like(img)
+    top_dim = np.percentile(top[top > 0], 10) if (top > 0).any() else np.nan
+    Rp = int(round(PRESENCE_RADIUS_UM / PX)); py_, px_ = np.mgrid[-Rp:Rp + 1, -Rp:Rp + 1]; pdisk = py_ ** 2 + px_ ** 2 <= Rp ** 2
     lab = np.load(os.path.join(BUNDLES, field + "_bundles.npy")) if os.path.exists(os.path.join(BUNDLES, field + "_bundles.npy")) else np.zeros(img.shape, int)
     H = SYM_HALF_PX; yy, xx = np.mgrid[-H:H + 1, -H:H + 1].astype(np.float32)
     angles = np.radians(np.arange(0, 180, 1.0)); rows = []
@@ -197,7 +210,11 @@ def symmetry_directions(field, types):
         ys, xs = slice(max(y0 - H, 0), min(y0 + H + 1, img.shape[0])), slice(max(x0 - H, 0), min(x0 + H + 1, img.shape[1]))
         oy, ox = ys.start - (y0 - H), xs.start - (x0 - H)
         P[oy:oy + ys.stop - ys.start, ox:ox + xs.stop - xs.start] = img[ys, xs]; Lb[oy:oy + ys.stop - ys.start, ox:ox + xs.stop - xs.start] = lab[ys, xs]
-        rec = dict(cell=r0.cell, sym_deg=np.nan, sym_score=np.nan, sym_status="no bundle")
+        rec = dict(cell=r0.cell, sym_deg=np.nan, sym_score=np.nan, sym_status="no bundle", top_contrast=np.nan, above_ratio=np.nan)
+        if Rp <= y0 < img.shape[0] - Rp and Rp <= x0 < img.shape[1] - Rp:
+            tp = top[y0 - Rp:y0 + Rp + 1, x0 - Rp:x0 + Rp + 1][pdisk]; up = img[y0 - Rp:y0 + Rp + 1, x0 - Rp:x0 + Rp + 1][pdisk]
+            if (tp == 0).mean() <= 0.05 and np.median(tp) > 0:
+                rec.update(top_contrast=float(np.median(tp) / top_dim), above_ratio=float(np.percentile(up, 90) / np.median(tp)))
         labs, cnt = np.unique(Lb[np.hypot(yy, xx) < 40], return_counts=True); cand = [(c_, l_) for l_, c_ in zip(labs, cnt) if l_ > 0]
         B = np.where(P > 0, np.maximum(P - (np.median(P[P > 0]) if (P > 0).any() else 0), 0), 0)
         if cand:
@@ -599,6 +616,10 @@ def run_field(field, c=None, draw=True):
     rec["local_misorient_median_deg"] = c.local_misorient_deg.median()
     ohc = c.row.str.startswith("OHC")
     rec["ohc_directed_share"] = float(c.loc[ohc, "sym_deg"].notna().mean()) if ohc.any() else np.nan
+    if "bundle_absent" in c:
+        rec["ohc_bundle_absent_share"] = float(c.loc[ohc, "bundle_absent"].mean()) if c.loc[ohc, "bundle_absent"].notna().sum() >= 10 else np.nan
+        for r_ in ("OHC1", "OHC2", "OHC3"):
+            v_ = c.loc[c.row == r_, "bundle_absent"]; rec[f"{r_}_bundle_absent_share"] = float(v_.mean()) if v_.notna().sum() >= 5 else np.nan
     st_ = c.loc[ohc].get("sym_status", pd.Series(dtype=str))
     rec["ohc_clean_v_share"] = float((st_ == "clean V").sum() / st_.isin(["clean V", "irregular V"]).sum()) if st_.isin(["clean V", "irregular V"]).any() else np.nan
     rec["ohc_polarity_unclear"] = int((c.loc[ohc].get("sym_status", pd.Series(dtype=str)) == "polarity unclear").sum())

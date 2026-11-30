@@ -323,17 +323,19 @@ def long_table(FT, drop_share=0.0, adjust=False):
         FS = pd.read_csv(sp)
         rows_sp = {"spacing and packing": ["spacing_cv", "regularity_index", "gaps", "doubles"],
                    "bundle orientation": ["dir_R", "dir_circ_sd_deg", "dir_drift_deg_per_100um"],
+                   "outer hair cell bundle presence": ["bundle_absent_share"],
                    "orientation and clustering (not validated)": ["axis_R", "axis_circ_sd_deg"]}
         for fam, ms in rows_sp.items():
             for rw in ["IHC", "OHC1", "OHC2", "OHC3"]:
                 cols = [f"{rw}_{m}" for m in ms if f"{rw}_{m}" in FS]
-                if cols: add(FS[["field"] + cols].assign(cell_type=rw).rename(columns={c: c[len(rw) + 1:] for c in cols}), "cell_type", fam if fam == "bundle orientation" else "spatial: " + fam, [c[len(rw) + 1:] for c in cols])
+                if cols: add(FS[["field"] + cols].assign(cell_type=rw).rename(columns={c: c[len(rw) + 1:] for c in cols}), "cell_type", fam if fam in ("bundle orientation", "outer hair cell bundle presence") else "spatial: " + fam, [c[len(rw) + 1:] for c in cols])
         allf = FS.assign(cell_type="all")
         add(allf, "cell_type", "spatial: spacing and packing", [c for c in ["row_distance_IHC_OHC1_um", "row_distance_OHC1_OHC2_um", "row_distance_OHC2_OHC3_um",
             "stagger_OHC2_vs_OHC1", "stagger_OHC3_vs_OHC2", "ohc_interior_share_6_neighbors",
             "gap_joins_along_ratio", "gap_pairs_across_ratio"] if c in FS])
         allf = pd.concat([allf.copy(), pd.DataFrame({f"flag_{fl}_share": FS[f"flag_{fl}_flagged"] / FS.hair_cells.where(FS.hair_cells > 0)
                                        for fl in ["misoriented", "shape", "no_bundle", "any"] if f"flag_{fl}_flagged" in FS}, index=FS.index)], axis=1)
+        add(allf, "cell_type", "outer hair cell bundle presence", [c for c in ["ohc_bundle_absent_share"] if c in allf])
         add(allf, "cell_type", "bundle orientation",
             [c for c in ["local_misorient_median_deg", "flag_misoriented_share", "flag_misoriented_ratio",
                          "flag_misoriented_next_to_gap_ratio"] if c in allf])

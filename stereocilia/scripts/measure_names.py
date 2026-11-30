@@ -33,7 +33,7 @@ def name(m):
              "row_distance_OHC1_OHC2_um": "distance outer row 1 to row 2 (µm)", "row_distance_OHC2_OHC3_um": "distance outer row 2 to row 3 (µm)",
              "stagger_OHC2_vs_OHC1": "stagger of row 2 against row 1 (fraction of spacing)", "stagger_OHC3_vs_OHC2": "stagger of row 3 against row 2 (fraction of spacing)",
              "dir_R": "bundle direction alignment (mean resultant length)", "dir_circ_sd_deg": "bundle direction spread (circular SD, °)",
-             "dir_drift_deg_per_100um": "bundle direction drift along the row (° per 100 µm)", "ohc_directed_share": "share of outer hair cells with a bundle direction", "span_um": "V span (µm)", "bend_depth_um": "V bend depth (µm)", "rel_bend_depth": "V bend depth relative to length",
+             "dir_drift_deg_per_100um": "bundle direction drift along the row (° per 100 µm)", "ohc_directed_share": "share of outer hair cells with a bundle direction", "bundle_absent_share": "share of outer hair cells with no bundle above an in-focus top", "ohc_bundle_absent_share": "share of outer hair cells with no bundle above an in-focus top", "span_um": "V span (µm)", "bend_depth_um": "V bend depth (µm)", "rel_bend_depth": "V bend depth relative to length",
              "bend_angle_deg": "V opening angle (°)", "arm_ratio": "V arm balance (short arm / long arm)", "length_um": "bundle length along the V (µm)",
              "bowl_exponent": "V shape (1 = straight arms, 2 = rounded)", "readable_share": "share of bundles with a readable V",
              "pillar_heads_per_100um": "pillar heads per 100 µm", "pillar_head_width_um": "pillar head width (µm)", "pillar_width_sd_um": "pillar head width variation (SD, µm)",
