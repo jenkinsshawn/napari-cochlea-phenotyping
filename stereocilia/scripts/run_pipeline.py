@@ -34,8 +34,9 @@ Steps, in the order their inputs require (approximate times on the Creighton wor
   27 cell_phenotypes   cell_phenotypes.py                        cell surface, row packing, polarity, nuclei
   28 spatial_covariance spatial_covariance.py                     correlation between neighboring cells per mouse  1 min
   29 phenotype_statistics phenotype_statistics.py --with-noise-adjusted  group tests, unadjusted and noise-adjusted  12 min
-  30 checks            run_checks.py                             agreement with the hand references             5 min
-  31 report            report_run.py                             results report (Word) and four CSV tables
+  30 maturity          maturity_gradient.py                      place of each field on the control base-to-apex gradient  1 min
+  31 checks            run_checks.py                             agreement with the hand references             5 min
+  32 report            report_run.py                             results report (Word) and four CSV tables
 Steps 3, 7, 9, 15 and 17 (and the stacks inside step 6) skip fields whose outputs already exist. To recompute
 everything, run into a fresh work and results folder with a settings copy (--settings); the done-markers are kept
 in that work folder, so a fresh folder also starts the step list from the top.
@@ -73,6 +74,7 @@ STEPS = [("fields", ["make_field_pictures.py", "--redo"]), ("cells_v0", ["outlin
          ("bundle_phenotypes", ["bundle_phenotypes.py"]), ("cell_phenotypes", ["cell_phenotypes.py"]),
          ("spatial_covariance", ["spatial_covariance.py"]),
          ("phenotype_statistics", ["phenotype_statistics.py", "--with-noise-adjusted"]),
+         ("maturity", ["maturity_gradient.py"]),
          ("checks", ["run_checks.py"]), ("report", ["report_run.py"])]
 
 
