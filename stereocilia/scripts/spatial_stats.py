@@ -161,7 +161,7 @@ def load_field(field):
 SYM_PLANES_UM = (1.2, 3.0)   # bundle heights above the plate used for the symmetry axis
 SYM_SIGMA_UM = 4.0           # Gaussian weight around the bundle center
 SYM_RADIUS_UM = 6.0          # window; cells whose window leaves the image get no direction
-SYM_MIN_SCORE = 0.79         # least symmetric quarter of bundles in the hand reference left without a direction
+SYM_MIN_SCORE = 0.79         # clean V from here up (the least symmetric quarter of hand-clicked bundles lies below)
 SYM_HALF_PX = 70
 POLARITY_UNCLEAR = -0.3     # V outline pointing inward this clearly (and the notch too): no direction for the cell
 
@@ -172,14 +172,16 @@ def symmetry_directions(field, types):
     SYM_SIGMA_UM around the bundle's brightness-weighted center (the cell's bundle outline, dilated). The axis is
     the line through that center about which the image best matches its mirror image (correlation, 1 degree
     steps); its end toward the outer side of the row is taken (bundles of the organ of Corti point outward).
-    sym_deg: in the row frame (0 = straight across toward the outer side); sym_score: the correlation; cells under
-    SYM_MIN_SCORE, at the image edge or without a bundle outline get no direction. Outer hair cell bundles point
+    sym_deg: in the row frame (0 = straight across toward the outer side); sym_score: the correlation (V symmetry).
+    Every cell with a bundle outline whose window lies inside the image gets a direction; sym_status "clean V" when
+    sym_score is at least SYM_MIN_SCORE, else "irregular V". Leaving irregular Vs out would leave out the most
+    abnormal mutant bundles; their directions are less exact (median error 13.4 degrees against 5.3). Outer hair cell bundles point
     away from the inner hair cells, so the outer end of the axis is taken; v_vertex_outward (correlation of
     distance from the axis with position along it, in the bundle outline, sign reversed) checks this from the V
     itself and is positive for 94% of the hand-clicked cells (load_field marks a cell "polarity unclear" when
     this and the notch both point inward; 7 of 1,135 outer hair cells, none of them a clear reversed V). Against hand-clicked facing
-    axes of 92 outer hair cells in 6 fields: median error 5.3 degrees on the 56 directed cells (fields 4.4 to 12.0),
-    Spearman correlation 0.55 between hand and automatic deviations from the field mean direction."""
+    axes of 92 outer hair cells in 6 fields: 78 get a direction, median error 8.0 degrees (clean Vs 5.3, irregular
+    Vs 13.4); Spearman correlation between hand and automatic deviations from the field mean 0.43 (clean Vs 0.57)."""
     from scipy import ndimage as ndi
     z = np.load(os.path.join(PAINT, field + ".npz")); off = z["offsets_um"]
     sel = (off >= SYM_PLANES_UM[0]) & (off <= SYM_PLANES_UM[1])
@@ -220,9 +222,8 @@ def symmetry_directions(field, types):
                     # the axis falls toward the vertex. v_vertex_outward > 0: the vertex lies on the outer side.
                     bm = (Lb == max(cand)[1]) & dsk; ma = (dx * u[0] + dy * u[1])[bm]; mp = np.abs(-dx * u[1] + dy * u[0])[bm]
                     pol = float(-np.corrcoef(ma, mp)[0, 1]) if bm.sum() > 10 else np.nan
-                    ok = best[0] >= SYM_MIN_SCORE
-                    rec.update(sym_deg=ang if ok else np.nan, sym_axis_deg=ang, sym_score=float(best[0]), v_vertex_outward=pol,
-                               sym_status="directed" if ok else "not symmetric enough")
+                    rec.update(sym_deg=ang, sym_axis_deg=ang, sym_score=float(best[0]), v_vertex_outward=pol,
+                               sym_status="clean V" if best[0] >= SYM_MIN_SCORE else "irregular V")
         rows.append(rec)
     return pd.DataFrame(rows)
 
@@ -597,6 +598,8 @@ def run_field(field, c=None, draw=True):
     rec["local_misorient_median_deg"] = c.local_misorient_deg.median()
     ohc = c.row.str.startswith("OHC")
     rec["ohc_directed_share"] = float(c.loc[ohc, "sym_deg"].notna().mean()) if ohc.any() else np.nan
+    st_ = c.loc[ohc].get("sym_status", pd.Series(dtype=str))
+    rec["ohc_clean_v_share"] = float((st_ == "clean V").sum() / st_.isin(["clean V", "irregular V"]).sum()) if st_.isin(["clean V", "irregular V"]).any() else np.nan
     rec["ohc_polarity_unclear"] = int((c.loc[ohc].get("sym_status", pd.Series(dtype=str)) == "polarity unclear").sum())
     rec["orientation_corr_length_um"] = corr_len
     for flag in ("flag_misoriented", "flag_shape", "flag_no_bundle", "flag_any"):

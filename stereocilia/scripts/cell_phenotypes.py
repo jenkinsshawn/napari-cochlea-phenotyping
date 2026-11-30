@@ -26,6 +26,7 @@ from skimage.measure import regionprops_table
 PX = S.PX_UM
 ROWS = ["OHC1", "OHC2", "OHC3"]
 GAP_FACTOR = 1.5
+CLEAN_V = 0.79   # V symmetry of a clean V (spatial_stats.SYM_MIN_SCORE)
 NUC_RADIUS_UM, NUC_DEPTH_UM, NUC_MAX_CALB2 = 5.0, (8.0, 26.0), 0.3
 NUC_ROWS = ["OHC2", "OHC3"]
 
@@ -76,15 +77,17 @@ def cells():
     # ohc_bundles_v2.py only where no spatial table exists
     spc = os.path.join(S.RESULTS, "spatial", "cells_spatial.csv")
     if os.path.exists(spc) and "sym_deg" in pd.read_csv(spc, nrows=1).columns:
-        ob = pd.read_csv(spc, usecols=["field", "x", "y", "sym_deg"]).dropna().rename(columns={"sym_deg": "direction_deg"})
+        ob = pd.read_csv(spc, usecols=["field", "x", "y", "sym_deg", "sym_score"]).dropna(subset=["sym_deg"]).rename(columns={"sym_deg": "direction_deg"})
     else:
         ob = pd.read_csv(os.path.join(S.RESULTS, "ohc_bundles_v2_cells.csv")); ob = ob[ob.measured.astype(bool)]
-    C["direction_deg"] = np.nan
+    C["direction_deg"] = np.nan; C["v_symmetry"] = np.nan
+    if "sym_score" not in ob: ob["sym_score"] = np.nan
     for f, idx in C.groupby("field").groups.items():
         b = ob[ob.field == f]
         if not len(b): continue
         d, i = cKDTree(b[["x", "y"]].values).query(C.loc[idx, ["x", "y"]].values); ok = d <= 2.0 / PX
         C.loc[np.array(idx)[ok], "direction_deg"] = b.direction_deg.values[i[ok]]
+        C.loc[np.array(idx)[ok], "v_symmetry"] = b.sym_score.values[i[ok]]
     an = pd.read_csv(os.path.join(S.RESULTS, "ihc_nuclei_all_nuclei.csv")); an["depth_um"] = -10 + 0.6 * an.z
     for col in ("nucleus_area_um2", "nucleus_volume_um3", "nucleus_depth_um"): C[col] = np.nan
     for f, idx in C.groupby("field").groups.items():
@@ -106,7 +109,9 @@ def fields(C, G):
         a = g.sort_values("u").direction_deg.values; z = np.exp(1j * np.deg2rad(a)); R = np.abs(z.mean()); nd = np.abs(angdiff(a[1:], a[:-1]))
         pol.append(dict(field=f, row=rw, polarity_abs_dev_deg=np.median(np.abs(a)), polarity_share_off30=np.mean(np.abs(a) > 30),
                         polarity_signed_mean_deg=np.degrees(np.angle(z.mean())), polarity_circ_sd_deg=np.degrees(np.sqrt(-2 * np.log(max(R, 1e-9)))),
-                        polarity_neighbor_diff_deg=np.median(nd) if len(nd) else np.nan))
+                        polarity_neighbor_diff_deg=np.median(nd) if len(nd) else np.nan,
+                        polarity_v_symmetry=g.v_symmetry.median(), polarity_clean_v_share=float((g.v_symmetry >= CLEAN_V).mean()) if g.v_symmetry.notna().any() else np.nan,
+                        polarity_abs_dev_clean_v_deg=np.median(np.abs(g.direction_deg[g.v_symmetry >= CLEAN_V])) if (g.v_symmetry >= CLEAN_V).sum() >= 3 else np.nan))
     nuc = C[C.row.isin(NUC_ROWS)].groupby(["field", "row"])[["nucleus_area_um2", "nucleus_volume_um3", "nucleus_depth_um"]].median().reset_index()
     nuc["nucleus_paired_share"] = C[C.row.isin(NUC_ROWS)].groupby(["field", "row"]).nucleus_area_um2.apply(lambda s: s.notna().mean()).values
     return F.merge(G, on=["field", "row"], how="left").merge(pd.DataFrame(pol), on=["field", "row"], how="left").merge(nuc, on=["field", "row"], how="left")

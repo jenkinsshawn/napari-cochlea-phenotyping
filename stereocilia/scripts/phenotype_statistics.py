@@ -231,7 +231,8 @@ def long_table(FT, drop_share=0.0, adjust=False):
     ro = os.path.join(R, "row_order_fields.csv")
     if os.path.exists(ro):   # straightness and order of the outer hair cell rows (row_order.py)
         add(pd.read_csv(ro), "row", "outer hair cell row order", ["row_line_deviation_um", "row_line_deviation_p90_um", "share_off_line", "share_out_of_order", "row_zigzag_um"])
-    add(CF, "row", "bundle polarity", ["polarity_abs_dev_deg", "polarity_share_off30", "polarity_signed_mean_deg", "polarity_circ_sd_deg", "polarity_neighbor_diff_deg"])
+    add(CF, "row", "bundle polarity", ["polarity_abs_dev_deg", "polarity_share_off30", "polarity_signed_mean_deg", "polarity_circ_sd_deg", "polarity_neighbor_diff_deg",
+                                    "polarity_abs_dev_clean_v_deg", "polarity_v_symmetry", "polarity_clean_v_share"])
     hn = os.path.join(R, "hair_cell_nuclei_fields.csv"); hi = os.path.join(R, "hair_cell_identity_fields.csv")
     NUC_M = ["volume_um3", "equivalent_diameter_um", "elongation", "sphericity", "dapi_total_rel", "dapi_mean_rel", "dapi_cv",
              "chromocenter_count", "chromocenter_share", "chromatin_glcm_contrast", "chromatin_glcm_homogeneity", "depth_um"]
@@ -305,7 +306,7 @@ def long_table(FT, drop_share=0.0, adjust=False):
         allf = pd.concat([allf.copy(), pd.DataFrame({f"flag_{fl}_share": FS[f"flag_{fl}_flagged"] / FS.hair_cells.where(FS.hair_cells > 0)
                                        for fl in ["misoriented", "shape", "no_bundle", "any"] if f"flag_{fl}_flagged" in FS}, index=FS.index)], axis=1)
         add(allf, "cell_type", "spatial: bundle direction",
-            [c for c in ["local_misorient_median_deg", "ohc_directed_share", "flag_misoriented_share", "flag_misoriented_ratio",
+            [c for c in ["local_misorient_median_deg", "ohc_directed_share", "ohc_clean_v_share", "flag_misoriented_share", "flag_misoriented_ratio",
                          "flag_misoriented_next_to_gap_ratio"] if c in allf])
         add(allf, "cell_type", "spatial: orientation and clustering (not validated)",
             [c for c in [f"flag_{fl}_{k}" for fl in ["shape", "no_bundle", "any"] for k in ("share", "ratio")]
