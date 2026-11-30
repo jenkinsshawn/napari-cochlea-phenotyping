@@ -244,7 +244,7 @@ def long_table(FT, drop_share=0.0, adjust=False):
             pd.read_csv(hn)[["field", "cell_type", "nucleus_matched_share"]], on=["field", "cell_type"], how="left")
         HN = HN.rename(columns={m: "nucleus " + m for m in NUC_M}); nm_ = ["nucleus " + m for m in NUC_M]
         add(HN[HN.cell_type == "IHC"], "cell_type", "inner hair cell nuclei and chromatin", nm_)
-        add(HN[HN.cell_type != "IHC"], "cell_type", "outer hair cell nuclei and chromatin (not validated)", nm_ + ["nucleus_matched_share"])
+        add(HN[HN.cell_type != "IHC"], "cell_type", "outer hair cell nuclei and chromatin", nm_ + ["nucleus_matched_share"])
     else:
         add(CF[CF.row.isin(["OHC2", "OHC3"])], "row", "outer hair cell nuclei (not validated)", ["nucleus_area_um2", "nucleus_volume_um3", "nucleus_depth_um"])
     if os.path.exists(hi):   # marker identity (hair_cell_identity.py)
