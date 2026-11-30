@@ -292,6 +292,7 @@ def long_table(FT, drop_share=0.0, adjust=False):
     if os.path.exists(sp):
         FS = pd.read_csv(sp)
         rows_sp = {"spacing and packing": ["spacing_cv", "regularity_index", "gaps", "doubles"],
+                   "bundle direction": ["dir_R", "dir_circ_sd_deg", "dir_drift_deg_per_100um"],
                    "orientation and clustering (not validated)": ["notch_R", "notch_circ_sd_deg", "notch_drift_deg_per_100um", "notch_share_pointing_inward", "axis_R", "axis_circ_sd_deg"]}
         for fam, ms in rows_sp.items():
             for rw in ["IHC", "OHC1", "OHC2", "OHC3"]:
@@ -303,9 +304,12 @@ def long_table(FT, drop_share=0.0, adjust=False):
             "gap_joins_along_ratio", "gap_pairs_across_ratio"] if c in FS])
         allf = pd.concat([allf.copy(), pd.DataFrame({f"flag_{fl}_share": FS[f"flag_{fl}_flagged"] / FS.hair_cells.where(FS.hair_cells > 0)
                                        for fl in ["misoriented", "shape", "no_bundle", "any"] if f"flag_{fl}_flagged" in FS}, index=FS.index)], axis=1)
+        add(allf, "cell_type", "spatial: bundle direction",
+            [c for c in ["local_misorient_median_deg", "ohc_directed_share", "flag_misoriented_share", "flag_misoriented_ratio",
+                         "flag_misoriented_next_to_gap_ratio"] if c in allf])
         add(allf, "cell_type", "spatial: orientation and clustering (not validated)",
-            [c for c in ["local_misorient_median_deg"] + [f"flag_{fl}_{k}" for fl in ["misoriented", "shape", "no_bundle", "any"] for k in ("share", "ratio")]
-             + [f"flag_{fl}_next_to_gap_ratio" for fl in ["misoriented", "shape", "no_bundle"]] if c in allf])
+            [c for c in [f"flag_{fl}_{k}" for fl in ["shape", "no_bundle", "any"] for k in ("share", "ratio")]
+             + [f"flag_{fl}_next_to_gap_ratio" for fl in ["shape", "no_bundle"]] if c in allf])
     # similarity of neighboring cells (spatial_covariance.py): global Moran's I of each measure per field
     mp = os.path.join(R, "spatial", "moran_field.csv")
     if os.path.exists(mp):

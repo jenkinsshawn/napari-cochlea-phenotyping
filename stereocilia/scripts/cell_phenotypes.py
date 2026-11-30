@@ -3,7 +3,8 @@
 Input (official run folders from pipeline_settings):
   RESULTS\\hair_cell_rows_cells.csv     outer hair cells with row and position along the row (u)
   cell outlines from pipeline_settings.cell_labels_path (hand-corrected where they exist)
-  RESULTS\\ohc_bundles_v2_cells.csv     bundle direction relative to the local row axis (direction_deg; 0 = expected)
+  RESULTS\\spatial\\cells_spatial.csv bundle direction relative to the local row axis (sym_deg, symmetry axis of the V;
+                                       0 = straight outward); RESULTS\\ohc_bundles_v2_cells.csv direction_deg if absent
   RESULTS\\ihc_nuclei_all_nuclei.csv    Cellpose nuclei with depth plane and Calb2 shell
 
 Per cell (hair_cell_surface_polarity_cells.csv): surface area, perimeter, eccentricity, solidity, elongation (long /
@@ -71,7 +72,13 @@ def cells():
     for f, idx in C.groupby("field").groups.items():
         g = C.loc[idx]; d, _ = cKDTree(g[["x", "y"]].values).query(g[["x", "y"]].values, k=2); nn.loc[idx] = d[:, 1] * PX
     C["nearest_cell_um"] = nn
-    ob = pd.read_csv(os.path.join(S.RESULTS, "ohc_bundles_v2_cells.csv")); ob = ob[ob.measured.astype(bool)]
+    # bundle direction: symmetry axis of the V (spatial_stats.py, cells_spatial.csv sym_deg); the curve fit of
+    # ohc_bundles_v2.py only where no spatial table exists
+    spc = os.path.join(S.RESULTS, "spatial", "cells_spatial.csv")
+    if os.path.exists(spc) and "sym_deg" in pd.read_csv(spc, nrows=1).columns:
+        ob = pd.read_csv(spc, usecols=["field", "x", "y", "sym_deg"]).dropna().rename(columns={"sym_deg": "direction_deg"})
+    else:
+        ob = pd.read_csv(os.path.join(S.RESULTS, "ohc_bundles_v2_cells.csv")); ob = ob[ob.measured.astype(bool)]
     C["direction_deg"] = np.nan
     for f, idx in C.groupby("field").groups.items():
         b = ob[ob.field == f]

@@ -32,6 +32,8 @@ def name(m):
              "ohc_interior_share_6_neighbors": "share of interior outer hair cells with 6 neighbors", "row_distance_IHC_OHC1_um": "distance inner row to outer row 1 (µm)",
              "row_distance_OHC1_OHC2_um": "distance outer row 1 to row 2 (µm)", "row_distance_OHC2_OHC3_um": "distance outer row 2 to row 3 (µm)",
              "stagger_OHC2_vs_OHC1": "stagger of row 2 against row 1 (fraction of spacing)", "stagger_OHC3_vs_OHC2": "stagger of row 3 against row 2 (fraction of spacing)",
+             "dir_R": "bundle direction alignment (mean resultant length)", "dir_circ_sd_deg": "bundle direction spread (circular SD, °)",
+             "dir_drift_deg_per_100um": "bundle direction drift along the row (° per 100 µm)", "ohc_directed_share": "share of outer hair cells with a bundle direction",
              "notch_R": "notch direction alignment (mean resultant length)", "notch_circ_sd_deg": "notch direction spread (circular SD, °)",
              "notch_drift_deg_per_100um": "notch direction drift along the row (° per 100 µm)", "notch_share_pointing_inward": "share of notches pointing inward",
              "axis_R": "bundle axis alignment (mean resultant length)", "axis_circ_sd_deg": "bundle axis spread (circular SD, °)",

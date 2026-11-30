@@ -11,9 +11,10 @@ standardized within each field and row first, so rows with different typical siz
 place gradient) is part of the mean, so the correlation describes neighbors beyond the gradient. Local
 depth and slope of the tissue surface are covariates, because they change smoothly across a field and would otherwise
 appear as spatial correlation. Outer hair cells (rows 1 to 3 together) give a range along and a range across the
-rows; inner hair cells form one row and give a range along the row only. Orientation uses the notch direction of
-outer hair cells (deviation from the row mean); for orientation the range along the row is the distance over which
-planar polarity stays coordinated.
+rows; inner hair cells form one row and give a range along the row only. Bundle direction (outer
+hair cells) is each bundle's deviation from its row mean direction, from the symmetry axis of the V (spatial_stats.py).
+Within a field hand-clicked directions vary by about 9 degrees (SD); the automatic deviations follow the hand ones at
+Spearman 0.55 and add about 10 degrees of their own scatter, which lowers the fitted similarity of neighbors.
 
 Per mouse, cell type and measure it reports
     range_along_um, range_across_um   distance over which the shared correlation falls by a factor e
@@ -63,7 +64,6 @@ RANGE_BOUNDS_UM = (0.5, 200.0)
 NUCLEUS_MATCH_PX = 30           # outer hair cell nucleus to cell center, pixels (cells are about 80 pixels apart)
 IHC_NUCLEUS_MATCH_PX = 45       # inner hair cell nucleus center to cell top, pixels (half the cell spacing)
 CELL_MEASURES = {               # column in the cell table: readable name
-    "dev_deg": "notch direction, deviation from row mean (degrees)",
     "span_um": "bundle span (um)",
     "v_angle_deg": "bundle V angle (degrees)",
     "height_median_um": "bundle height (um)",
@@ -73,6 +73,7 @@ CELL_MEASURES = {               # column in the cell table: readable name
     "nucleus_elongation": "nucleus elongation",
     "nucleus_sphericity": "nucleus sphericity",
     "nucleus_chromatin_glcm_contrast": "nucleus chromatin GLCM contrast",
+    "dev_deg": "bundle direction, deviation from row mean (degrees)",
 }
 ORIENTATION_ONLY_OHC = {"dev_deg"}
 FIELD_SETS = (("flagged fields left out", True), ("all fields", False))

@@ -74,7 +74,7 @@ FIG = os.path.join(S.FIGURES, "spatial")
 PX = S.PX_UM
 ROWS = ["IHC", "OHC1", "OHC2", "OHC3"]
 DAMAGED = dict(S.DAMAGED)   # field: reason (pipeline_settings.py)
-MISORIENT_DEG = 45       # notch direction more than this from the row mean (the measure disagrees with clear V shapes by 24 degrees, median)
+MISORIENT_DEG = 45       # bundle direction (symmetry axis) more than this from the row mean; hand-clicked directions vary by 9 degrees (SD) within a field
 NOTCH_MARGIN_PX = 5      # notch search stays 0.5 um inside the cell outline
 PAINT = os.path.join(S.WORK, 'paint_stacks')
 CLEAR_V_UM = 0.5          # bundles bulging at least this far to one side of their chord have a readable direction
@@ -151,8 +151,80 @@ def load_field(field):
         b = b.merge(bundle_axes(field, b, t), on="cell", how="left")
         cells = cells.merge(b, on="cell", how="left")
         cells = cells.merge(notches(field, t, b), on="cell", how="left")
+        cells = cells.merge(symmetry_directions(field, t), on="cell", how="left")
+        unclear = (cells.v_vertex_outward < POLARITY_UNCLEAR) & (cells.notch_deg.abs() > 90)
+        cells.loc[unclear, "sym_deg"] = np.nan; cells.loc[unclear, "sym_status"] = "polarity unclear"
     cells.insert(0, "field", field)
     return cells.reset_index(drop=True)
+
+
+SYM_PLANES_UM = (1.2, 3.0)   # bundle heights above the plate used for the symmetry axis
+SYM_SIGMA_UM = 4.0           # Gaussian weight around the bundle center
+SYM_RADIUS_UM = 6.0          # window; cells whose window leaves the image get no direction
+SYM_MIN_SCORE = 0.79         # least symmetric quarter of bundles in the hand reference left without a direction
+SYM_HALF_PX = 70
+POLARITY_UNCLEAR = -0.3     # V outline pointing inward this clearly (and the notch too): no direction for the cell
+
+
+def symmetry_directions(field, types):
+    """Direction of each outer hair cell bundle from the axis of mirror symmetry of its V. Image: mean phalloidin
+    SYM_PLANES_UM above the plate (paint stacks), background (median) removed, weighted by a Gaussian of
+    SYM_SIGMA_UM around the bundle's brightness-weighted center (the cell's bundle outline, dilated). The axis is
+    the line through that center about which the image best matches its mirror image (correlation, 1 degree
+    steps); its end toward the outer side of the row is taken (bundles of the organ of Corti point outward).
+    sym_deg: in the row frame (0 = straight across toward the outer side); sym_score: the correlation; cells under
+    SYM_MIN_SCORE, at the image edge or without a bundle outline get no direction. Outer hair cell bundles point
+    away from the inner hair cells, so the outer end of the axis is taken; v_vertex_outward (correlation of
+    distance from the axis with position along it, in the bundle outline, sign reversed) checks this from the V
+    itself and is positive for 94% of the hand-clicked cells (load_field marks a cell "polarity unclear" when
+    this and the notch both point inward; 7 of 1,135 outer hair cells, none of them a clear reversed V). Against hand-clicked facing
+    axes of 92 outer hair cells in 6 fields: median error 5.3 degrees on the 56 directed cells (fields 4.4 to 12.0),
+    Spearman correlation 0.55 between hand and automatic deviations from the field mean direction."""
+    from scipy import ndimage as ndi
+    z = np.load(os.path.join(PAINT, field + ".npz")); off = z["offsets_um"]
+    sel = (off >= SYM_PLANES_UM[0]) & (off <= SYM_PLANES_UM[1])
+    if not sel.any(): return pd.DataFrame(columns=["cell", "sym_deg", "sym_score", "sym_status"])
+    img = z["phal"][sel].astype(np.float32).mean(0)
+    lab = np.load(os.path.join(BUNDLES, field + "_bundles.npy")) if os.path.exists(os.path.join(BUNDLES, field + "_bundles.npy")) else np.zeros(img.shape, int)
+    H = SYM_HALF_PX; yy, xx = np.mgrid[-H:H + 1, -H:H + 1].astype(np.float32)
+    angles = np.radians(np.arange(0, 180, 1.0)); rows = []
+    for _, cel in types[types.row.str.startswith("OHC")].groupby("cell"):
+        r0 = cel.iloc[0]; cx, cy = cel.x.mean(), cel.y.mean(); y0, x0 = int(round(cy)), int(round(cx))
+        P = np.zeros((2 * H + 1, 2 * H + 1), np.float32); Lb = np.zeros(P.shape, lab.dtype)
+        ys, xs = slice(max(y0 - H, 0), min(y0 + H + 1, img.shape[0])), slice(max(x0 - H, 0), min(x0 + H + 1, img.shape[1]))
+        oy, ox = ys.start - (y0 - H), xs.start - (x0 - H)
+        P[oy:oy + ys.stop - ys.start, ox:ox + xs.stop - xs.start] = img[ys, xs]; Lb[oy:oy + ys.stop - ys.start, ox:ox + xs.stop - xs.start] = lab[ys, xs]
+        rec = dict(cell=r0.cell, sym_deg=np.nan, sym_score=np.nan, sym_status="no bundle")
+        labs, cnt = np.unique(Lb[np.hypot(yy, xx) < 40], return_counts=True); cand = [(c_, l_) for l_, c_ in zip(labs, cnt) if l_ > 0]
+        B = np.where(P > 0, np.maximum(P - (np.median(P[P > 0]) if (P > 0).any() else 0), 0), 0)
+        if cand:
+            w0 = B * ndi.binary_dilation(Lb == max(cand)[1], iterations=4)
+            if w0.sum() > 0:
+                cyc, cxc = (w0 * yy).sum() / w0.sum(), (w0 * xx).sum() / w0.sum()
+                r2 = (yy - cyc) ** 2 + (xx - cxc) ** 2; dsk = r2 < (SYM_RADIUS_UM / PX) ** 2
+                if (P[dsk] == 0).mean() > 0.01:
+                    rec["sym_status"] = "image edge"
+                else:
+                    Bg = B * np.exp(-r2 / (2 * (SYM_SIGMA_UM / PX) ** 2)); best = (-2.0, 0.0)
+                    dx, dy = xx - cxc, yy - cyc
+                    for a in angles:
+                        ux, uy = np.cos(a), np.sin(a); pr = dx * ux + dy * uy
+                        Rf = ndi.map_coordinates(Bg, [cyc + 2 * pr * uy - dy + H, cxc + 2 * pr * ux - dx + H], order=1, mode="constant")
+                        cc = np.corrcoef(Bg[dsk], Rf[dsk])[0, 1]
+                        if cc > best[0]: best = (cc, a)
+                    u = np.array([np.cos(best[1]), np.sin(best[1])])
+                    along, across = np.array([r0.along_dx, r0.along_dy]), np.array([r0.across_dx, r0.across_dy])
+                    if u @ across < 0: u = -u                       # end of the axis toward the outer side of the row
+                    ang = float(np.degrees(np.arctan2(u @ along, u @ across)))
+                    # polarity check from the V outline: the arms spread apart away from the vertex, so distance from
+                    # the axis falls toward the vertex. v_vertex_outward > 0: the vertex lies on the outer side.
+                    bm = (Lb == max(cand)[1]) & dsk; ma = (dx * u[0] + dy * u[1])[bm]; mp = np.abs(-dx * u[1] + dy * u[0])[bm]
+                    pol = float(-np.corrcoef(ma, mp)[0, 1]) if bm.sum() > 10 else np.nan
+                    ok = best[0] >= SYM_MIN_SCORE
+                    rec.update(sym_deg=ang if ok else np.nan, sym_axis_deg=ang, sym_score=float(best[0]), v_vertex_outward=pol,
+                               sym_status="directed" if ok else "not symmetric enough")
+        rows.append(rec)
+    return pd.DataFrame(rows)
 
 
 def bundle_axes(field, b, types):
@@ -319,19 +391,27 @@ def stagger(c, sp):
 
 # ---------------- orientation ----------------
 def orientation(c, nb):
-    """Per row: direction of the notch (outer hair cells; circular statistics) and the bundle
-    axis (all rows; axial statistics). Per cell: deviation of the notch direction from its row
-    mean (dev_deg), local misorientation (dev_deg against the circular mean of neighbors' dev_deg),
-    and the bundle axis deviation from its row mean (axis_dev_deg)."""
-    c["dev_deg"] = np.nan; c["local_misorient_deg"] = np.nan; c["axis_dev_deg"] = np.nan
+    """Per row: bundle direction (outer hair cells; symmetry axis of the V, symmetry_directions; circular
+    statistics), direction of the notch (kept for comparison) and the bundle axis (all rows; axial statistics).
+    Per cell: deviation of the bundle direction from its row mean (dev_deg), local misorientation (dev_deg
+    against the circular mean of neighbors' dev_deg), the same for the notch (notch_dev_deg), and the bundle
+    axis deviation from its row mean (axis_dev_deg)."""
+    if "sym_deg" not in c: c["sym_deg"] = np.nan
+    c["dev_deg"] = np.nan; c["notch_dev_deg"] = np.nan; c["local_misorient_deg"] = np.nan; c["axis_dev_deg"] = np.nan
     stats = []
     usable = c.axis_deg.notna() & (c.shape_check != "not found")
     for r in ROWS:
         s = {"row": r}
+        m = (c.row == r) & c.sym_deg.notna()
+        d = circ_summary(c.loc[m, "sym_deg"].values)
+        if np.isfinite(d["mean_deg"]):
+            c.loc[m, "dev_deg"] = wrap(c.loc[m, "sym_deg"] - d["mean_deg"])
+        d["drift_deg_per_100um"] = 100 * circ_linear_slope(c.loc[m, "along_um"].values, c.loc[m, "sym_deg"].values)
+        s.update({f"dir_{k}": v for k, v in d.items()})
         m = (c.row == r) & c.notch_deg.notna()
         n = circ_summary(c.loc[m, "notch_deg"].values)
         if np.isfinite(n["mean_deg"]):
-            c.loc[m, "dev_deg"] = wrap(c.loc[m, "notch_deg"] - n["mean_deg"])
+            c.loc[m, "notch_dev_deg"] = wrap(c.loc[m, "notch_deg"] - n["mean_deg"])
         n["drift_deg_per_100um"] = 100 * circ_linear_slope(c.loc[m, "along_um"].values, c.loc[m, "notch_deg"].values)
         n["share_pointing_inward"] = float((c.loc[m, "notch_deg"].abs() > 90).mean()) if m.any() else np.nan
         s.update({f"notch_{k}": v for k, v in n.items()})
@@ -515,6 +595,9 @@ def run_field(field, c=None, draw=True):
         for k in r.index:
             if k != "row": rec[f"{r.row}_{k}"] = r[k]
     rec["local_misorient_median_deg"] = c.local_misorient_deg.median()
+    ohc = c.row.str.startswith("OHC")
+    rec["ohc_directed_share"] = float(c.loc[ohc, "sym_deg"].notna().mean()) if ohc.any() else np.nan
+    rec["ohc_polarity_unclear"] = int((c.loc[ohc].get("sym_status", pd.Series(dtype=str)) == "polarity unclear").sum())
     rec["orientation_corr_length_um"] = corr_len
     for flag in ("flag_misoriented", "flag_shape", "flag_no_bundle", "flag_any"):
         jc = join_count(c[flag].values.astype(bool), c.row.values, E, valid)

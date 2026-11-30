@@ -174,7 +174,6 @@ def main(argv=None):
     cells.to_csv(os.path.join(sp_out, "cells_spatial.csv"), index=False); fields.to_csv(os.path.join(sp_out, "fields_spatial.csv"), index=False)
 
     measures = {"area_um2": "apical surface area (um2)"}
-    if "notch_deg" in cells and cells.notch_deg.notna().any(): measures["dev_deg"] = "bundle direction, deviation from row mean (degrees)"
     measures.update({k: k for k in extra})
     meta = c.groupby("field")[["mouse", "group", "turn"]].first().reset_index()
     SC.analyze_cells(cells, damaged, sp_out, measures, mouse=meta.set_index("field").mouse.to_dict().get, verbose=False)
