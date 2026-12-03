@@ -37,7 +37,7 @@ CANON = {"pillar": 4.0, "OHC1": 17.0, "OHC2": 26.5, "OHC3": 35.0, "OHC4": 44.0}
 
 
 def _field(fl):
-    z = np.load(os.path.join(W, "fields", fl + ".npz")); return z, [str(s) for s in z["stains"]]
+    z = np.load(os.path.join(W, "fields", fl + ".npz")); return z, S.roles(z["stains"])
 
 
 def _scale(c, hi=99.5):
@@ -58,11 +58,11 @@ def plate_peaks(img, sig_um=2.3, min_um=4.0, thr=0.05):
 
 
 def calb2_surface(fl):
-    z, st = _field(fl); return _scale(ndi.gaussian_filter(z["surface_layers"][st.index("Calb2")].astype(float), 1.0 / PX))
+    z, st = _field(fl); return _scale(ndi.gaussian_filter(z["surface_layers"][st.index("hc_body")].astype(float), 1.0 / PX))
 
 
 def calb2_projection(fl):
-    z, st = _field(fl); return _scale(z["maxproj"][st.index("Calb2")])
+    z, st = _field(fl); return _scale(z["maxproj"][st.index("hc_body")])
 
 
 def calb2_band(fl, thr=0.25):

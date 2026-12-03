@@ -50,16 +50,17 @@ IN_ROW_UM = 8.0                                # across-row distance from the in
 
 def flat_stain(field, stain):
     import nd2
-    z = np.load(os.path.join(FIELDS, field + ".npz"), allow_pickle=True); st = [str(s) for s in z["stains"]]
-    D = PS.read_raw(field, st.index(stain)).astype(np.float32)
+    z = np.load(os.path.join(FIELDS, field + ".npz"), allow_pickle=True); st = PS.roles(z["stains"])
+    D = PS.read_raw(field, st.index(PS.role_of(stain))).astype(np.float32)
     S = ndi.gaussian_filter(z["surface"].astype(np.float32), 20)
-    D = D[:, :1024, :1024].reshape(D.shape[0], 512, 2, 512, 2).mean((2, 4)); S = S[::2, ::2]
-    yy, xx = np.mgrid[0:512, 0:512].astype(np.float32)
+    h2, w2 = D.shape[1] // 2, D.shape[2] // 2       # 2 x 2 binning of any image size (1024 x 1024 gives 512 x 512)
+    D = D[:, :2 * h2, :2 * w2].reshape(D.shape[0], h2, 2, w2, 2).mean((2, 4)); S = S[:2 * h2:2, :2 * w2:2]
+    yy, xx = np.mgrid[0:h2, 0:w2].astype(np.float32)
     return np.stack([ndi.map_coordinates(D, [S + d / 0.3, yy, xx], order=1, mode="nearest") for d in DEPTHS_UM])
 
 
 def field_nuclei(field):
-    L = np.load(os.path.join(NUCLEI, field + "_nuclei.npz"))["labels"]; C2 = flat_stain(field, "Calb2")
+    L = np.load(os.path.join(NUCLEI, field + "_nuclei.npz"))["labels"]; C2 = flat_stain(field, "hc_body")
     bg = float(np.percentile(C2, BG_PCT)); objs = ndi.find_objects(L); rows = []
     for i in np.unique(L[L > 0]):
         sl = objs[i - 1]; sl = tuple(slice(max(s.start - 6, 0), min(s.stop + 6, L.shape[d])) for d, s in enumerate(sl))

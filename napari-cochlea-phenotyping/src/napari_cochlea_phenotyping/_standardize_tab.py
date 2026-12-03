@@ -16,6 +16,7 @@ from qtpy.QtWidgets import (QButtonGroup, QComboBox, QDoubleSpinBox, QFileDialog
                             QTableWidgetItem, QVBoxLayout, QWidget)
 
 from ._session import KNOWN_STAINS, StandardizeSession, side_view
+from ._roles import roles as roles_of
 
 OK, WARN = "#2e7d32", "#b26a00"
 
@@ -225,9 +226,10 @@ class StandardizeTab(QWidget):
         if f is None:
             return None
         info = self.session.infos[f]; st = self.session.stains_of(f)
-        if "Phalloidin" not in st:
-            self.status.setText(f"<span style='color:{WARN}'>{f} has no phalloidin channel; pick another image</span>"); return None
-        ph = read_stack(info.path)[:, st.index("Phalloidin")]; sv = side_view(ph); dz, dy, dx = info.voxel_um
+        rl = roles_of(st)
+        if "actin" not in rl:
+            self.status.setText(f"<span style='color:{WARN}'>{f} has no actin (phalloidin) channel; pick another image</span>"); return None
+        ph = read_stack(info.path)[:, rl.index("actin")]; sv = side_view(ph); dz, dy, dx = info.voxel_um
         if self.viewer is not None:
             self.viewer.add_image(sv, name=f"{f} side view (plane number increases downward)", scale=(dz, dx), colormap="gray")
         return sv

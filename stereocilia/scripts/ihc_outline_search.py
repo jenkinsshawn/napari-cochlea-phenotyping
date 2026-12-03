@@ -70,7 +70,7 @@ def standing_reference():
 def folded_reference():
     p = os.path.join(S.TUNING, "ihc_folded_paint_both_sets_vs_auto_2026-11-10.csv")
     f = pd.read_csv(p); f["mouse"] = f.field.str.split(" ").str[0]; f["kind"] = "folded"; f["stacks"] = STACKS_OLD
-    f["turn"] = f.field.str.extract(r"(APEX|MIDDLE|BASE)", expand=False).str.lower()
+    f["turn"] = f.field.map(S.turn_of)
     return f[["set", "item", "field", "cell", "group", "turn", "mouse", "kind", "stacks", "paint_ext"]]
 
 

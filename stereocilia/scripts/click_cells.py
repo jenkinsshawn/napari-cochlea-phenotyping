@@ -80,12 +80,12 @@ class Tool:
     def load(self):
         f = self.fields[self.k]
         self.cls = "OHC1"                                                    # each field starts on the first outer row
-        z = np.load(os.path.join(FIELDS, f + ".npz")); st = list(z["stains"])
+        z = np.load(os.path.join(FIELDS, f + ".npz")); st = S.roles(z["stains"])
         self.px = float(z["voxel_um"][2])
         for lyr in list(self.v.layers):
             self.v.layers.remove(lyr)
-        self.v.add_image(scaled(z["surface_layers"][st.index("Phalloidin")]), name="phalloidin", colormap="gray", blending="additive")
-        self.v.add_image(scaled(z["maxproj"][st.index("Calb2")]), name="Calb2", colormap="magenta", blending="additive", opacity=0.45)
+        self.v.add_image(scaled(z["surface_layers"][st.index("actin")]), name="phalloidin", colormap="gray", blending="additive")
+        self.v.add_image(scaled(z["maxproj"][st.index("hc_body")]), name="Calb2", colormap="magenta", blending="additive", opacity=0.45)
         lab = os.path.join(CORR, f + "_cells.npy")
         lab = np.load(lab) if os.path.exists(lab) else np.load(os.path.join(CELLS, "v1", f + ".npy"))
         o = self.v.add_labels(lab.astype(np.int32), name="outlines", opacity=0.25); o.contour = 1

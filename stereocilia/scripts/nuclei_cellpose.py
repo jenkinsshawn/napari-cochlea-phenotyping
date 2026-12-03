@@ -37,9 +37,9 @@ def central_time():
 def flattened_planes(field, crop=None):
     """DAPI planes at fixed depths below the smoothed surface, binned 2 x 2 (planes, y, x), scaled 0-1."""
     import nd2
-    z = np.load(os.path.join(FIELDS, field + ".npz"), allow_pickle=True); st = [str(s) for s in z["stains"]]
-    if "DAPI" not in st or np.ndim(z["surface"]) != 2: return None   # e.g. AR1065: no phalloidin, so no surface map
-    D = PS.read_raw(field, st.index("DAPI")).astype(np.float32)
+    z = np.load(os.path.join(FIELDS, field + ".npz"), allow_pickle=True); st = PS.roles(z["stains"])
+    if "nuclei" not in st or np.ndim(z["surface"]) != 2: return None   # e.g. AR1065: no phalloidin, so no surface map
+    D = PS.read_raw(field, st.index("nuclei")).astype(np.float32)
     S = ndi.gaussian_filter(z["surface"].astype(np.float32), 20)
     if crop is not None: y0, y1, x0, x1 = crop; D = D[:, y0:y1, x0:x1]; S = S[y0:y1, x0:x1]
     ny, nx = D.shape[1] // BIN * BIN, D.shape[2] // BIN * BIN
@@ -68,7 +68,7 @@ def main():
     fields = [f for f in fields if os.path.exists(os.path.join(RAW, f + ".nd2"))]
     for i, f in enumerate(fields, 1):
         dst = os.path.join(OUT, f + "_nuclei.npz")
-        if os.path.exists(dst): print(f"{i}/{len(fields)} {f}: already done", flush=True); continue
+        if PS.is_current(dst, f): print(f"{i}/{len(fields)} {f}: already done", flush=True); continue
         t0 = time.time(); L = run_field(f, model)
         if L is None: print(f"{i}/{len(fields)} {f}: skipped, no DAPI or no surface map", flush=True); continue
         np.savez_compressed(dst, labels=L, depth_um=DEPTHS_UM, px_um=PX * BIN); n = len(np.unique(L)) - 1

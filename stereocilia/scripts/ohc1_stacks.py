@@ -27,18 +27,18 @@ LO_UM, HI_UM, HALF_UM = -2.0, 8.0, 6.0
 
 def run_field(field, R):
     dst = os.path.join(OUT, field + ".npz")
-    if os.path.exists(dst): return "already done"
+    if S.is_current(dst, field): return "already done"
     rp = ist.raw_path(field)
     if rp is None: return "no image file"
     zf, st = hr._field(field)
-    if "Phalloidin" not in st: return "no phalloidin"
+    if "actin" not in st: return "no phalloidin"
     C = R[(R.field == field) & (R.row == "OHC1")].sort_values("u").reset_index(drop=True)
     if len(C) < 3: return "fewer than 3 first-row cells"
     far = R[(R.field == field) & (R.row == "OHC3")][["x", "y"]].values.mean(0) if ((R.field == field) & (R.row == "OHC3")).any() else None
     import nd2
     arr = S.read_raw(field)
     offs = np.arange(int(round(LO_UM / ist.DZ)), int(round(HI_UM / ist.DZ)) + 1); surf = zf["surface"]
-    ph = ist.flattened(arr[:, st.index("Phalloidin")], surf, offs); pm = ist.flattened(arr[:, st.index("PMCA2")], surf, offs) if "PMCA2" in st else None
+    ph = ist.flattened(arr[:, st.index("actin")], surf, offs); pm = ist.flattened(arr[:, st.index("bundle_marker")], surf, offs) if "bundle_marker" in st else None
     del arr
     ang = ist.row_angles(C); cuts, cutp, rows = [], [], []   # cut-out width passed to ist.cutout, so fields can run at once
     try:

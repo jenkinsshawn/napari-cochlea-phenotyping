@@ -55,9 +55,9 @@ def field_row(fld):
     surf = z["surface"].astype(float); s = surf[np.isfinite(surf)]
     if s.size:
         lo, hi = np.percentile(s, [5, 95]); o["surface_tilt_um"] = float((hi - lo) * dz * ZS); o["surface_depth_um"] = float(np.median(s) * dz * ZS)
-    stains = [str(x) for x in z["stains"]]
-    if "DAPI" in stains:
-        d = z["maxproj"][stains.index("DAPI")].astype(np.float32); b = np.percentile(d, 5); nuc = d > np.percentile(d, 90)
+    stains = S.roles(z["stains"])
+    if "nuclei" in stains:
+        d = z["maxproj"][stains.index("nuclei")].astype(np.float32); b = np.percentile(d, 5); nuc = d > np.percentile(d, 90)
         sig = np.median(d[nuc]) - b
         o["dapi_noise_to_signal"] = float(noise_sd(d, ~ndi.binary_dilation(nuc, iterations=5)) / sig) if sig > 0 else np.nan
     ps = os.path.join(S.WORK, "paint_stacks", fld + ".npz")
@@ -84,8 +84,8 @@ def main():
     im = os.path.join(S.RESULTS, "imaging_settings_by_field.csv")
     if os.path.exists(im):
         I = pd.read_csv(im); I["dose"] = pd.to_numeric(I.laser_power_pct, errors="coerce") * pd.to_numeric(I.exposure_ms, errors="coerce")
-        for st, col in [("Phalloidin", "phal_dose"), ("DAPI", "dapi_dose")]:
-            Q = Q.merge(I[I.stain == st].groupby("field").dose.first().rename(col), left_on="field", right_index=True, how="left")
+        for st, col in [("actin", "phal_dose"), ("nuclei", "dapi_dose")]:
+            Q = Q.merge(I[(I.role if "role" in I else I.stain.map(S.role_of)) == st].groupby("field").dose.first().rename(col), left_on="field", right_index=True, how="left")
     Q.to_csv(os.path.join(S.RESULTS, "field_quality.csv"), index=False); print(f"field quality: {len(Q)} fields")
 
 

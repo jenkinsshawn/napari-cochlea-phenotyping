@@ -108,12 +108,18 @@ def test_version_1_settings_still_load(tmp_path):
     s = DatasetSettings.load(str(p)); assert s.stains_for("any field", ["DAPI", "Cy5"]) == ["DAPI", "Phalloidin"]
 
 
-def test_panel_without_phalloidin_is_set_aside(tmp_path):
+def test_panel_without_phalloidin_is_kept(tmp_path):
     write(str(tmp_path / "AR1 Calb2 Phall BASE.ome.tif"))
     write(str(tmp_path / "AR9 Prestin Calb2 CtBP2 BASE.ome.tif"), c=4, names=["EGFP", "TRITC", "Cy5", "DAPI"])
     s = StandardizeSession(); s.add_paths([str(tmp_path)])
-    s.confirm_stains()                                          # the Prestin panel has unnamed channels but no phalloidin
-    assert s.stains_confirmed and s.set_aside() == {"AR9 Prestin Calb2 CtBP2 BASE": "not measured: no phalloidin channel"}
+    with pytest.raises(ValueError):                             # its channels must be named first
+        s.confirm_stains()
+    p = "Calb2, CtBP2, Prestin"
+    for ch, st in [("EGFP", "Prestin"), ("TRITC", "Calb2"), ("Cy5", "CtBP2")]:
+        s.set_stain(ch, st, panel=p)
+    s.confirm_stains()
+    assert s.stains_confirmed and s.set_aside() == {}           # kept: steps that need actin skip it, others still run
+    assert s.panels_without_phalloidin() == ["Calb2, CtBP2, Prestin"]
 
 
 def test_groups_table_loaded_and_saved(tmp_path):

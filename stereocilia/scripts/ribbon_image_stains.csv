@@ -1,0 +1,39 @@
+stem,ch0,ch1,ch2,ch3,pillar_side,file,sub,px,how
+AR475_P3-1_Calb2Ctbp2Glur2_21Jul25_60X_AXR_EPH,DAPI,GluR2,CtBP2,Calb2,up,AR475_P3-1_Calb2Ctbp2Glur2_21Jul25_60X_AXR_EPH.nd2,,0.1439,checked by eye on channel projections 2 Dec 2026
+AR475_P3-2_Calb2Ctbp2Glur2_21Jul25_60X_AXR_EPH,DAPI,GluR2,CtBP2,Calb2,up,AR475_P3-2_Calb2Ctbp2Glur2_21Jul25_60X_AXR_EPH.nd2,,0.1439,checked by eye on channel projections 2 Dec 2026
+AR476_P3-1_Calb2Ctbp2Glur2_21Jul25_60X_AXR_EPH,DAPI,GluR2,CtBP2,Calb2,up-right,AR476_P3-1_Calb2Ctbp2Glur2_21Jul25_60X_AXR_EPH.nd2,,0.1439,checked by eye on channel projections 2 Dec 2026
+AR476_P3-2_Calb2Ctbp2Glur2_21Jul25_60X_AXR_EPH,DAPI,GluR2,CtBP2,Calb2,right,AR476_P3-2_Calb2Ctbp2Glur2_21Jul25_60X_AXR_EPH.nd2,,0.1439,checked by eye on channel projections 2 Dec 2026
+JW1517_Bhlhb5IA1FF_Calb2Ctbp2Glur2_Sora_002,Calb2,CtBP2,GluR2,DAPI,,JW1517_Bhlhb5IA1FF_Calb2Ctbp2Glur2_Sora_002.nd2,,0.0232,checked by eye on channel projections 2 Dec 2026
+JW1517_Bhlhb5IA1FF_Calb2Ctbp2vacht_W1_001,Calb2,CtBP2,vAChT,DAPI,up-right,JW1517_Bhlhb5IA1FF_Calb2Ctbp2vacht_W1_001.nd2,,0.065,checked by eye on channel projections 2 Dec 2026
+JW1524male_L1_RedvachtFarredCtbp2greencalb2_1721,CtBP2,vAChT,Calb2,DAPI,up,JW1524male_L1_RedvachtFarredCtbp2greencalb2_1721.nd2,,0.0649,checked by eye on channel projections 2 Dec 2026
+JW1525_L1,CtBP2,vAChT,Calb2,DAPI,up,JW1525_L1.nd2,,0.0649,checked by eye on channel projections 2 Dec 2026
+JW1751_BHlhb5IA1FF_Calb2Ctbp2vacht_W1_001,CtBP2,vAChT,Calb2,DAPI,down,JW1751_BHlhb5IA1FF_Calb2Ctbp2vacht_W1_001.nd2,,0.065,checked by eye on channel projections 2 Dec 2026
+JW1753_IA1FF_Calb2Ctbp2vacht_W1_001,CtBP2,vAChT,Calb2,DAPI,left,JW1753_IA1FF_Calb2Ctbp2vacht_W1_001.nd2,,0.065,checked by eye on channel projections 2 Dec 2026
+JW1939_L1_Calb2CtBP2vAChT,DAPI,Calb2,vAChT,CtBP2,down,JW1939_L1_Calb2CtBP2vAChT.nd2,,0.065,checked by eye on channel projections 2 Dec 2026
+JW1939_L3_Calb2CtBP2vAChT60x,DAPI,Calb2,vAChT,CtBP2,right,JW1939_L3_Calb2CtBP2vAChT60x.nd2,,0.1074,checked by eye on channel projections 2 Dec 2026
+JW1946_L3_Calb2CtBP2vAChT60x,DAPI,Calb2,vAChT,CtBP2,down-right,JW1946_L3_Calb2CtBP2vAChT60x.nd2,,0.1074,checked by eye on channel projections 2 Dec 2026
+JW3362 P3 Calb2 Ctbp2 Glur2 60X 41025,DAPI,GluR2,CtBP2,Calb2,,JW3362 P3 Calb2 Ctbp2 Glur2 60X 41025.nd2,,0.1083,"filter pattern of the session, checked by eye on channel projections 3 Dec 2026"
+JW4295_P3_Calb2Ctbp2Glur2_60X_24325,DAPI,GluR2,CtBP2,Calb2,,JW4295_P3_Calb2Ctbp2Glur2_60X_24325.nd2,,0.1083,"filter pattern of the session, checked by eye on channel projections 3 Dec 2026"
+JW2647 P3-1 4325 Glur2 CtBP2 Calb2 60X (reimage) ,GluR2,Calb2,CtBP2,DAPI,,JW2647 P3-1 4325 Glur2 CtBP2 Calb2 60X (reimage) .nd2,,0.1083,"filter pattern of the session, checked by eye on channel projections 3 Dec 2026"
+JW1986_L3_Calb2CtBP2vAChT_60X,DAPI,Calb2,vAChT,CtBP2,,JW1986_L3_Calb2CtBP2vAChT_60X.nd2,,0.1074,"filter pattern of the session, checked by eye on channel projections 3 Dec 2026"
+JW2647 P1-2 32425 Glur2 CtBP2 Calb2 60X,GluR2,Calb2,CtBP2,DAPI,,JW2647 P1-2 32425 Glur2 CtBP2 Calb2 60X.nd2,,0.1083,"filter pattern of the session, checked by eye on channel projections 3 Dec 2026"
+JW2039_P1_31225_Glur2CtBP2Calb2_60X,GluR2,Calb2,CtBP2,DAPI,,JW2039_P1_31225_Glur2CtBP2Calb2_60X.nd2,,0.1083,"filter pattern of the session, checked by eye on channel projections 3 Dec 2026"
+JW3361 P3 Calb2 Ctbp2 Glur2 60X 4725,DAPI,GluR2,CtBP2,Calb2,,JW3361 P3 Calb2 Ctbp2 Glur2 60X 4725.nd2,,0.1083,"filter pattern of the session, checked by eye on channel projections 3 Dec 2026"
+JW4296_P3_Calb2Ctbp2Glur2_60X_24325,DAPI,GluR2,CtBP2,Calb2,,JW4296_P3_Calb2Ctbp2Glur2_60X_24325.nd2,,0.1083,"filter pattern of the session, checked by eye on channel projections 3 Dec 2026"
+JW3265 P3 Calb2 Ctbp2 Glur2 60X 41025,DAPI,GluR2,CtBP2,Calb2,,JW3265 P3 Calb2 Ctbp2 Glur2 60X 41025.nd2,,0.1083,"filter pattern of the session, checked by eye on channel projections 3 Dec 2026"
+JW2650 P3 4725 Glur2 CtBP2 Calb2 60X,GluR2,Calb2,CtBP2,DAPI,,JW2650 P3 4725 Glur2 CtBP2 Calb2 60X.nd2,,0.1083,"filter pattern of the session, checked by eye on channel projections 3 Dec 2026"
+JW3362 P1 Calb2 Ctbp2 Glur2 60X 41025,DAPI,GluR2,CtBP2,Calb2,,JW3362 P1 Calb2 Ctbp2 Glur2 60X 41025.nd2,,0.1083,"filter pattern of the session, checked by eye on channel projections 3 Dec 2026"
+JW3361 P1 Calb2 Ctbp2 Glur2 60X 4725,DAPI,GluR2,CtBP2,Calb2,,JW3361 P1 Calb2 Ctbp2 Glur2 60X 4725.nd2,,0.1083,"filter pattern of the session, checked by eye on channel projections 3 Dec 2026"
+JW2652 P3 32425 Glur2 CtBP2 Calb2 60X,GluR2,Calb2,CtBP2,DAPI,,JW2652 P3 32425 Glur2 CtBP2 Calb2 60X.nd2,,0.1083,"filter pattern of the session, checked by eye on channel projections 3 Dec 2026"
+JW2041 P1 31225 Glur2 CtBP2 Calb2 60X,GluR2,Calb2,CtBP2,DAPI,,JW2041 P1 31225 Glur2 CtBP2 Calb2 60X.nd2,,0.1083,"filter pattern of the session, checked by eye on channel projections 3 Dec 2026"
+JW2647 P1-1 32425 Glur2 CtBP2 Calb2 60X,GluR2,Calb2,CtBP2,DAPI,,JW2647 P1-1 32425 Glur2 CtBP2 Calb2 60X.nd2,,0.1083,"filter pattern of the session, checked by eye on channel projections 3 Dec 2026"
+JW3267 P3 Calb2 Ctbp2 Glur2 60X 4725,DAPI,GluR2,CtBP2,Calb2,,JW3267 P3 Calb2 Ctbp2 Glur2 60X 4725.nd2,,0.1083,"filter pattern of the session, checked by eye on channel projections 3 Dec 2026"
+JW2042 P3 4725 Glur2 CtBP2 Calb2 60X,GluR2,Calb2,CtBP2,DAPI,,JW2042 P3 4725 Glur2 CtBP2 Calb2 60X.nd2,,0.1083,"filter pattern of the session, checked by eye on channel projections 3 Dec 2026"
+JW2652 P1 32425 Glur2 CtBP2 Calb2 60X,GluR2,Calb2,CtBP2,DAPI,,JW2652 P1 32425 Glur2 CtBP2 Calb2 60X.nd2,,0.1083,"filter pattern of the session, checked by eye on channel projections 3 Dec 2026"
+JW2647 P3-2 4325 Glur2 CtBP2 Calb2 60X (reimage) ,GluR2,Calb2,CtBP2,DAPI,,JW2647 P3-2 4325 Glur2 CtBP2 Calb2 60X (reimage) .nd2,,0.1083,"filter pattern of the session, checked by eye on channel projections 3 Dec 2026"
+JW3385__L1_Calb2CtBP2_3425,Calb2,CtBP2,DAPI,,,JW3385__L1_Calb2CtBP2_3425.nd2,,0.1083,"filter pattern of the session, checked by eye on channel projections 3 Dec 2026"
+JW4297_P3_Calb2Ctbp2Glur2_60X_32525,DAPI,GluR2,CtBP2,Calb2,,JW4297_P3_Calb2Ctbp2Glur2_60X_32525.nd2,,0.1083,"filter pattern of the session, checked by eye on channel projections 3 Dec 2026"
+JW3385__L1_Calb2CtBP2_3425_60X,Calb2,CtBP2,DAPI,,,JW3385__L1_Calb2CtBP2_3425_60X.nd2,,0.1083,"filter pattern of the session, checked by eye on channel projections 3 Dec 2026"
+JW4295_P1_Calb2Ctbp2Glur2_24325,DAPI,GluR2,CtBP2,Calb2,,JW4295_P1_Calb2Ctbp2Glur2_24325.nd2,,0.1083,"filter pattern of the session, checked by eye on channel projections 3 Dec 2026"
+JW1986_L1_Calb2CtBP2vAChT,DAPI,Calb2,vAChT,CtBP2,,JW1986_L1_Calb2CtBP2vAChT.nd2,,0.065,"filter pattern of the session, checked by eye on channel projections 3 Dec 2026"
+JW3267 P3 Calb2 Ctbp2 Glur2 60X 4725_1,DAPI,GluR2,CtBP2,Calb2,,JW3267 P3 Calb2 Ctbp2 Glur2 60X 4725_1.ims,,0.1083,"NOT CHECKED: .ims only, no projection made; stains assumed from the session filter pattern (DAPI;FITC;TRITC;CY5)"

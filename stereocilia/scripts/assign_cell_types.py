@@ -57,7 +57,9 @@ def stretch(im):
 
 
 def load(field, tag):
-    z = np.load(os.path.join(FIELDS, field + ".npz")); st = list(z["stains"]); px = float(z["voxel_um"][2])
+    z = np.load(os.path.join(FIELDS, field + ".npz")); st = S.roles(z["stains"]); px = float(z["voxel_um"][2])
+    if "hc_body" not in st or "actin" not in st:     # e.g. a file stained Ocm, CtBP2, phalloidin (no hair cell body stain)
+        return None
     corr = os.path.join(ANN, field + "_cells.npy")
     if os.path.exists(corr):
         a = np.load(corr).astype(np.int32)
@@ -68,9 +70,9 @@ def load(field, tag):
         g = pd.read_csv(os.path.join(CELLS, tag, field + "_cells.csv"))
         given = pd.DataFrame({"cell": g.cell, "given": np.where(g.get("source", "") == "calb2", "inner", "")})
         source = tag
-    ph = stretch(z["surface_layers"][st.index("Phalloidin")])
-    cb = stretch(z["maxproj"][st.index("Calb2")])
-    eg = [i for i, s in enumerate(st) if s in ("Ocm", "PMCA2")]
+    ph = stretch(z["surface_layers"][st.index("actin")])
+    cb = stretch(z["maxproj"][st.index("hc_body")])
+    eg = [i for i, s in enumerate(st) if s in ("ohc_marker", "bundle_marker")]
     eg = stretch(z["surface_layers"][eg[0]]) if eg else np.zeros_like(ph)
     p = pd.DataFrame(regionprops_table(a, properties=("label", "centroid", "area", "major_axis_length", "minor_axis_length")))
     p.columns = ["cell", "y", "x", "area_px", "major", "minor"]
@@ -186,7 +188,10 @@ def main():
     fields = [f for f in fields if a_.only in f]
     rows = []
     for f in fields:
-        p, a, ph, px, st, source = load(f, a_.tag)
+        loaded = load(f, a_.tag)
+        if loaded is None:
+            print(f"  {f}: skipped, no Calb2 and phalloidin", flush=True); continue
+        p, a, ph, px, st, source = loaded
         p = position(p, px)
         if p.across_um.isna().all():
             print(f"  {f}: fewer than 3 inner hair cells, skipped", flush=True); continue

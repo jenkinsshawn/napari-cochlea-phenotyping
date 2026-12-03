@@ -48,9 +48,9 @@ class Review:
 
     def field(self, f):
         if f not in self.cache:
-            z = np.load(os.path.join(FIELDS, f + ".npz"), allow_pickle=True); st = list(z["stains"])
-            self.cache = {f: dict(phal=z["surface_layers"][st.index("Phalloidin")], dapi=z["maxproj"][st.index("DAPI")],
-                                  calb2=z["maxproj"][st.index("Calb2")] if "Calb2" in st else None)}
+            z = np.load(os.path.join(FIELDS, f + ".npz"), allow_pickle=True); st = S.roles(z["stains"])
+            self.cache = {f: dict(phal=z["surface_layers"][st.index("actin")], dapi=z["maxproj"][st.index("nuclei")],
+                                  calb2=z["maxproj"][st.index("hc_body")] if "hc_body" in st else None)}
         return self.cache[f]
 
     def show(self, msg=""):

@@ -73,9 +73,9 @@ def prepare(fields=None):
     os.makedirs(STACKS, exist_ok=True)
     for f in (fields or PAINT_FIELDS):
         dst = os.path.join(STACKS, f + ".npz")
-        if os.path.exists(dst) and not REDO:
-            print("  already made:", f); continue
-        z = np.load(os.path.join(FIELDS, f + ".npz")); st = list(z["stains"])
+        if S.is_current(dst, f) and not REDO:
+            print("  already made:", f); continue          # remade when the field (stains, surface) is newer
+        z = np.load(os.path.join(FIELDS, f + ".npz")); st = S.roles(z["stains"])
         arr = S.read_raw(f)
         s = np.round(z["surface"]).astype(int); nz = arr.shape[0]
         sys.path.insert(0, HERE)
@@ -85,9 +85,9 @@ def prepare(fields=None):
         print(f"  {f}: bundle side = {'lower' if sign < 0 else 'higher'} image numbers {peak}")
         def flat(ch):
             return np.stack([np.take_along_axis(arr[:, ch], np.clip(s + k, 0, nz - 1)[None], 0)[0] for k in offs])
-        out = dict(phal=flat(st.index("Phalloidin")), offsets_um=np.arange(ABOVE, -BELOW - 1, -1) * float(z["voxel_um"][0]))
-        if "PMCA2" in st:
-            out["pmca2"] = flat(st.index("PMCA2"))
+        out = dict(phal=flat(st.index("actin")), offsets_um=np.arange(ABOVE, -BELOW - 1, -1) * float(z["voxel_um"][0]))
+        if "bundle_marker" in st:
+            out["pmca2"] = flat(st.index("bundle_marker"))
         np.savez_compressed(dst, **out); print("  made:", f, out["phal"].shape)
 
 

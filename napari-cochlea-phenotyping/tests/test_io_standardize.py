@@ -106,8 +106,12 @@ def test_settings_roundtrip(tmp_path):
 def test_settings_validation():
     with pytest.raises(ValueError):
         DatasetSettings((0.3, None, 0.1), {"Cy5": "Phalloidin"}).validate()
+    DatasetSettings((0.3, 0.1, 0.1), {"Cy5": "Calb2"}).validate()        # no phalloidin is allowed (e.g. synapse images)
     with pytest.raises(ValueError):
-        DatasetSettings((0.3, 0.1, 0.1), {"Cy5": "Calb2"}).validate()
+        DatasetSettings((0.3, 0.1, 0.1), {"Cy5": "to check"}).validate()  # but some channel must be named
+    with pytest.raises(ValueError):
+        DatasetSettings((0.3, 0.1, 0.1), {"Cy5": "Foo"}, stain_roles={"Foo": "not a role"}).validate()
+    DatasetSettings((0.3, 0.1, 0.1), {"Cy5": "Foo"}, stain_roles={"Foo": "hc_body"}).validate()
     with pytest.raises(ValueError):
         DatasetSettings((0.3, 0.1, 0.1), {"Cy5": "Phalloidin"}, bundle_side=0).validate()
 
@@ -137,3 +141,13 @@ def test_scale_real_voxels_ignores_fill_share():
     assert (b[w == 0] == 0).all() and np.percentile(a, 1) == pytest.approx(0.042, abs=1e-3)
     # the same real voxels keep nearly the same scale whatever the share of fill
     assert np.median(np.abs(b[:, :, 18:] - scale_real_voxels(v[:, :, 18:], floor=0.042))) < 1e-9
+
+
+def test_stain_roles():
+    from napari_cochlea_phenotyping._roles import role_of, roles, stains_in_name
+    assert roles(["Phalloidin", "Calb2", "Ocm", "DAPI"]) == ["actin", "hc_body", "ohc_marker", "nuclei"]
+    assert roles(["Myo7a", "CtBP2", "GluR2", "Hoechst"]) == ["hc_body", "ribbon", "psd", "nuclei"]
+    assert role_of("myo7a") == "hc_body" and role_of("PMCA2") == "bundle_marker" and role_of("Foo") == "Foo"
+    assert role_of("Foo", {"Foo": "hc_body"}) == "hc_body" and role_of("actin") == "actin"
+    assert stains_in_name("JW1446_Bhlhb5CreIA1FF_greenGluR2redCtBPfarredMyo_L1") == ["CtBP2", "Myo7a", "GluR2"]
+    assert "ChAT" not in stains_in_name("JW4296 ChATcre Calb2 Ctbp2 Glur2")

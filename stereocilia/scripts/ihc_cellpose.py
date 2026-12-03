@@ -39,16 +39,16 @@ IHC_DIAMETER_UM = 10.0          # used only by Cellpose 3 models, which need a c
 
 
 def calb2_projection(path):
-    z = np.load(path); st = list(z["stains"])
-    c = z["maxproj"][st.index("Calb2")].astype(float)
+    z = np.load(path); st = S.roles(z["stains"])
+    c = z["maxproj"][st.index("hc_body")].astype(float)
     c = (c - np.median(c)) / (np.percentile(c, 99.5) - np.median(c) + 1e-9)
     return np.clip(c, 0, 1.5).astype(np.float32)
 
 
 def calb2_projection_log(path):
     """Calb2 projection on a log scale from the median to the 99.99th percentile (no flat clip of bright cells)."""
-    z = np.load(path); st = list(z["stains"])
-    c = z["maxproj"][st.index("Calb2")].astype(float); md = np.median(c)
+    z = np.load(path); st = S.roles(z["stains"])
+    c = z["maxproj"][st.index("hc_body")].astype(float); md = np.median(c)
     x = np.clip((c - md) / (np.percentile(c, 99.99) - md + 1e-9), 0, 1)
     return (np.log1p(50 * x) / np.log1p(50)).astype(np.float32)
 
@@ -73,12 +73,12 @@ def main():
     fields = sorted(glob.glob(os.path.join(FIELDS, "*.npz")))
     for i, f in enumerate(fields, 1):
         name = os.path.basename(f)[:-4]
-        st = [str(s) for s in np.load(f)["stains"]]
-        if "Calb2" not in st or "Phalloidin" not in st:          # e.g. AR1065 (stains not named, no phalloidin)
+        st = S.roles(np.load(f)["stains"])
+        if "hc_body" not in st or "actin" not in st:          # e.g. AR1065 (stains not named, no phalloidin)
             print(f"{i}/{len(fields)} {name}: skipped, no Calb2 and phalloidin", flush=True); continue
         for suffix, projection, label in OUTPUTS:
             dst = os.path.join(OUT, name + suffix)
-            if os.path.exists(dst):
+            if S.is_current(dst, name):
                 print(f"{i}/{len(fields)} {name}{label}: already done", flush=True); continue
             t = time.time()
             try:

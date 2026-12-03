@@ -77,9 +77,9 @@ class Tool:
     def load(self):
         field = self.fields[self.k]
         z = np.load(os.path.join(FIELDS, field + ".npz"))
-        stains = list(z["stains"]); L = z["surface_layers"]
+        stains = S.roles(z["stains"]); L = z["surface_layers"]
         get = lambda names: L[[i for i, s in enumerate(stains) if s in names][0]] if any(s in names for s in stains) else np.zeros(L.shape[1:])
-        self.phal = scaled(get(("Phalloidin",)))
+        self.phal = scaled(get(("actin",)))
         lab_path, typ_path = self.paths(field)
         if os.path.exists(lab_path):
             labels = np.load(lab_path).astype(np.int32); self.source = "your corrections"
@@ -94,8 +94,8 @@ class Tool:
         for lyr in list(self.v.layers):
             self.v.layers.remove(lyr)
         self.imgs = [self.v.add_image(self.phal, name="phalloidin", colormap="gray", blending="additive"),
-                     self.v.add_image(scaled(get(("Calb2",))), name="Calb2", colormap="magenta", blending="additive", opacity=0.6),
-                     self.v.add_image(scaled(get(("Ocm", "PMCA2"))), name="EGFP stain", colormap="green", blending="additive", visible=False)]
+                     self.v.add_image(scaled(get(("hc_body",))), name="Calb2", colormap="magenta", blending="additive", opacity=0.6),
+                     self.v.add_image(scaled(get(("ohc_marker", "bundle_marker"))), name="EGFP stain", colormap="green", blending="additive", visible=False)]
         self.lab = self.v.add_labels(labels, name="cells", opacity=0.35)
         self.lab.contour = 2
         self.pts = None

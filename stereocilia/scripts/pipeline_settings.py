@@ -23,6 +23,7 @@ RAW_FOLDER = "Dominika_Smad3_bcat"    # the .nd2 files, one per field (inside DA
 # Image scale (Nikon spinning disk, Plan Apo 60x oil, Kinetix camera) ------------------------------------------------
 PX_UM = 0.1083        # pixel size across the image (um); read from the .nd2 metadata for a new microscope
 DZ_UM = 0.3           # z step (um, nominal)
+STAINS_BY_FIELD = {}  # field: {filter: stain} for images whose dyes differ from the file-name rule (see stains_for)
 BUNDLE_SIDE = -1      # bundles lie toward lower plane numbers (checked by eye in every field); +1 flips the planes on reading
 Z_SCALE = 0.84        # nominal z distances x 0.84 = true distances (oil objective into watery tissue; measured on the
                       # stacked cell layers of three fields). Measure again for a different objective or mounting.
@@ -109,6 +110,29 @@ if "TUNING" not in _given:    # method-development tables made from the hand cli
     TUNING = os.path.join(RESULTS, "tuning")
 
 
+
+_TURN_WORDS = [("apex", r"apex|apical"), ("middle", r"middle|\bmid\b"), ("base", r"base|basal")]
+
+
+def turn_of(field):
+    """Cochlear turn named in a field (file) name: apex (APEX, apical), middle (MIDDLE, mid) or base (BASE, basal); None if none."""
+    import re as _re
+    low = str(field).lower()
+    for t, k in _TURN_WORDS:
+        if _re.search(k, low):
+            return t
+    return None
+
+
+def is_current(dst, field):
+    """True when a step's saved result dst exists and is not older than the field's picture file (WORK\\fields\\<field>.npz,
+    written by make_field_pictures.py with the stains and the surface). Steps that skip finished fields use this, so a
+    field whose stains or surface changed is done again."""
+    if not os.path.exists(dst):
+        return False
+    src = os.path.join(WORK, "fields", field + ".npz")
+    return (not os.path.exists(src)) or os.path.getmtime(dst) >= os.path.getmtime(src)
+
 def mouse_of(field):
     """Mouse ID of a field: the longest ID in MICE that the field name starts with and that ends at a word boundary
     (a space, a bracket or the end of the name); otherwise the first word of the name."""
@@ -188,8 +212,49 @@ def read_raw(field, channel=None):
     return a[::-1].copy() if BUNDLE_SIDE == 1 else a
 
 
+# Stain roles -----------------------------------------------------------------------------------------------------
+# The scripts ask for a channel by what it shows (its role), not by the antibody or dye, so any stain that does the
+# same job works: Myo7a or parvalbumin for hair cell bodies instead of Calb2, Hoechst for DAPI. Field files keep the
+# real stain names; roles() turns them into role names when a script reads them. The table lives in the plugin package
+# (napari_cochlea_phenotyping._roles: actin, hc_body, ohc_marker, bundle_marker, nuclei, ribbon, psd, efferent,
+# neurite). A settings copy adds stains with STAIN_ROLES_EXTRA = {"MyStain": "hc_body"}; the plugin's dataset settings
+# do the same with "stain_roles".
+import sys as _sys
+try:
+    import napari_cochlea_phenotyping._roles as _roles_mod
+except ImportError:
+    _src = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "napari-cochlea-phenotyping", "src")
+    if os.path.isdir(_src) and _src not in _sys.path: _sys.path.insert(0, _src)
+    import napari_cochlea_phenotyping._roles as _roles_mod
+ROLES = tuple(_roles_mod.ROLES)
+STAIN_ROLES_EXTRA = dict(globals().get("STAIN_ROLES_EXTRA") or {})
+if _ds:
+    STAIN_ROLES_EXTRA.update(_ds.get("stain_roles", {}))
+STAIN_ROLES = _roles_mod.table(STAIN_ROLES_EXTRA)
+
+
+def role_of(stain):
+    """Role of one stain name (any case); a role name passes through; an unknown name keeps its own name."""
+    return _roles_mod.role_of(stain, STAIN_ROLES_EXTRA)
+
+
+def roles(stains):
+    """Role of each channel, in channel order, e.g. ['actin', 'hc_body', 'ohc_marker', 'nuclei']."""
+    return _roles_mod.roles(stains, STAIN_ROLES_EXTRA)
+
+
+def stain_with_role(stains, role):
+    """The real stain name that fills a role in this field (for labels and tables), or None."""
+    return _roles_mod.stain_with_role(stains, role, STAIN_ROLES_EXTRA)
+
 def stains_for(field, filters):
-    """Stain of each channel as the user confirmed it in the plugin, or None when there are no plugin settings."""
+    """Stain of each channel: STAINS_BY_FIELD of a settings copy first (filter name: stain, for an image whose dyes differ
+    from the rest, e.g. phalloidin on TRITC and Calb2 on Cy5), then the stains the user confirmed in the plugin; None
+    when neither is given (make_field_pictures.py then reads the stains from the file name and filter names)."""
+    by_field = globals().get("STAINS_BY_FIELD") or {}
+    if field in by_field:
+        m = {str(k).upper(): v for k, v in by_field[field].items()}
+        return [m.get(str(c).upper(), "to check") for c in filters]
     if not _ds:
         return None
     m = _ds.get("stains_by_panel", {}).get(_ds.get("panel_of_field", {}).get(field, ""), _ds.get("stains_by_channel_name", {}))

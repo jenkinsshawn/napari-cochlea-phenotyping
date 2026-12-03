@@ -1,0 +1,17 @@
+{
+  "first": {
+    "note": "First correction set, 5 Nov 2026. The two scoring fields come first and are never used for training; the four training fields cover the three groups and three turns.",
+    "score_fields": [
+      "AR524 Ocm, Calb2 Phall P1 60X MIDDLE",
+      "AR1383-2 Calb2 PMCA2 Phall P1 60X APEX (4)"
+    ],
+    "fields": [
+      "AR524 Ocm, Calb2 Phall P1 60X MIDDLE",
+      "AR1383-2 Calb2 PMCA2 Phall P1 60X APEX (4)",
+      "AR1064 Ocm Calb2 Phall P1 60X BASE",
+      "AR454 Calb2 PMCA2 Phall P1 60X APEX (3)",
+      "JW5436 Calb2 PMCA2 Phall P1 60X middle",
+      "AR47 Calb2 PMCA2 Phall P1 60X BASE"
+    ]
+  }
+}

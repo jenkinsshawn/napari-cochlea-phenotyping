@@ -84,12 +84,12 @@ class Tool:
 
     def load(self):
         f = self.fields[self.k]; self.cls = "line_1"
-        z = np.load(os.path.join(FIELDS, f + ".npz")); st = list(z["stains"])
+        z = np.load(os.path.join(FIELDS, f + ".npz")); st = S.roles(z["stains"])
         self.px = float(z["voxel_um"][2])
         for lyr in list(self.v.layers):
             self.v.layers.remove(lyr)
-        self.v.add_image(scaled(z["surface_layers"][st.index("Phalloidin")]), name="phalloidin", colormap="gray", blending="additive")
-        cal = self.v.add_image(scaled(z["maxproj"][st.index("Calb2")]), name="Calb2", colormap="magenta", blending="additive", opacity=0.45)
+        self.v.add_image(scaled(z["surface_layers"][st.index("actin")]), name="phalloidin", colormap="gray", blending="additive")
+        cal = self.v.add_image(scaled(z["maxproj"][st.index("hc_body")]), name="Calb2", colormap="magenta", blending="additive", opacity=0.45)
         cal.visible = False
         self.pts = pd.read_csv(self.path()) if os.path.exists(self.path()) else pd.DataFrame({"y": pd.Series(dtype=float), "x": pd.Series(dtype=float), "class": pd.Series(dtype=str)})
         self.layer = self.v.add_points(np.zeros((0, 2)), name="points", size=7, border_color="black")

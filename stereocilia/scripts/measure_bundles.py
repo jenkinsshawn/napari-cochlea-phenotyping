@@ -82,6 +82,43 @@ def open_ring(m, height, px, cut=None):
     if n == 0: return m
     out = np.zeros_like(m); out[sl] = lab_ == (np.bincount(lab_.ravel())[1:].argmax() + 1)
     return out
+RING_RULE = os.environ.get("BUNDLE_RING_RULE", getattr(S, "BUNDLE_RING_RULE", "height"))   # "height" (above) or "border"
+RING_BORDER_UM = float(getattr(S, "BUNDLE_RING_BORDER_UM", 0.4))  # about one phalloidin blur width (FWHM 0.38 um)
+
+
+def open_ring_border(m, height, cell, px, band_um=None):
+    """Outer hair cells: remove the cell's junction ring from a bundle outline. Outline pixels within band_um of the
+    cell's own outline edge (inside or outside) that are lower than the median height of the rest of the outline are
+    removed; enclosed holes smaller than the outline's typical width are filled; the largest piece is kept. Uses the
+    cell outline and the image's own heights only (no fitted cut)."""
+    band_um = RING_BORDER_UM if band_um is None else band_um
+    if not m.any() or not cell.any():
+        return m
+    ys, xs = np.nonzero(m | cell); pad = int(np.ceil(band_um / px)) + 3
+    sl = (slice(max(ys.min() - pad, 0), ys.max() + pad + 1), slice(max(xs.min() - pad, 0), xs.max() + pad + 1))
+    mc, cc, hc = m[sl], cell[sl], height[sl]
+    edge = cc ^ ndi.binary_erosion(cc)
+    band = ndi.distance_transform_edt(~edge) * px <= band_um
+    inner = mc & ~band
+    if inner.sum() < 5:
+        return m
+    low = hc < np.median(hc[inner])
+    m2 = mc & ~(band & low)
+    # pinholes: holes no wider than the outline's typical width are part of the bundle
+    width_px = 2 * np.median(ndi.distance_transform_edt(m2)[m2]) if m2.any() else 0
+    holes = ndi.binary_fill_holes(m2) & ~m2
+    hl, nh = ndi.label(holes)
+    if nh:
+        sizes = ndi.sum(holes, hl, range(1, nh + 1))
+        small = np.isin(hl, 1 + np.where(2 * np.sqrt(sizes / np.pi) <= max(width_px, 1))[0])
+        m2 = m2 | small
+    lab_, n = ndi.label(m2)
+    if n == 0:
+        return m
+    out = np.zeros_like(m); out[sl] = lab_ == (np.bincount(lab_.ravel())[1:].argmax() + 1)
+    return out
+
+
 BUNDLE_SIDE = -1                  # bundles stand on the side of lower image numbers (checked by eye)
 USE_DETECTOR = "--detector" in sys.argv
 PROB = os.path.join(S.WORK, 'bundle_prob')
@@ -252,16 +289,16 @@ def detector_layer(field, cells, ids, px):
 
 
 def measure_field(field):
-    z = np.load(os.path.join(FIELDS, field + ".npz")); st = list(z["stains"])
+    z = np.load(os.path.join(FIELDS, field + ".npz")); st = S.roles(z["stains"])
     dz, px = float(z["voxel_um"][0]), float(z["voxel_um"][2])
     surf = z["surface"].astype(float)
     cells = np.load(S.cell_labels_path(field)).astype(np.int32)   # corrected outlines where they exist, otherwise v1
     types = pd.read_csv(os.path.join(TYPES, field + "_types.csv"))
     hair = types[types.row.isin(HAIR_ROWS)]
     arr = S.read_raw(field)
-    phal = arr[:, st.index("Phalloidin")].astype(np.float32)
-    pm = arr[:, st.index("PMCA2")].astype(np.float32) if "PMCA2" in st else None
-    calb2 = arr[:, st.index("Calb2")].astype(np.float32)
+    phal = arr[:, st.index("actin")].astype(np.float32)
+    pm = arr[:, st.index("bundle_marker")].astype(np.float32) if "bundle_marker" in st else None
+    calb2 = arr[:, st.index("hc_body")].astype(np.float32)
     del arr
     # inner hair cells: surface and body outlines of one cell act as one marker
     hair = hair.copy()
@@ -304,7 +341,8 @@ def measure_field(field):
         if m.sum() * px * px < 1.0:
             rows.append(dict(cell=c.cell, row=c.row, found=False)); continue
         lab = label(m); big = np.bincount(lab.ravel())[1:].argmax() + 1; m = lab == big
-        if USE_DETECTOR and c.row.startswith("OHC"): m = open_ring(m, height, px)
+        if USE_DETECTOR and c.row.startswith("OHC"):
+            m = open_ring_border(m, height, hair_lab == c.cell, px) if RING_RULE == "border" else open_ring(m, height, px)
         if m.sum() * px * px < 1.0:
             rows.append(dict(cell=c.cell, row=c.row, found=False)); continue
         out[m] = c.cell

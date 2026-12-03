@@ -43,9 +43,9 @@ CELLS = os.path.join(S.WORK, 'cells')
 
 def three_stain_image(z):
     """Y x X x 3 image: phalloidin, Calb2, EGFP stain, each scaled 0-1 (1st to 99.8th percentile)."""
-    stains = list(z["stains"]); L = z["surface_layers"]
+    stains = S.roles(z["stains"]); L = z["surface_layers"]
     out = []
-    for s in ["Phalloidin", "Calb2", ("Ocm", "PMCA2")]:
+    for s in ["actin", "hc_body", ("ohc_marker", "bundle_marker")]:
         names = s if isinstance(s, tuple) else (s,)
         idx = [i for i, n in enumerate(stains) if n in names]
         if not idx:
@@ -80,7 +80,7 @@ def add_calb2_cells(m, masks, z, stains):
     brighter than the field's Otsu threshold of cell means are kept (dim ones are outer hair
     cells with weak Calb2), phalloidin outlines more than half covered by them are dropped,
     and the Calb2 outlines are written in on top."""
-    im = z["maxproj"][stains.index("Calb2")].astype(np.float32)
+    im = z["maxproj"][stains.index("hc_body")].astype(np.float32)
     lo, hi = np.percentile(im, [1, 99.8]); im = np.clip((im - lo) / max(hi - lo, 1), 0, 1)
     cm, _, _ = m.eval(im, normalize=False)
     ids = np.arange(1, cm.max() + 1)
@@ -139,7 +139,7 @@ def main():
             masks, _, _ = m.eval(img[..., 0], normalize=False)
         masks = masks.astype(np.int32)
         inner_ids = []
-        if not a.no_calb2 and "Calb2" in stains:
+        if not a.no_calb2 and "hc_body" in stains:
             masks, inner_ids = add_calb2_cells(m, masks, z, stains)
         masks = masks.astype(np.uint16)
         np.save(dst, masks)

@@ -40,10 +40,10 @@ def main():
     for f, g in hc.groupby("field"):
         fz = os.path.join(S.WORK, "fields", f + ".npz"); ic = os.path.join(S.WORK, "ihc_stacks_v2", f + "_cells.csv")
         if not (os.path.exists(fz) and os.path.exists(ic)): continue
-        z = np.load(fz, allow_pickle=True); st = [str(s) for s in z["stains"]]
-        if "Calb2" not in st: continue
+        z = np.load(fz, allow_pickle=True); st = S.roles(z["stains"])
+        if "hc_body" not in st: continue
         cells = pd.concat([pd.read_csv(ic)[["x", "y", "u"]].assign(row="IHC"), g[["x", "y", "u", "row"]]], ignore_index=True)
-        for stain, col in [("Calb2", "calb2"), ("Ocm", "ocm"), ("PMCA2", "pmca2")]:
+        for stain, col in [("hc_body", "calb2"), ("ohc_marker", "ocm"), ("bundle_marker", "pmca2")]:   # columns keep their first-dataset names
             if stain not in st: cells[col] = np.nan; continue
             im = ndi.gaussian_filter(z["maxproj"][st.index(stain)].astype(np.float32), 1.0); cells[col] = disk_means(im, cells[["x", "y"]].values, r_px) - np.percentile(im, 5)
         ihc_med = cells.loc[cells.row == "IHC", "calb2"].median(); ohc_med = cells[cells.row.isin(ROWS)]

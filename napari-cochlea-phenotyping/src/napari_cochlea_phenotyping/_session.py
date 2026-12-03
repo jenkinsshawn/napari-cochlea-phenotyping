@@ -15,9 +15,10 @@ import numpy as np
 
 from ._io import ImageInfo, read_info, read_stack
 from ._standardize import DatasetSettings, brightness, guess_stains, qc_flags, stains_in_name
+from ._roles import STAINS, role_of
 
 SUPPORTED = (".nd2", ".tif", ".tiff")
-KNOWN_STAINS = ["Phalloidin", "Calb2", "PMCA2", "Ocm", "DAPI", "Myo7a", "Prestin", "CtBP2", "other", "to check"]
+KNOWN_STAINS = list(STAINS) + ["other", "to check"]   # any other name can be typed and given a role in stain_roles
 
 
 class StandardizeSession:
@@ -106,21 +107,20 @@ class StandardizeSession:
         self.stains_confirmed = False
 
     def panels_without_phalloidin(self) -> List[str]:
-        return [p for p in self.panels() if "Phalloidin" not in {s for (q, _), s in self.stains.items() if q == p}]
+        """Panels with no actin channel (phalloidin or another actin stain)."""
+        return [p for p in self.panels() if "actin" not in {role_of(s) for (q, _), s in self.stains.items() if q == p}]
 
     def confirm_stains(self):
-        """Accept the stain table. Only panels that will be measured need every channel named: a panel without a
-        phalloidin channel cannot be measured, so its images are set aside with that reason instead of blocking, and
-        images whose scale differs from the dataset's are set aside the same way (16 Nov 2026)."""
-        if not any(s == "Phalloidin" for s in self.stains.values()):
-            raise ValueError("set the phalloidin channel before confirming")
-        unmeasured = set(self.panels_without_phalloidin())
-        todo = sorted({f"{ch} in {p}" for (p, ch), s in self.stains.items() if s == "to check" and p not in unmeasured})
+        """Accept the stain table. Every channel needs a stain ('other' for a channel that will not be used), so a missing
+        actin channel is always the user's choice. Panels without an actin channel are kept: the surface, outline and
+        bundle steps skip them and say so, while steps that use other roles still run (3 Dec 2026; before, such panels
+        were set aside and their channels did not need names). Images whose scale differs from the
+        dataset's are still set aside, because several pipeline scripts use one pixel size for the whole dataset."""
+        if not any(s not in ("to check", "other") for s in self.stains.values()):
+            raise ValueError("set at least one channel's stain before confirming")
+        todo = sorted({f"{ch} in {p}" for (p, ch), s in self.stains.items() if s == "to check"})
         if todo:
             raise ValueError("name the stain of " + "; ".join(todo) + " (choose 'other' for a channel you will not use)")
-        for p in unmeasured:
-            for f in self.panels().get(p, []):
-                self.excluded.setdefault(f, "not measured: no phalloidin channel")
         for f in self.fields_off_scale():
             self.excluded.setdefault(f, "not measured: image scale differs from the dataset")
         self.stains_confirmed = True
@@ -166,7 +166,8 @@ class StandardizeSession:
     def qc_rows(self) -> List[dict]:
         rows = []
         for f, i in sorted(self.infos.items()):
-            q = self.qc.get(f); ph = (q or {}).get("stats", {}).get("Phalloidin", {})
+            q = self.qc.get(f); st_ = (q or {}).get("stats", {})
+            ph = next((v for k, v in st_.items() if role_of(k) == "actin"), {})
             rows.append(dict(field=f, planes=i.shape_zcyx[0], pixel_um=i.voxel_um[2], plane_um=i.voxel_um[0],
                              stains=";".join(self.stains_of(f)), checked=q is not None,
                              phalloidin_contrast=ph.get("contrast", np.nan),

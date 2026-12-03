@@ -1,0 +1,5 @@
+Create a clean, flat scientific logo illustration on a pure black background, square format.
+
+Subject: a small harp, drawn in a simple modern line style, whose strings are replaced by rows of tiny V-shaped hair bundles like those on the outer hair cells of the inner ear. The harp frame curves like one turn of a snail-shell spiral (the cochlea). Inside the frame, three neat rows of small V-shaped bundles run across, the bottom row teal (#3FF2CC), the middle row warm yellow (#FFCC40) and the top row soft pink (#FF73B3). One straighter row of small lilac (#CC8CFF) bundles sits just inside the curved side of the frame.
+
+Style: thin glowing outlines, like a fluorescence microscope image, no shading, no gradients except a faint glow on the outlines, no text, no letters, no numbers, no extra objects, centered, with generous black margin. It should still read clearly when shrunk to a 64 pixel icon.

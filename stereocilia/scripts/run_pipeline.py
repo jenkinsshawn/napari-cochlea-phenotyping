@@ -4,6 +4,8 @@ Each step is one script from this folder. When a step finishes, a marker is writ
 E:\\Webber_confocal\\work\\pipeline_done\\<step>.txt, and finished steps are skipped on the next run.
 Progress, with Central times, goes to the screen and to E:\\Webber_confocal\\work\\pipeline_log.txt.
 
+Options: --list, --only <step>, --from <step>, --until <step> (stop after that step; combines with --from).
+
 Steps, in the order their inputs require (approximate times on the Creighton workstation, 28-32 fields):
    1 fields            make_field_pictures.py --redo             stacks, cell surface, channel table           30 min
    2 cells_v0          outline_cells.py --tag v0 --redo --gpu    cell outlines from phalloidin (Cellpose-SAM)  15 min
@@ -144,7 +146,8 @@ def main(argv):
     todo = names
     if "--only" in argv: todo = [argv[argv.index("--only") + 1]]
     elif "--from" in argv: todo = names[names.index(argv[argv.index("--from") + 1]):]
-    force = "--only" in argv or "--from" in argv
+    if "--until" in argv: todo = [s for s in todo if names.index(s) <= names.index(argv[argv.index("--until") + 1])]
+    force = "--only" in argv or "--from" in argv   # --until alone keeps skipping finished steps
     miss = missing_packages()
     if miss and "--list" not in argv:
         names = {"skimage": "scikit-image", "sklearn": "scikit-learn"}
@@ -155,6 +158,11 @@ def main(argv):
         if s not in todo: continue
         marker = os.path.join(DONE, s + ".txt")
         if os.path.exists(marker) and not force: say(f"skip {s} (done)"); continue
+        # a step that runs again makes the finished markers of every later step out of date
+        order_ = [x for x, _ in STEPS]
+        for later in order_[order_.index(s):]:
+            m_ = os.path.join(DONE, later + ".txt")
+            if os.path.exists(m_): os.remove(m_)
         say(f"start {s}: python {' '.join(cmd)}"); t0 = time.time()
         # run the step, show its output live, and collect lines reporting a failed field
         proc = subprocess.Popen([sys.executable] + cmd, cwd=HERE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)

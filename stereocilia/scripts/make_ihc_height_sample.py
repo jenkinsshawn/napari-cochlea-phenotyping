@@ -43,7 +43,7 @@ def candidates():
     B = pd.read_csv(os.path.join(S.RESULTS, "ihc_stereocilia_cells_v2.csv")); B = B[B.category == "standing"].copy()
     B["complete"] = ~B.reindex(columns=["tip_may_be_cut", "bundle_at_image_edge"]).eq(True).any(axis=1)
     B["group"] = B.field.map(S.group_of); B["mouse"] = B.field.map(S.mouse_of)
-    B["turn"] = B.field.str.extract(r"(apex|middle|base)", flags=2)[0].str.lower()
+    B["turn"] = B.field.map(S.turn_of)
     P = earlier_cells()
     def clicked(r):
         q = P[P.field == r.field]

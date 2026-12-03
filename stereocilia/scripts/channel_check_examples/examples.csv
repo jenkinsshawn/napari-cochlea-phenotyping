@@ -1,0 +1,5 @@
+file,label
+ex1_usual.jpg,1 = Cy5 phalloidin / TRITC Calb2 (the usual). Cy5: stereocilia and honeycomb cell borders. TRITC: the filled inner hair cell row.
+ex2_swapped.jpg,2 = TRITC phalloidin / Cy5 Calb2 (swapped). The stereocilia and cell borders are in TRITC; the inner hair cell row is in Cy5.
+ex3_other.jpg,"3 = Other arrangement. Cy5 is phalloidin, but TRITC shows nuclei and dots (CtBP2), not the inner hair cell row: no Calb2. Note: 'no Calb2'."
+ex4_unusable.jpg,"4 = Damaged or unusable when the tissue is folded, torn or covered in debris. Here phalloidin (Cy5) is fine but TRITC is mostly debris, so the inner hair cell row cannot be read."

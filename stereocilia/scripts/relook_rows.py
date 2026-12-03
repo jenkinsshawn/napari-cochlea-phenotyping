@@ -64,12 +64,12 @@ class Tool:
         self.show()
 
     def load_field(self, f):
-        z = np.load(os.path.join(FIELDS, f + ".npz")); st = [str(s) for s in z["stains"]]
+        z = np.load(os.path.join(FIELDS, f + ".npz")); st = S.roles(z["stains"])
         self.px = float(z["voxel_um"][2])
         for lyr in list(self.v.layers):
             self.v.layers.remove(lyr)
-        self.v.add_image(scaled(z["surface_layers"][st.index("Phalloidin")]), name="phalloidin", colormap="gray", blending="additive")
-        self.v.add_image(scaled(z["maxproj"][st.index("Calb2")]), name="Calb2", colormap="magenta", blending="additive", opacity=0.45)
+        self.v.add_image(scaled(z["surface_layers"][st.index("actin")]), name="phalloidin", colormap="gray", blending="additive")
+        self.v.add_image(scaled(z["maxproj"][st.index("hc_body")]), name="Calb2", colormap="magenta", blending="additive", opacity=0.45)
         self.ring = self.v.add_shapes(name="ring", edge_color="white", face_color="transparent", edge_width=2)
         for lyr in self.v.layers:                                             # a selected layer's keys win over the viewer's
             for k, fn in self.keys.items():

@@ -34,7 +34,7 @@ def field_settings(field):
         for ci, stain in enumerate(stains):
             b = blocks[ci] if ci < len(blocks) else ""; ch = chans[ci]
             ex = re.search(r"Exposure:\s*([\d.]+)\s*ms", b); lz = re.findall(r"ExW:\s*(\d+);\s*Power:\s*([\d.\-]+)", b)
-            rows.append(dict(field=field, stain=stain, date=date.split()[0] if date else "", channel=ch.channel.name,
+            rows.append(dict(field=field, stain=stain, role=S.role_of(stain), date=date.split()[0] if date else "", channel=ch.channel.name,
                              laser_nm=";".join(a for a, _ in lz), laser_power_pct=";".join(p for _, p in lz),
                              exposure_ms=float(ex.group(1)) if ex else np.nan, objective=ch.microscope.objectiveName,
                              pinhole_um=ch.microscope.pinholeDiameterUm, pixel_um=ch.volume.axesCalibration[0]))

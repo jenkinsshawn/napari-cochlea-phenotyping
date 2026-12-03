@@ -49,14 +49,15 @@ def central_time():
 
 
 def stains_from_name(name):
-    low = name.lower()
-    keys = [("Ocm", r"ocm|oncm"), ("Calb2", "calb2"), ("PMCA2", "pmca2"), ("Phalloidin", "phall"),
-            ("Prestin", "prestin"), ("CtBP2", "ctbp2")]
-    return [s for s, k in keys if re.search(k, low)]
+    """Stains named in the file name (shared table: napari_cochlea_phenotyping._roles.STAINS)."""
+    from napari_cochlea_phenotyping._roles import stains_in_name
+    return stains_in_name(name)
 
 
 def channel_map(filters, stains):
-    """Stain for each color channel, from the filter name and the stains in the file name."""
+    """Stain for each color channel, from the filter name and the stains in the file name (Webber lab convention, same
+    as the plugin's first guess, _standardize.guess_stains). Other stains are 'to check' and must be confirmed in the
+    plugin or given in STAINS_BY_FIELD."""
     out = []
     for f in filters:
         f = f.upper()
@@ -124,8 +125,8 @@ def main():
         rec = dict(file=name, field=field, z_images=arr.shape[0], pixel_um=round(vx.x, 4), z_step_um=round(vx.z, 3),
                    channels=";".join(filters), stains=";".join(cmap),
                    channel_check="by eye" if name in CHECKED else "from file name")
-        if "Phalloidin" in cmap:
-            ci = cmap.index("Phalloidin")
+        if "actin" in S.roles(cmap):
+            ci = S.roles(cmap).index("actin")
             surf, zpk, ntiles, fit_err = find_surface(arr[:, ci], vx.z, voxel_um=(vx.z, vx.y, vx.x))
             half = int(round(SLAB_UM / vx.z))
             slab = slab_projection(arr[:, ci], surf, half)
@@ -159,6 +160,18 @@ def main():
         ax.axis("off")
         fig.suptitle(name, fontsize=14); fig.tight_layout()
         fig.savefig(os.path.join(FIG, field + ".png"), dpi=70); plt.close(fig)
+        # stain check: phalloidin outlines every cell top (many closed cell-sized loops), Calb2 fills cell bodies
+        try:
+            import stain_swap_check as ssc
+            chk = ssc.check_field(os.path.join(WORK, field + ".npz"))
+            rec.update(stain_check=chk["result"], stain_loop_ratio=chk.get("loop_ratio", np.nan))
+            if chk["result"] == "probably swapped":
+                print(f"  WARNING {name}: phalloidin and Calb2 look swapped. Add to STAINS_BY_FIELD: {chk['fix']}"
+                      " and rerun from the fields step", flush=True)
+            elif chk["result"].startswith("unclear"):
+                print(f"  NOTE {name}: stain check unclear; look at the field picture", flush=True)
+        except Exception as e:
+            rec.update(stain_check=f"error: {e}")
         rec["seconds"] = round(time.time() - t0)
         rows = [r for r in rows if r["file"] != name] + [rec]
         pd.DataFrame(rows).to_csv(TABLE, index=False)                         # saved after every field

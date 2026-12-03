@@ -17,15 +17,14 @@ from typing import Dict, List, Optional
 import numpy as np
 
 from ._io import ImageInfo
+from ._roles import STAINS, role_of, roles as roles_of, stains_in_name as _stains_in_name
 
-SETTINGS_VERSION = 2   # 2: stains per stain panel, mouse and group of each image
-NAME_KEYS = [("Ocm", r"ocm|oncm"), ("Calb2", r"calb2"), ("PMCA2", r"pmca2"), ("Phalloidin", r"phall"),
-             ("Prestin", r"prestin"), ("CtBP2", r"ctbp2"), ("Myo7a", r"myo7a|myo7"), ("DAPI", r"dapi|hoechst")]
+SETTINGS_VERSION = 3   # 2: stains per stain panel, mouse and group of each image; 3: stain_roles for new stains
+NAME_KEYS = [(s, pat) for s, (_, pat) in STAINS.items()]   # stain, file-name pattern (_roles.STAINS)
 
 
 def stains_in_name(name: str) -> List[str]:
-    low = name.lower()
-    return [s for s, k in NAME_KEYS if re.search(k, low)]
+    return _stains_in_name(name)
 
 
 @dataclass
@@ -37,9 +36,11 @@ class StainGuess:
 
 
 def guess_stains(info: ImageInfo) -> List[StainGuess]:
-    """Webber lab rule (identical to make_field_pictures.channel_map for those files): DAPI filter = DAPI; Cy5 =
-    phalloidin; TRITC = Calb2 when the name lists Calb2 and phalloidin; EGFP/FITC = Ocm, else PMCA2, as named.
-    Unknown filter names fall back to the emission wavelength, and are always marked to check."""
+    """A first guess for the user to confirm, from the Webber lab's filter convention (identical to
+    make_field_pictures.channel_map): DAPI filter = DAPI; Cy5 = phalloidin; TRITC = Calb2 when the name lists Calb2
+    and phalloidin; EGFP/FITC = Ocm, else PMCA2, as named. Only the stains that convention covers are guessed; any
+    other stain (Myo7a, CtBP2, GluR2, ...) is marked to check and named in the reason, for the user to set. Unknown
+    filter names fall back to the emission wavelength, and are always marked to check."""
     named = stains_in_name(info.field); out = []
     for c in info.channels:
         f = c.name.upper(); s, why = "to check", f"filter {c.name}"
@@ -104,8 +105,9 @@ def qc_flags(info: ImageInfo, stains: List[str], stats: Dict[str, Dict[str, floa
              expected_voxel_um: Optional[tuple] = None) -> List[str]:
     """Plain-language warnings for one field. They do not exclude the field; they are shown in the panel and report."""
     flags = list(info.warnings)
-    if "Phalloidin" not in stains:
-        flags.append("no phalloidin channel: surface, cells and bundles cannot be measured")
+    if "actin" not in roles_of(stains):
+        flags.append("no phalloidin (actin) channel: the surface, cell outline and bundle steps skip this image; "
+                     "nucleus and synapse steps can still run")
     if len(set(s for s in stains if s != "to check")) < len([s for s in stains if s != "to check"]):
         flags.append("two channels have the same stain")
     if any(s == "to check" for s in stains):
@@ -119,8 +121,8 @@ def qc_flags(info: ImageInfo, stains: List[str], stats: Dict[str, Dict[str, floa
             flags.append(f"{s}: {100 * st['saturated_share']:.2f}% of voxels saturated")
         if st.get("zero_share", 0) > QC_LIMITS["zero_share"]:
             flags.append(f"{s}: {100 * st['zero_share']:.1f}% of voxels are empty fill (field edge or stitching)")
-        if s == "Phalloidin" and st.get("contrast", 99) < QC_LIMITS["min_contrast"]:
-            flags.append(f"phalloidin contrast {st['contrast']:.1f} is low (bright layer barely above the rest)")
+        if role_of(s) == "actin" and st.get("contrast", 99) < QC_LIMITS["min_contrast"]:
+            flags.append(f"{s} contrast {st['contrast']:.1f} is low (bright layer barely above the rest)")
     return flags
 
 
@@ -141,6 +143,7 @@ class DatasetSettings:
     group_of_mouse: Dict[str, str] = field(default_factory=dict)
     control_group: str = ""
     excluded_fields: Dict[str, str] = field(default_factory=dict)   # field -> reason (measured, left out of group comparisons)
+    stain_roles: Dict[str, str] = field(default_factory=dict)       # extra stain names -> role (see _roles.ROLES)
     settings_version: int = SETTINGS_VERSION
 
     def validate(self):
@@ -149,8 +152,12 @@ class DatasetSettings:
         if self.bundle_side not in (-1, 1):
             raise ValueError("bundle_side must be -1 or 1")
         all_stains = set(self.stains_by_channel_name.values()) | {s for m in self.stains_by_panel.values() for s in m.values()}
-        if "Phalloidin" not in all_stains:
-            raise ValueError("no channel is set to Phalloidin")
+        if not (all_stains - {"to check", "other"}):
+            raise ValueError("no channel has a stain set")
+        from ._roles import ROLES
+        bad = {s: r for s, r in self.stain_roles.items() if r not in ROLES}
+        if bad:
+            raise ValueError(f"unknown role for {', '.join(bad)}; roles are {', '.join(ROLES)}")
         if self.control_group and self.control_group not in set(self.group_of_mouse.values()):
             raise ValueError(f"control group {self.control_group!r} has no mice")
         unknown = [f for f in self.excluded_fields if self.mouse_of_field and f not in self.mouse_of_field]

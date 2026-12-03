@@ -184,8 +184,8 @@ def check_coverage():
     import glob
     fdir = os.path.join(S.WORK, "fields"); expected = []
     for p in sorted(glob.glob(os.path.join(fdir, "*.npz"))):
-        f = os.path.basename(p)[:-4]; st = [str(s) for s in np.load(p)["stains"]]
-        if S.group_of(f) is not None and "Phalloidin" in st and "Calb2" in st: expected.append(f)
+        f = os.path.basename(p)[:-4]; st = S.roles(np.load(p)["stains"])
+        if S.group_of(f) is not None and "actin" in st and "hc_body" in st: expected.append(f)
     outputs = {"rows": os.path.join(RESULTS, "hair_cell_rows_cells.csv"), "inner hair cell stacks": STACKS2,
                "inner hair cell bundles": os.path.join(RESULTS, "ihc_stereocilia_cells_v2.csv"),
                "outer hair cell bundle shape": os.path.join(RESULTS, "ohc_bundles_v2_cells.csv"),

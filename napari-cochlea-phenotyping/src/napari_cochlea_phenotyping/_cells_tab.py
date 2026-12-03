@@ -7,6 +7,7 @@ from typing import Callable
 from qtpy.QtWidgets import QLabel, QPushButton, QVBoxLayout, QWidget
 
 from ._surface import MIN_CLEAR_SHARE, clear_share, find_surface, layer_projection
+from ._roles import roles as roles_of
 
 OK, WARN = "#2e7d32", "#b26a00"
 
@@ -26,9 +27,10 @@ class CellsTab(QWidget):
     def _compute(self, field):
         from ._io import read_stack
         s = self.session_getter(); info = s.infos[field]; st = s.stains_of(field)
-        if "Phalloidin" not in st:
-            raise ValueError(f"{field} has no phalloidin channel")
-        arr = read_stack(info.path); ph = arr[:, st.index("Phalloidin")]; dz = info.voxel_um[0]
+        rl = roles_of(st)
+        if "actin" not in rl:
+            raise ValueError(f"{field} has no actin (phalloidin) channel")
+        arr = read_stack(info.path); ph = arr[:, rl.index("actin")]; dz = info.voxel_um[0]
         sf = find_surface(ph, info.voxel_um)
         return dict(field=field, info=info, surface=sf, layer=layer_projection(ph, sf.planes, 2.0, dz), share=clear_share(sf))
 

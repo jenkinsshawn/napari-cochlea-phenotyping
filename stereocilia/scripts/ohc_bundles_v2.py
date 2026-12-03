@@ -42,6 +42,7 @@ def field_cells(fl, F):
     else:
         ih = pd.DataFrame(columns=["cell", "row", "x", "y", "along_um", "across_um"])
     t = pd.concat([ih, pd.DataFrame(dict(cell=oh.outline.values, row=oh.row.values, x=oh.x.values, y=oh.y.values, along_um=oh.u.values, across_um=oh.e.values))], ignore_index=True)
+    t[["x", "y", "along_um", "across_um"]] = t[["x", "y", "along_um", "across_um"]].astype(float)   # empty parts come back as object
     t = ss.smooth_row_frame(t)
     return oh, t
 

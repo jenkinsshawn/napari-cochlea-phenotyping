@@ -1,0 +1,627 @@
+code,source,mouse,age,turn,folder,GB
+C001,Y:\From confocal\Dominika\02-25-26\AR1065 Ocm Calb2 Phall P2 60X.nd2,AR1065,P2,,02-25-26,1.33
+C002,Y:\From confocal\Dominika\02-25-26\AR1066 Ocm Calb2 Phall P2 60X (2).nd2,AR1066,P2,,02-25-26,1.07
+C003,Y:\From confocal\Dominika\02-25-26\AR1066 Ocm Calb2 Phall P2 60X (3).nd2,AR1066,P2,,02-25-26,1.25
+C004,Y:\From confocal\Dominika\02-25-26\AR1066 Ocm Calb2 Phall P2 60X.nd2,AR1066,P2,,02-25-26,1.7
+C005,Y:\From confocal\Dominika\02-25-26\AR1068 Ocm Calb2 Phall P2 60X (2).nd2,AR1068,P2,,02-25-26,1.37
+C006,Y:\From confocal\Dominika\02-25-26\AR1068 Ocm Calb2 Phall P2 60X (3).nd2,AR1068,P2,,02-25-26,1.36
+C007,Y:\From confocal\Dominika\02-25-26\AR1068 Ocm Calb2 Phall P2 60X.nd2,AR1068,P2,,02-25-26,1.55
+C008,Y:\From confocal\Dominika\02-25-26\AR1068 Ocm Calb2 Phall P4 60X.nd2,AR1068,P4,,02-25-26,1.4
+C009,Y:\From confocal\Dominika\03-02-26\AR524 Ocm Calb2 Phall P2 60X.nd2,AR524,P2,,03-02-26,1.77
+C010,Y:\From confocal\Dominika\03-02-26\AR524 Ocm Calb2 Phall P4 60X.nd2,AR524,P4,,03-02-26,1.62
+C011,Y:\From confocal\Dominika\03-02-26\AR558 Ocm Calb2 Phall P2 60X (2).nd2,AR558,P2,,03-02-26,1.43
+C012,Y:\From confocal\Dominika\03-02-26\AR558 Ocm Calb2 Phall P2 60X (3).nd2,AR558,P2,,03-02-26,1.53
+C013,Y:\From confocal\Dominika\03-02-26\AR558 Ocm Calb2 Phall P2 60X.nd2,AR558,P2,,03-02-26,1.64
+C014,Y:\From confocal\Dominika\03-02-26\AR560 Ocm Calb2 Phall P2 60X (2).nd2,AR560,P2,,03-02-26,1.6
+C015,Y:\From confocal\Dominika\03-02-26\AR560 Ocm Calb2 Phall P2 60X.nd2,AR560,P2,,03-02-26,1.5
+C016,Y:\From confocal\Dominika\04-18-26\AR1064 Calb2 NF00 Phall P2 60X (2).nd2,AR1064,P2,,04-18-26,1.45
+C017,Y:\From confocal\Dominika\04-18-26\AR1064 Calb2 NF00 Phall P2 60X.nd2,AR1064,P2,,04-18-26,1.43
+C018,Y:\From confocal\Dominika\04-18-26\AR1109 Calb2 NF00 Phall P2 60X(2).nd2,AR1109,P2,,04-18-26,1.18
+C019,Y:\From confocal\Dominika\04-18-26\AR1109 Calb2 NF00 Phall P2 60X.nd2,AR1109,P2,,04-18-26,1.51
+C020,Y:\From confocal\Dominika\04-18-26\AR1113 Calb2 NF00 Phall P2 60X (2).nd2,AR1113,P2,,04-18-26,1.23
+C021,Y:\From confocal\Dominika\04-18-26\AR1113 Calb2 NF00 Phall P2 60X (3).nd2,AR1113,P2,,04-18-26,1.29
+C022,Y:\From confocal\Dominika\04-18-26\AR1113 Calb2 NF00 Phall P2 60X (4).nd2,AR1113,P2,,04-18-26,1.34
+C023,Y:\From confocal\Dominika\04-18-26\AR1113 Calb2 NF00 Phall P2 60X.nd2,AR1113,P2,,04-18-26,1.29
+C024,Y:\From confocal\Dominika\04-18-26\AR1113 Calb2 NF00 Phall P4 60X.nd2,AR1113,P4,,04-18-26,1.04
+C025,"Y:\From confocal\Dominika\04-25-25\04-25-25\AR168 Ia1f+ Cre LacZ Het BCAT Mut (Calb2, oncm, phall) P2 60X.nd2",AR168,P2,,04-25-25,1.08
+C026,"Y:\From confocal\Dominika\04-25-25\04-25-25\AR168 Ia1f+ Cre LacZ Het BCAT Mut (Calb2, oncm, phall) P3 60X.nd2",AR168,P3,,04-25-25,1.12
+C027,"Y:\From confocal\Dominika\04-25-25\04-25-25\AR169 BCAT Het (Calb2, oncm, phall) P2 60X.nd2",AR169,P2,,04-25-25,1.03
+C028,"Y:\From confocal\Dominika\04-25-25\04-25-25\AR169 BCAT Het (Calb2, oncm, phall) P3 60X.nd2",AR169,P3,,04-25-25,1.11
+C029,"Y:\From confocal\Dominika\04-25-25\04-25-25\AR170 Cre BCAT Mut (Calb2, oncm, phall) P2 60X.nd2",AR170,P2,,04-25-25,1.2
+C030,"Y:\From confocal\Dominika\04-25-25\04-25-25\AR170 Cre BCAT Mut (Calb2, oncm, phall) P3 60X.nd2",AR170,P3,,04-25-25,1.24
+C031,"Y:\From confocal\Dominika\04-25-25\04-25-25\AR174 Cre BCAT Het (Calb2, oncm, phall) P2 60X.nd2",AR174,P2,,04-25-25,1.1
+C032,"Y:\From confocal\Dominika\04-25-25\04-25-25\AR174 Cre BCAT Het (Calb2, oncm, phall) P3 60X.nd2",AR174,P3,,04-25-25,1.23
+C033,"Y:\From confocal\Dominika\04-25-25\04-25-25\AR52 cre LacZ het BCAT Mut (Calb2, oncm, phall) P2 60X.nd2",AR52,P2,,04-25-25,1.2
+C034,"Y:\From confocal\Dominika\04-25-25\04-25-25\AR52 cre LacZ het BCAT Mut (Calb2, oncm, phall) P3 60X.nd2",AR52,P3,,04-25-25,1.21
+C035,Y:\From confocal\Dominika\04-27-26\AR1064 Calb2 a-tub Phall P2 60X (2).nd2,AR1064,P2,,04-27-26,1.54
+C036,Y:\From confocal\Dominika\04-27-26\AR1064 Calb2 a-tub Phall P2 60X.nd2,AR1064,P2,,04-27-26,1.39
+C037,Y:\From confocal\Dominika\04-27-26\AR1064 Calb2 a-tub Phall P4 60X.nd2,AR1064,P4,,04-27-26,1.37
+C038,Y:\From confocal\Dominika\04-27-26\AR1106 Calb2 a-tub Phall P2 60X.nd2,AR1106,P2,,04-27-26,1.18
+C039,Y:\From confocal\Dominika\04-27-26\AR1106 Calb2 a-tub Phall P4 60X (2).nd2,AR1106,P4,,04-27-26,1.56
+C040,Y:\From confocal\Dominika\04-27-26\AR1106 Calb2 a-tub Phall P4 60X.nd2,AR1106,P4,,04-27-26,1.57
+C041,Y:\From confocal\Dominika\04-27-26\AR716 Calb2 a-tub Phall P2 60X (2).nd2,AR716,P2,,04-27-26,0.96
+C042,Y:\From confocal\Dominika\04-27-26\AR716 Calb2 a-tub Phall P2 60X.nd2,AR716,P2,,04-27-26,1.14
+C043,Y:\From confocal\Dominika\04-27-26\AR716 Calb2 a-tub Phall P4 60X.nd2,AR716,P4,,04-27-26,1.51
+C044,"Y:\From confocal\Dominika\04-28-25\04-28-25\AR167 cre f+ bcat mut lacz mut (Calb2, Oncm, Phall) P2 60X.nd2",AR167,P2,,04-28-25,1.1
+C045,"Y:\From confocal\Dominika\04-28-25\04-28-25\AR167 cre f+ bcat mut lacz mut (Calb2, Oncm, Phall) P3 60X.nd2",AR167,P3,,04-28-25,1.39
+C046,"Y:\From confocal\Dominika\04-28-25\04-28-25\AR225 cre f+ bcat het lacz het (Calb2, Oncm, Phall) P1 60X.nd2",AR225,P1,,04-28-25,0.89
+C047,"Y:\From confocal\Dominika\04-28-25\04-28-25\AR225 cre f+ bcat het lacz het (Calb2, Oncm, Phall) P3 60X.nd2",AR225,P3,,04-28-25,0.97
+C048,"Y:\From confocal\Dominika\04-28-25\04-28-25\AR226 cre f+ bcat mut (Calb2, Oncm, Phall) P1 60X.nd2",AR226,P1,,04-28-25,1.7
+C049,"Y:\From confocal\Dominika\04-28-25\04-28-25\AR226 cre f+ bcat mut (Calb2, Oncm, Phall) P3 60X.nd2",AR226,P3,,04-28-25,1.33
+C050,"Y:\From confocal\Dominika\04-28-25\04-28-25\AR228 cre f+ bcat mut lacz mut (Calb2, Oncm, Phall) P1 60X.nd2",AR228,P1,,04-28-25,1.56
+C051,"Y:\From confocal\Dominika\04-28-25\04-28-25\AR228 cre f+ bcat mut lacz mut (Calb2, Oncm, Phall) P3 60X.nd2",AR228,P3,,04-28-25,1.27
+C052,"Y:\From confocal\Dominika\04-28-25\04-28-25\AR229 Control (Calb2, Oncm, Phall) P1 60X.nd2",AR229,P1,,04-28-25,1.44
+C053,"Y:\From confocal\Dominika\04-28-25\04-28-25\AR229 Control (Calb2, Oncm, Phall) P3 60X.nd2",AR229,P3,,04-28-25,1.13
+C054,Y:\From confocal\Dominika\05-04-26(2)\AR1071 Calb2 NF200 Phall P2 60X(2).nd2,AR1071,P2,,05-04-26(2),1.58
+C055,Y:\From confocal\Dominika\05-04-26(2)\AR1071 Calb2 NF200 Phall P2 60X(3).nd2,AR1071,P2,,05-04-26(2),1.6
+C056,Y:\From confocal\Dominika\05-04-26(2)\AR1071 Calb2 NF200 Phall P2 60X.nd2,AR1071,P2,,05-04-26(2),1.33
+C057,Y:\From confocal\Dominika\05-04-26(2)\AR1071 Calb2 NF200 Phall P4 60X(2).nd2,AR1071,P4,,05-04-26(2),1.18
+C058,Y:\From confocal\Dominika\05-04-26(2)\AR1071 Calb2 NF200 Phall P4 60X.nd2,AR1071,P4,,05-04-26(2),1.17
+C059,Y:\From confocal\Dominika\05-04-26(2)\AR1072 Calb2 NF200 Phall P2 60X(2).nd2,AR1072,P2,,05-04-26(2),1.51
+C060,Y:\From confocal\Dominika\05-04-26(2)\AR1072 Calb2 NF200 Phall P2 60X.nd2,AR1072,P2,,05-04-26(2),1.62
+C061,Y:\From confocal\Dominika\05-04-26(2)\AR1072 Calb2 NF200 Phall P4 60X(2).nd2,AR1072,P4,,05-04-26(2),1.53
+C062,Y:\From confocal\Dominika\05-04-26(2)\AR1072 Calb2 NF200 Phall P4 60X.nd2,AR1072,P4,,05-04-26(2),1.8
+C063,Y:\From confocal\Dominika\05-04-26(2)\AR864 Calb2 NF200 Phall P2 60X.nd2,AR864,P2,,05-04-26(2),1.42
+C064,Y:\From confocal\Dominika\05-04-26(2)\AR864 Calb2 NF200 Phall P4 60X.nd2,AR864,P4,,05-04-26(2),1.32
+C065,Y:\From confocal\Dominika\05-14-25\05-14-25\AR232 P1 Calb2 Oncm Phall (Ia1f+) 60x.nd2,AR232,P1,,05-14-25,8.7
+C066,Y:\From confocal\Dominika\051225\AR70 Oncm calb2 phall P1 60X.nd2,AR70,P1,,051225,0.86
+C067,Y:\From confocal\Dominika\051225\AR74 Oncm calb2 phall P1 60X.nd2,AR74,P1,,051225,0.78
+C068,"Y:\From confocal\Dominika\051225\JW5401 P1 Oncm, Calb2, Phall 60X apical (Smad3 Mut).nd2",JW5401,P1,apex,051225,1.74
+C069,"Y:\From confocal\Dominika\051225\JW5401 P1 Oncm, Calb2, Phall 60X basal (Smad3 Mut).nd2",JW5401,P1,base,051225,1.41
+C070,"Y:\From confocal\Dominika\051225\JW5401 P2 Oncm, Calb2, Phall 60X basal (Smad3 Mut).nd2",JW5401,P2,base,051225,1.48
+C071,Y:\From confocal\Dominika\06-01-26\AR1057 Ocm Ctbp2 Phall P1 apex 60X.nd2,AR1057,P1,apex,06-01-26,1.37
+C072,Y:\From confocal\Dominika\06-01-26\AR1057 Ocm Ctbp2 Phall P1 apex(2) 60X.nd2,AR1057,P1,apex,06-01-26,1.39
+C073,Y:\From confocal\Dominika\06-01-26\AR1057 Ocm Ctbp2 Phall P1 base (2) 60X.nd2,AR1057,P1,base,06-01-26,1.12
+C074,Y:\From confocal\Dominika\06-01-26\AR1057 Ocm Ctbp2 Phall P1 base 60X.nd2,AR1057,P1,base,06-01-26,1.09
+C075,Y:\From confocal\Dominika\06-01-26\AR1057 Ocm Ctbp2 Phall P1 middle 60X.nd2,AR1057,P1,middle,06-01-26,1.1
+C076,Y:\From confocal\Dominika\06-01-26\AR1057 Ocm Ctbp2 Phall P3 60X.nd2,AR1057,P3,,06-01-26,1.15
+C077,Y:\From confocal\Dominika\06-01-26\AR1058 Ocm Ctbp2 Phall P1 apex (2) 60X.nd2,AR1058,P1,apex,06-01-26,1.22
+C078,Y:\From confocal\Dominika\06-01-26\AR1058 Ocm Ctbp2 Phall P1 apex 60X.nd2,AR1058,P1,apex,06-01-26,1.31
+C079,Y:\From confocal\Dominika\06-01-26\AR1058 Ocm Ctbp2 Phall P1 base 60X.nd2,AR1058,P1,base,06-01-26,1.04
+C080,Y:\From confocal\Dominika\06-01-26\AR1058 Ocm Ctbp2 Phall P1 middle (2) 60X.nd2,AR1058,P1,middle,06-01-26,1.17
+C081,Y:\From confocal\Dominika\06-01-26\AR1058 Ocm Ctbp2 Phall P1 middle 60X.nd2,AR1058,P1,middle,06-01-26,1.24
+C082,Y:\From confocal\Dominika\06-01-26\AR1058 Ocm Ctbp2 Phall P3 (2) 60X.nd2,AR1058,P3,,06-01-26,1.54
+C083,Y:\From confocal\Dominika\06-01-26\AR1058 Ocm Ctbp2 Phall P3 60X.nd2,AR1058,P3,,06-01-26,1.12
+C084,Y:\From confocal\Dominika\06-01-26\AR1071 Ocm Ctbp2 Phall P1 apex (2) 60X.nd2,AR1071,P1,apex,06-01-26,1.39
+C085,Y:\From confocal\Dominika\06-01-26\AR1071 Ocm Ctbp2 Phall P1 apex 60X.nd2,AR1071,P1,apex,06-01-26,1.37
+C086,Y:\From confocal\Dominika\06-01-26\AR1071 Ocm Ctbp2 Phall P1 base 60X.nd2,AR1071,P1,base,06-01-26,1.39
+C087,Y:\From confocal\Dominika\06-01-26\AR1071 Ocm Ctbp2 Phall P1 middle (2)60X.nd2,AR1071,P1,middle,06-01-26,1.54
+C088,Y:\From confocal\Dominika\06-01-26\AR1071 Ocm Ctbp2 Phall P1 middle 60X.nd2,AR1071,P1,middle,06-01-26,1.32
+C089,Y:\From confocal\Dominika\06-01-26\AR1071 Ocm Ctbp2 Phall P3 60X.nd2,AR1071,P3,,06-01-26,1.41
+C090,Y:\From confocal\Dominika\06-01-26\AR1072 Ocm Ctbp2 Phall P1 apex (2) 60X.nd2,AR1072,P1,apex,06-01-26,1.46
+C091,Y:\From confocal\Dominika\06-01-26\AR1072 Ocm Ctbp2 Phall P1 apex 60X.nd2,AR1072,P1,apex,06-01-26,1.48
+C092,Y:\From confocal\Dominika\06-01-26\AR1072 Ocm Ctbp2 Phall P1 base 60X.nd2,AR1072,P1,base,06-01-26,1.36
+C093,Y:\From confocal\Dominika\06-01-26\AR1072 Ocm Ctbp2 Phall P1 middle 60X.nd2,AR1072,P1,middle,06-01-26,1.48
+C094,Y:\From confocal\Dominika\06-01-26\AR1072 Ocm Ctbp2 Phall P3 60X.nd2,AR1072,P3,,06-01-26,1.41
+C095,Y:\From confocal\Dominika\06-01-26\AR862 Ocm Ctbp2 Phall P1 Apex (2) 60X.nd2,AR862,P1,apex,06-01-26,1.12
+C096,Y:\From confocal\Dominika\06-01-26\AR862 Ocm Ctbp2 Phall P1 Apex 60X.nd2,AR862,P1,apex,06-01-26,1.08
+C097,Y:\From confocal\Dominika\06-01-26\AR862 Ocm Ctbp2 Phall P1 base 60X.nd2,AR862,P1,base,06-01-26,0.99
+C098,Y:\From confocal\Dominika\06-01-26\AR862 Ocm Ctbp2 Phall P1 middle 60X.nd2,AR862,P1,middle,06-01-26,1.05
+C099,Y:\From confocal\Dominika\06-01-26\AR862 Ocm Ctbp2 Phall P3 60X.nd2,AR862,P3,,06-01-26,0.99
+C100,"Y:\From confocal\Dominika\Analysis 10 (2)\AR393 P1 Oncm, Calb2, phall 60X apical.nd2",AR393,P1,apex,Analysis 10 (2),2.34
+C101,"Y:\From confocal\Dominika\Analysis 10 (2)\AR393 P1 Oncm, Calb2, phall 60X basal.nd2",AR393,P1,base,Analysis 10 (2),2.07
+C102,"Y:\From confocal\Dominika\Analysis 10 (2)\AR393 P1 Oncm, Calb2, phall 60X middle.nd2",AR393,P1,middle,Analysis 10 (2),2.01
+C103,"Y:\From confocal\Dominika\Analysis 10 (2)\AR393 P3 Oncm, Calb2, phall 60X.nd2",AR393,P3,,Analysis 10 (2),2.34
+C104,"Y:\From confocal\Dominika\Analysis 10 (2)\AR395 P1 Oncm, Calb2, phall 60X apical.nd2",AR395,P1,apex,Analysis 10 (2),2.43
+C105,"Y:\From confocal\Dominika\Analysis 10 (2)\AR395 P1 Oncm, Calb2, phall 60X basal.nd2",AR395,P1,base,Analysis 10 (2),2.23
+C106,"Y:\From confocal\Dominika\Analysis 10 (2)\AR395 P1 Oncm, Calb2, phall 60X middle.nd2",AR395,P1,middle,Analysis 10 (2),2.27
+C107,"Y:\From confocal\Dominika\Analysis 10 (2)\AR395 P3 Oncm, Calb2, phall 60X.nd2",AR395,P3,,Analysis 10 (2),2.33
+C108,"Y:\From confocal\Dominika\Analysis 10 (2)\AR449 P1 Oncm, Calb2, phall 60X apical.nd2",AR449,P1,apex,Analysis 10 (2),2.49
+C109,"Y:\From confocal\Dominika\Analysis 10 (2)\AR449 P1 Oncm, Calb2, phall 60X basal.nd2",AR449,P1,base,Analysis 10 (2),1.55
+C110,"Y:\From confocal\Dominika\Analysis 10 (2)\AR449 P1 Oncm, Calb2, phall 60X middle.nd2",AR449,P1,middle,Analysis 10 (2),2.24
+C111,"Y:\From confocal\Dominika\Analysis 10 (2)\AR449 P3 Oncm, Calb2, phall 60X.nd2",AR449,P3,,Analysis 10 (2),1.09
+C112,"Y:\From confocal\Dominika\Analysis 10\AR447 P1 Calb2, Oncm, Phall 60x apical.nd2",AR447,P1,apex,Analysis 10,2.3
+C113,"Y:\From confocal\Dominika\Analysis 10\AR447 P1 Calb2, Oncm, Phall 60x basal.nd2",AR447,P1,base,Analysis 10,2.18
+C114,"Y:\From confocal\Dominika\Analysis 10\AR447 P1 Calb2, Oncm, Phall 60x middle.nd2",AR447,P1,middle,Analysis 10,1.74
+C115,"Y:\From confocal\Dominika\Analysis 10\AR447 P3 Calb2, Oncm, Phall 60x.nd2",AR447,P3,,Analysis 10,2.0
+C116,"Y:\From confocal\Dominika\Analysis 10\AR448 P1 Calb2, Oncm, Phall 60x apical.nd2",AR448,P1,apex,Analysis 10,2.17
+C117,"Y:\From confocal\Dominika\Analysis 10\AR448 P1 Calb2, Oncm, Phall 60x basal.nd2",AR448,P1,base,Analysis 10,2.04
+C118,"Y:\From confocal\Dominika\Analysis 10\AR448 P1 Calb2, Oncm, Phall 60x middle.nd2",AR448,P1,middle,Analysis 10,2.01
+C119,"Y:\From confocal\Dominika\Analysis 10\AR448 P3 Calb2, Oncm, Phall 60x.nd2",AR448,P3,,Analysis 10,2.23
+C120,"Y:\From confocal\Dominika\Analysis 10\AR450 P1 Calb2, Oncm, Phall 60x apical.nd2",AR450,P1,apex,Analysis 10,2.06
+C121,"Y:\From confocal\Dominika\Analysis 10\AR450 P1 Calb2, Oncm, Phall 60x basal.nd2",AR450,P1,base,Analysis 10,1.81
+C122,"Y:\From confocal\Dominika\Analysis 10\AR450 P1 Calb2, Oncm, Phall 60x middle.nd2",AR450,P1,middle,Analysis 10,1.81
+C123,"Y:\From confocal\Dominika\Analysis 10\AR450 P3 Calb2, Oncm, Phall 60x .nd2",AR450,P3,,Analysis 10,2.29
+C124,"Y:\From confocal\Dominika\Analysis 10\AR451 P1 Calb2, Oncm, Phall 60x apical.nd2",AR451,P1,apex,Analysis 10,2.7
+C125,"Y:\From confocal\Dominika\Analysis 10\AR451 P1 Calb2, Oncm, Phall 60x basal.nd2",AR451,P1,base,Analysis 10,2.5
+C126,"Y:\From confocal\Dominika\Analysis 10\AR451 P1 Calb2, Oncm, Phall 60x middle.nd2",AR451,P1,middle,Analysis 10,2.34
+C127,"Y:\From confocal\Dominika\Analysis 10\AR451 P3 Calb2, Oncm, Phall 60x.nd2",AR451,P3,,Analysis 10,2.5
+C128,"Y:\From confocal\Dominika\Analysis 10\JW5304 P1 Calb2, Oncm, Phall 60x APICAL.nd2",JW5304,P1,apex,Analysis 10,2.26
+C129,"Y:\From confocal\Dominika\Analysis 10\JW5304 P1 Calb2, Oncm, Phall 60x BASAL.nd2",JW5304,P1,base,Analysis 10,1.94
+C130,"Y:\From confocal\Dominika\Analysis 10\JW5304 P1 Calb2, Oncm, Phall 60x MIDDLE.nd2",JW5304,P1,middle,Analysis 10,1.72
+C131,"Y:\From confocal\Dominika\Analysis 10\JW5304 P3 Calb2, Oncm, Phall 60x.nd2",JW5304,P3,,Analysis 10,1.72
+C132,"Y:\From confocal\Dominika\Analysis 11\AR412 P1 Calb2, Oncm, Phall 60X (APICAL).nd2",AR412,P1,apex,Analysis 11,1.37
+C133,"Y:\From confocal\Dominika\Analysis 11\AR412 P1 Calb2, Oncm, Phall 60X (BASAL).nd2",AR412,P1,base,Analysis 11,1.41
+C134,"Y:\From confocal\Dominika\Analysis 11\AR412 P1 Calb2, Oncm, Phall 60X (MIDDLE).nd2",AR412,P1,middle,Analysis 11,1.38
+C135,"Y:\From confocal\Dominika\Analysis 11\AR412 P3 Calb2, Oncm, Phall 60X.nd2",AR412,P3,,Analysis 11,1.74
+C136,"Y:\From confocal\Dominika\Analysis 11\AR458 P1 Calb2, Oncm, Phall 60X (APICAL).nd2",AR458,P1,apex,Analysis 11,1.47
+C137,"Y:\From confocal\Dominika\Analysis 11\AR458 P1 Calb2, Oncm, Phall 60X (BASAL).nd2",AR458,P1,base,Analysis 11,1.68
+C138,"Y:\From confocal\Dominika\Analysis 11\AR458 P1 Calb2, Oncm, Phall 60X (MIDDLE).nd2",AR458,P1,middle,Analysis 11,1.49
+C139,"Y:\From confocal\Dominika\Analysis 11\AR458 P2 Calb2, Oncm, Phall 60X.nd2",AR458,P2,,Analysis 11,1.39
+C140,"Y:\From confocal\Dominika\Analysis 11\AR458 P3 Calb2, Oncm, Phall 60X.nd2",AR458,P3,,Analysis 11,1.37
+C141,"Y:\From confocal\Dominika\Analysis 11\AR459 P1 Calb2, Oncm, Phall 60X (APICAL).nd2",AR459,P1,apex,Analysis 11,1.12
+C142,"Y:\From confocal\Dominika\Analysis 11\AR459 P1 Calb2, Oncm, Phall 60X (BASAL).nd2",AR459,P1,base,Analysis 11,1.26
+C143,"Y:\From confocal\Dominika\Analysis 11\AR459 P1 Calb2, Oncm, Phall 60X (MIDDLE).nd2",AR459,P1,middle,Analysis 11,1.06
+C144,"Y:\From confocal\Dominika\Analysis 11\AR459 P3 Calb2, Oncm, Phall 60X.nd2",AR459,P3,,Analysis 11,1.5
+C145,"Y:\From confocal\Dominika\Analysis 11\AR462 P1 Calb2, Oncm, Phall 60X (APICAL).nd2",AR462,P1,apex,Analysis 11,2.16
+C146,"Y:\From confocal\Dominika\Analysis 11\AR462 P1 Calb2, Oncm, Phall 60X (BASAL).nd2",AR462,P1,base,Analysis 11,1.42
+C147,"Y:\From confocal\Dominika\Analysis 11\AR462 P1 Calb2, Oncm, Phall 60X (MIDDLE).nd2",AR462,P1,middle,Analysis 11,1.7
+C148,"Y:\From confocal\Dominika\Analysis 11\AR462 P3 Calb2, Oncm, Phall 60X.nd2",AR462,P3,,Analysis 11,1.65
+C149,"Y:\From confocal\Dominika\Analysis 11\AR464 P1 Calb2, Oncm, Phall 60X (APICAL).nd2",AR464,P1,apex,Analysis 11,1.87
+C150,"Y:\From confocal\Dominika\Analysis 11\AR464 P1 Calb2, Oncm, Phall 60X (BASAL).nd2",AR464,P1,base,Analysis 11,1.8
+C151,"Y:\From confocal\Dominika\Analysis 11\AR464 P1 Calb2, Oncm, Phall 60X (MIDDLE).nd2",AR464,P1,middle,Analysis 11,1.88
+C152,"Y:\From confocal\Dominika\Analysis 11\AR464 P3 Calb2, Oncm, Phall 60X.nd2",AR464,P3,,Analysis 11,1.87
+C153,"Y:\From confocal\Dominika\Analysis 11\JW5303 P1 Calb2, Oncm, Phall 60X (APICAL).nd2",JW5303,P1,apex,Analysis 11,1.93
+C154,"Y:\From confocal\Dominika\Analysis 11\JW5303 P1 Calb2, Oncm, Phall 60X (BASAL).nd2",JW5303,P1,base,Analysis 11,1.61
+C155,"Y:\From confocal\Dominika\Analysis 11\JW5303 P1 Calb2, Oncm, Phall 60X (MIDDLE).nd2",JW5303,P1,middle,Analysis 11,1.63
+C156,"Y:\From confocal\Dominika\Analysis 11\JW5303 P3 Calb2, Oncm, Phall 60X.nd2",JW5303,P3,,Analysis 11,1.43
+C157,Y:\From confocal\Dominika\Analysis 13\AR390 P1 ONCM CALB2 PHALL 60X APICAL.nd2,AR390,P1,apex,Analysis 13,1.09
+C158,Y:\From confocal\Dominika\Analysis 13\AR390 P1 ONCM CALB2 PHALL 60X BASAL.nd2,AR390,P1,base,Analysis 13,1.1
+C159,Y:\From confocal\Dominika\Analysis 13\AR390 P1 ONCM CALB2 PHALL 60X MIDDLE.nd2,AR390,P1,middle,Analysis 13,0.97
+C160,Y:\From confocal\Dominika\Analysis 13\AR390 P2 ONCM CALB2 PHALL 60X.nd2,AR390,P2,,Analysis 13,0.98
+C161,Y:\From confocal\Dominika\Analysis 13\AR390 P3 ONCM CALB2 PHALL 60X.nd2,AR390,P3,,Analysis 13,1.15
+C162,Y:\From confocal\Dominika\Analysis 13\AR390 P4 ONCM CALB2 PHALL 60X.nd2,AR390,P4,,Analysis 13,1.23
+C163,Y:\From confocal\Dominika\Analysis 13\AR663 P1 ONCM CALB2 PHALL 60X APICAL.nd2,AR663,P1,apex,Analysis 13,1.19
+C164,Y:\From confocal\Dominika\Analysis 13\AR663 P1 ONCM CALB2 PHALL 60X BASAL.nd2,AR663,P1,base,Analysis 13,1.0
+C165,Y:\From confocal\Dominika\Analysis 13\AR663 P1 ONCM CALB2 PHALL 60X MIDDLE.nd2,AR663,P1,middle,Analysis 13,1.1
+C166,Y:\From confocal\Dominika\Analysis 13\AR663 P2 ONCM CALB2 PHALL 60X.nd2,AR663,P2,,Analysis 13,1.1
+C167,Y:\From confocal\Dominika\Analysis 13\AR663 P3 ONCM CALB2 PHALL 60X.nd2,AR663,P3,,Analysis 13,1.49
+C168,Y:\From confocal\Dominika\Analysis 13\AR663 P4 ONCM CALB2 PHALL 60X.nd2,AR663,P4,,Analysis 13,1.54
+C169,Y:\From confocal\Dominika\Analysis 13\AR664 P1 ONCM CALB2 PHALL 60X APICAL.nd2,AR664,P1,apex,Analysis 13,1.5
+C170,Y:\From confocal\Dominika\Analysis 13\AR664 P1 ONCM CALB2 PHALL 60X BASAL.nd2,AR664,P1,base,Analysis 13,1.26
+C171,Y:\From confocal\Dominika\Analysis 13\AR664 P1 ONCM CALB2 PHALL 60X MIDDLE.nd2,AR664,P1,middle,Analysis 13,1.26
+C172,Y:\From confocal\Dominika\Analysis 13\AR664 P2 ONCM CALB2 PHALL 60X.nd2,AR664,P2,,Analysis 13,1.16
+C173,Y:\From confocal\Dominika\Analysis 13\AR664 P3 ONCM CALB2 PHALL 60X.nd2,AR664,P3,,Analysis 13,1.39
+C174,Y:\From confocal\Dominika\Analysis 13\AR664 P4 ONCM CALB2 PHALL 60X.nd2,AR664,P4,,Analysis 13,1.22
+C175,Y:\From confocal\Dominika\Analysis 13\AR665 P1 ONCM CALB2 PHALL 60X APICAL.nd2,AR665,P1,apex,Analysis 13,1.17
+C176,Y:\From confocal\Dominika\Analysis 13\AR665 P1 ONCM CALB2 PHALL 60X BASAL.nd2,AR665,P1,base,Analysis 13,1.09
+C177,Y:\From confocal\Dominika\Analysis 13\AR665 P1 ONCM CALB2 PHALL 60X MIDDLE.nd2,AR665,P1,middle,Analysis 13,0.97
+C178,Y:\From confocal\Dominika\Analysis 13\AR665 P2 ONCM CALB2 PHALL 60X.nd2,AR665,P2,,Analysis 13,0.87
+C179,Y:\From confocal\Dominika\Analysis 13\AR665 P3 ONCM CALB2 PHALL 60X.nd2,AR665,P3,,Analysis 13,1.24
+C180,"Y:\From confocal\Dominika\Analysis 14\AR173 P1 Oncm II, Calb2, Phall 60x APEX.nd2",AR173,P1,apex,Analysis 14,1.94
+C181,"Y:\From confocal\Dominika\Analysis 14\AR173 P1 Oncm II, Calb2, Phall 60x BASAL.nd2",AR173,P1,base,Analysis 14,1.84
+C182,"Y:\From confocal\Dominika\Analysis 14\AR173 P3 Oncm II, Calb2, Phall 60x.nd2",AR173,P3,,Analysis 14,1.64
+C183,Y:\From confocal\Dominika\Analysis 15\AR665 P1 Calb2 Oncm Phall 60x APEX.nd2,AR665,P1,apex,Analysis 15,0.9
+C184,Y:\From confocal\Dominika\Analysis 15\AR665 P1 Calb2 Oncm Phall 60x BASAL.nd2,AR665,P1,base,Analysis 15,1.02
+C185,Y:\From confocal\Dominika\Analysis 15\AR665 P1 Calb2 Oncm Phall 60x MIDDLE.nd2,AR665,P1,middle,Analysis 15,0.83
+C186,Y:\From confocal\Dominika\Analysis 15\AR712 P1 Calb2 OncmI II Phall 60x basal.nd2,AR712,P1,base,Analysis 15,1.2
+C187,Y:\From confocal\Dominika\Analysis 15\AR712 P1 Calb2 OncmI II Phall 60x middle.nd2,AR712,P1,middle,Analysis 15,1.08
+C188,Y:\From confocal\Dominika\Analysis 15\AR712 P2 Calb2 OncmI II Phall 60x.nd2,AR712,P2,,Analysis 15,0.87
+C189,Y:\From confocal\Dominika\Analysis 15\AR712 P3 Calb2 OncmI II Phall 60x.nd2,AR712,P3,,Analysis 15,1.01
+C190,Y:\From confocal\Dominika\Analysis 15\AR715 P1 Calb2 OncmI II Phall 60x APICAL.nd2,AR715,P1,apex,Analysis 15,0.92
+C191,Y:\From confocal\Dominika\Analysis 15\AR715 P1 Calb2 OncmI II Phall 60x MIDDLE.nd2,AR715,P1,middle,Analysis 15,0.81
+C192,Y:\From confocal\Dominika\Analysis 15\AR715 P3 Calb2 OncmI II Phall 60x.nd2,AR715,P3,,Analysis 15,0.88
+C193,Y:\From confocal\Dominika\Analysis 15\AR715 P4 Calb2 OncmI II Phall 60x.nd2,AR715,P4,,Analysis 15,1.46
+C194,Y:\From confocal\Dominika\Analysis 15\AR717 P1 Calb2 OncmI II Phall 60x APEX.nd2,AR717,P1,apex,Analysis 15,0.97
+C195,Y:\From confocal\Dominika\Analysis 15\AR717 P1 Calb2 OncmI II Phall 60x BASE.nd2,AR717,P1,base,Analysis 15,0.98
+C196,Y:\From confocal\Dominika\Analysis 15\AR717 P1 Calb2 OncmI II Phall 60x MIDDLE.nd2,AR717,P1,middle,Analysis 15,1.05
+C197,Y:\From confocal\Dominika\Analysis 15\AR717 P2 Calb2 OncmI II Phall 60x.nd2,AR717,P2,,Analysis 15,0.92
+C198,Y:\From confocal\Dominika\Analysis 15\AR717 P3 Calb2 OncmI II Phall 60x.nd2,AR717,P3,,Analysis 15,1.38
+C199,Y:\From confocal\Dominika\Analysis 15\AR717 P4 Calb2 OncmI II Phall 60x.nd2,AR717,P4,,Analysis 15,1.33
+C200,Y:\From confocal\Dominika\Analysis 15\JW4179 P1 Calb2 OncmI II Phall 60x APEX.nd2,JW4179,P1,apex,Analysis 15,1.58
+C201,Y:\From confocal\Dominika\Analysis 15\JW4179 P1 Calb2 OncmI II Phall 60x BASAL.nd2,JW4179,P1,base,Analysis 15,0.81
+C202,Y:\From confocal\Dominika\Analysis 15\JW4179 P1 Calb2 OncmI II Phall 60x MIDDLE.nd2,JW4179,P1,middle,Analysis 15,1.2
+C203,Y:\From confocal\Dominika\Analysis 15\JW4179 P2 Calb2 OncmI II Phall 60x.nd2,JW4179,P2,,Analysis 15,0.88
+C204,"Y:\From confocal\Dominika\Analysis 16\AR565 P1 ONCM, CALB2, PHALL 60X APEX.nd2",AR565,P1,apex,Analysis 16,0.97
+C205,"Y:\From confocal\Dominika\Analysis 16\AR565 P1 ONCM, CALB2, PHALL 60X BASAL.nd2",AR565,P1,base,Analysis 16,0.97
+C206,"Y:\From confocal\Dominika\Analysis 16\AR565 P1 ONCM, CALB2, PHALL 60X MIDDLE.nd2",AR565,P1,middle,Analysis 16,1.02
+C207,"Y:\From confocal\Dominika\Analysis 16\AR565 P2 ONCM, CALB2, PHALL 60X.nd2",AR565,P2,,Analysis 16,1.21
+C208,"Y:\From confocal\Dominika\Analysis 16\AR565 P3 ONCM, CALB2, PHALL 60X.nd2",AR565,P3,,Analysis 16,1.25
+C209,"Y:\From confocal\Dominika\Analysis 16\AR566 P2 ONCM, CALB2, PHALL 60X.nd2",AR566,P2,,Analysis 16,1.02
+C210,"Y:\From confocal\Dominika\Analysis 16\AR566 P3 ONCM, CALB2, PHALL 60X.nd2",AR566,P3,,Analysis 16,0.91
+C211,"Y:\From confocal\Dominika\Analysis 16\AR567 P1 ONCM, CALB2, PHALL 60X APEX.nd2",AR567,P1,apex,Analysis 16,1.28
+C212,"Y:\From confocal\Dominika\Analysis 16\AR567 P1 ONCM, CALB2, PHALL 60X BASAL.nd2",AR567,P1,base,Analysis 16,1.13
+C213,"Y:\From confocal\Dominika\Analysis 16\AR567 P1 ONCM, CALB2, PHALL 60X MIDDLE.nd2",AR567,P1,middle,Analysis 16,1.23
+C214,"Y:\From confocal\Dominika\Analysis 16\AR567 P2 ONCM, CALB2, PHALL 60X.nd2",AR567,P2,,Analysis 16,1.18
+C215,"Y:\From confocal\Dominika\Analysis 16\AR567 P3 ONCM, CALB2, PHALL 60X.nd2",AR567,P3,,Analysis 16,1.07
+C216,Y:\From confocal\Dominika\Analysis 19\AR476 P1 Ocm Calb2 Phall 60x apex.nd2,AR476,P1,apex,Analysis 19,1.03
+C217,Y:\From confocal\Dominika\Analysis 19\AR476 P1 Ocm Calb2 Phall 60x base.nd2,AR476,P1,base,Analysis 19,0.78
+C218,Y:\From confocal\Dominika\Analysis 19\AR476 P1 Ocm Calb2 Phall 60x middle.nd2,AR476,P1,middle,Analysis 19,0.95
+C219,Y:\From confocal\Dominika\Analysis 19\AR476 P4 Ocm Calb2 Phall 60x.nd2,AR476,P4,,Analysis 19,1.27
+C220,Y:\From confocal\Dominika\Analysis 19\AR521 P1 Ocm Calb2 Phall 60x apex.nd2,AR521,P1,apex,Analysis 19,1.05
+C221,Y:\From confocal\Dominika\Analysis 19\AR521 P1 Ocm Calb2 Phall 60x base.nd2,AR521,P1,base,Analysis 19,0.88
+C222,Y:\From confocal\Dominika\Analysis 19\AR521 P1 Ocm Calb2 Phall 60x middle.nd2,AR521,P1,middle,Analysis 19,1.02
+C223,Y:\From confocal\Dominika\Analysis 19\AR521 P2 Ocm Calb2 Phall 60x.nd2,AR521,P2,,Analysis 19,0.89
+C224,Y:\From confocal\Dominika\Analysis 19\AR521 P3 Ocm Calb2 Phall 60x.nd2,AR521,P3,,Analysis 19,1.4
+C225,Y:\From confocal\Dominika\Analysis 19\AR521 P4 Ocm Calb2 Phall 60x.nd2,AR521,P4,,Analysis 19,1.3
+C226,Y:\From confocal\Dominika\Analysis 19\AR715 P1 Ocm Calb2 Phall 60x apical.nd2,AR715,P1,apex,Analysis 19,1.13
+C227,Y:\From confocal\Dominika\Analysis 19\AR715 P1 Ocm Calb2 Phall 60x basal.nd2,AR715,P1,base,Analysis 19,1.29
+C228,Y:\From confocal\Dominika\Analysis 19\AR715 P1 Ocm Calb2 Phall 60x middle.nd2,AR715,P1,middle,Analysis 19,1.21
+C229,Y:\From confocal\Dominika\Analysis 19\AR715 P3 Ocm Calb2 Phall 60x.nd2,AR715,P3,,Analysis 19,1.34
+C230,Y:\From confocal\Dominika\Analysis 19\AR715 P4 Ocm Calb2 Phall 60x.nd2,AR715,P4,,Analysis 19,1.6
+C231,Y:\From confocal\Dominika\Analysis 1\AR169 P1 Oncm calb2 phall 60x APICAL.nd2,AR169,P1,apex,Analysis 1,2.22
+C232,Y:\From confocal\Dominika\Analysis 1\AR169 P1 Oncm calb2 phall 60x BASAL.nd2,AR169,P1,base,Analysis 1,1.89
+C233,Y:\From confocal\Dominika\Analysis 1\AR169 P1 Oncm calb2 phall 60x MIDDLE.nd2,AR169,P1,middle,Analysis 1,1.79
+C234,Y:\From confocal\Dominika\Analysis 1\AR169 P3 Oncm calb2 phall 60x.nd2,AR169,P3,,Analysis 1,2.62
+C235,Y:\From confocal\Dominika\Analysis 1\AR358 P1 Oncm calb2 phall 60x.nd2,AR358,P1,,Analysis 1,1.75
+C236,Y:\From confocal\Dominika\Analysis 1\AR358 P3 Oncm calb2 phall 60x.nd2,AR358,P3,,Analysis 1,1.58
+C237,Y:\From confocal\Dominika\Analysis 1\AR359 P1 Oncm calb2 phall 60x APEX.nd2,AR359,P1,apex,Analysis 1,1.95
+C238,Y:\From confocal\Dominika\Analysis 1\AR359 P1 Oncm calb2 phall 60x BASAL.nd2,AR359,P1,base,Analysis 1,1.84
+C239,Y:\From confocal\Dominika\Analysis 1\AR359 P1 Oncm calb2 phall 60x MIDDLE.nd2,AR359,P1,middle,Analysis 1,1.67
+C240,Y:\From confocal\Dominika\Analysis 1\AR359 P3 Oncm calb2 phall 60x .nd2,AR359,P3,,Analysis 1,2.28
+C241,Y:\From confocal\Dominika\Analysis 1\AR360 P1 Oncm calb2 phall 60x APEX .nd2,AR360,P1,apex,Analysis 1,1.87
+C242,Y:\From confocal\Dominika\Analysis 1\AR360 P1 Oncm calb2 phall 60x BASAL .nd2,AR360,P1,base,Analysis 1,1.68
+C243,Y:\From confocal\Dominika\Analysis 1\AR360 P1 Oncm calb2 phall 60x MIDDLE .nd2,AR360,P1,middle,Analysis 1,2.04
+C244,Y:\From confocal\Dominika\Analysis 1\AR360 P3 Oncm calb2 phall 60x .nd2,AR360,P3,,Analysis 1,1.61
+C245,Y:\From confocal\Dominika\Analysis 1\JW2761 P1 Oncm calb2 phall 60x.nd2,JW2761,P1,,Analysis 1,1.42
+C246,Y:\From confocal\Dominika\Analysis 1\JW3661 P1 Oncm calb2 phall 60x apical.nd2,JW3661,P1,apex,Analysis 1,2.5
+C247,Y:\From confocal\Dominika\Analysis 1\JW3661 P1 Oncm calb2 phall 60x basal.nd2,JW3661,P1,base,Analysis 1,2.48
+C248,Y:\From confocal\Dominika\Analysis 1\JW3661 P1 Oncm calb2 phall 60x middle.nd2,JW3661,P1,middle,Analysis 1,2.22
+C249,Y:\From confocal\Dominika\Analysis 20\AR775 P1 Ocm tbx2 phall 60x apex.nd2,AR775,P1,apex,Analysis 20,0.92
+C250,Y:\From confocal\Dominika\Analysis 20\AR775 P1 Ocm tbx2 phall 60x base.nd2,AR775,P1,base,Analysis 20,1.06
+C251,Y:\From confocal\Dominika\Analysis 20\AR775 P3 Ocm tbx2 phall 60x (1).nd2,AR775,P3,,Analysis 20,1.37
+C252,Y:\From confocal\Dominika\Analysis 20\AR775 P3 Ocm tbx2 phall 60x (2).nd2,AR775,P3,,Analysis 20,1.33
+C253,Y:\From confocal\Dominika\Analysis 20\AR776 P1 Ocm tbx2 phall 60x.nd2,AR776,P1,,Analysis 20,1.04
+C254,Y:\From confocal\Dominika\Analysis 20\AR776 P2 Ocm tbx2 phall 60x.nd2,AR776,P2,,Analysis 20,0.91
+C255,Y:\From confocal\Dominika\Analysis 20\AR776 P3 Ocm tbx2 phall 60x.nd2,AR776,P3,,Analysis 20,1.18
+C256,Y:\From confocal\Dominika\Analysis 20\AR777 P1 Ocm tbx2 phall 60x apex.nd2,AR777,P1,apex,Analysis 20,1.1
+C257,Y:\From confocal\Dominika\Analysis 20\AR777 P1 Ocm tbx2 phall 60x base.nd2,AR777,P1,base,Analysis 20,1.06
+C258,Y:\From confocal\Dominika\Analysis 20\AR777 P1 Ocm tbx2 phall 60x middle.nd2,AR777,P1,middle,Analysis 20,1.0
+C259,Y:\From confocal\Dominika\Analysis 20\AR777 P2 Ocm tbx2 phall 60x.nd2,AR777,P2,,Analysis 20,0.99
+C260,Y:\From confocal\Dominika\Analysis 20\AR777 P3 Ocm tbx2 phall 60x.nd2,AR777,P3,,Analysis 20,1.4
+C261,Y:\From confocal\Dominika\Analysis 25\AR1064 Ocm Calb2 Phall P1 60X APEX (2).nd2,AR1064,P1,apex,Analysis 25,1.64
+C262,Y:\From confocal\Dominika\Analysis 25\AR1064 Ocm Calb2 Phall P1 60X APEX.nd2,AR1064,P1,apex,Analysis 25,1.95
+C263,Y:\From confocal\Dominika\Analysis 25\AR1064 Ocm Calb2 Phall P1 60X BASE.nd2,AR1064,P1,base,Analysis 25,1.54
+C264,Y:\From confocal\Dominika\Analysis 25\AR1064 Ocm Calb2 Phall P1 60X MIDDLE.nd2,AR1064,P1,middle,Analysis 25,1.45
+C265,Y:\From confocal\Dominika\Analysis 25\AR1064 Ocm Calb2 Phall P3 60X.nd2,AR1064,P3,,Analysis 25,1.13
+C266,Y:\From confocal\Dominika\Analysis 25\AR956 Ocm Calb2 Phall P1 60X APEX.nd2,AR956,P1,apex,Analysis 25,1.58
+C267,Y:\From confocal\Dominika\Analysis 25\AR956 Ocm Calb2 Phall P1 60X BASE.nd2,AR956,P1,base,Analysis 25,1.08
+C268,Y:\From confocal\Dominika\Analysis 25\AR956 Ocm Calb2 Phall P1 60X MIDDLE.nd2,AR956,P1,middle,Analysis 25,1.24
+C269,Y:\From confocal\Dominika\Analysis 25\AR956 Ocm Calb2 Phall P3 60X.nd2,AR956,P3,,Analysis 25,1.64
+C270,Y:\From confocal\Dominika\Analysis 25\AR958 Ocm Calb2 Phall P1 60X APEX (2).nd2,AR958,P1,apex,Analysis 25,1.98
+C271,Y:\From confocal\Dominika\Analysis 25\AR958 Ocm Calb2 Phall P1 60X APEX.nd2,AR958,P1,apex,Analysis 25,2.06
+C272,Y:\From confocal\Dominika\Analysis 25\AR958 Ocm Calb2 Phall P1 60X BASE.nd2,AR958,P1,base,Analysis 25,1.78
+C273,Y:\From confocal\Dominika\Analysis 25\AR958 Ocm Calb2 Phall P1 60X MIDDLE (2).nd2,AR958,P1,middle,Analysis 25,1.42
+C274,Y:\From confocal\Dominika\Analysis 25\AR958 Ocm Calb2 Phall P1 60X MIDDLE.nd2,AR958,P1,middle,Analysis 25,1.6
+C275,Y:\From confocal\Dominika\Analysis 25\AR958 Ocm Calb2 Phall P3 60X (2).nd2,AR958,P3,,Analysis 25,1.67
+C276,Y:\From confocal\Dominika\Analysis 25\AR958 Ocm Calb2 Phall P3 60X.nd2,AR958,P3,,Analysis 25,1.47
+C277,"Y:\From confocal\Dominika\Analysis 26\AR524 Ocm, Calb2 Phall P1 60X APEX.nd2",AR524,P1,apex,Analysis 26,2.05
+C278,"Y:\From confocal\Dominika\Analysis 26\AR524 Ocm, Calb2 Phall P1 60X BASE.nd2",AR524,P1,base,Analysis 26,1.2
+C279,"Y:\From confocal\Dominika\Analysis 26\AR524 Ocm, Calb2 Phall P1 60X MIDDLE.nd2",AR524,P1,middle,Analysis 26,1.78
+C280,"Y:\From confocal\Dominika\Analysis 26\AR524 Ocm, Calb2 Phall P3 60X.nd2",AR524,P3,,Analysis 26,1.99
+C281,"Y:\From confocal\Dominika\Analysis 26\AR558 Ocm, Calb2 Phall P1 60X APEX (2).nd2",AR558,P1,apex,Analysis 26,1.54
+C282,"Y:\From confocal\Dominika\Analysis 26\AR558 Ocm, Calb2 Phall P1 60X APEX.nd2",AR558,P1,apex,Analysis 26,1.82
+C283,"Y:\From confocal\Dominika\Analysis 26\AR558 Ocm, Calb2 Phall P1 60X BASE.nd2",AR558,P1,base,Analysis 26,1.48
+C284,"Y:\From confocal\Dominika\Analysis 26\AR558 Ocm, Calb2 Phall P1 60X MIDDLE.nd2",AR558,P1,middle,Analysis 26,1.42
+C285,"Y:\From confocal\Dominika\Analysis 26\AR558 Ocm, Calb2 Phall P3 60X.nd2",AR558,P3,,Analysis 26,1.47
+C286,"Y:\From confocal\Dominika\Analysis 26\AR560 Ocm, Calb2 Phall P1 60X APEX.nd2",AR560,P1,apex,Analysis 26,2.09
+C287,"Y:\From confocal\Dominika\Analysis 26\AR560 Ocm, Calb2 Phall P1 60X BASE.nd2",AR560,P1,base,Analysis 26,1.65
+C288,"Y:\From confocal\Dominika\Analysis 26\AR560 Ocm, Calb2 Phall P1 60X MIDDLE.nd2",AR560,P1,middle,Analysis 26,1.65
+C289,"Y:\From confocal\Dominika\Analysis 26\AR560 Ocm, Calb2 Phall P3 60X.nd2",AR560,P3,,Analysis 26,1.65
+C290,Y:\From confocal\Dominika\Analysis 29\AR570 Ocm Calb2 Phall P1 60X APEX (2).nd2,AR570,P1,apex,Analysis 29,1.69
+C291,Y:\From confocal\Dominika\Analysis 29\AR570 Ocm Calb2 Phall P1 60X APEX.nd2,AR570,P1,apex,Analysis 29,1.86
+C292,Y:\From confocal\Dominika\Analysis 29\AR570 Ocm Calb2 Phall P1 60X BASE.nd2,AR570,P1,base,Analysis 29,1.01
+C293,Y:\From confocal\Dominika\Analysis 29\AR570 Ocm Calb2 Phall P1 60X MIDDLE.nd2,AR570,P1,middle,Analysis 29,1.39
+C294,Y:\From confocal\Dominika\Analysis 29\AR570 Ocm Calb2 Phall P3 60X.nd2,AR570,P3,,Analysis 29,1.49
+C295,Y:\From confocal\Dominika\Analysis 29\AR574 Ocm Calb2 Phall P1 60X APEX (2).nd2,AR574,P1,apex,Analysis 29,2.15
+C296,Y:\From confocal\Dominika\Analysis 29\AR574 Ocm Calb2 Phall P1 60X APEX.nd2,AR574,P1,apex,Analysis 29,1.96
+C297,Y:\From confocal\Dominika\Analysis 29\AR574 Ocm Calb2 Phall P1 60X BASE.nd2,AR574,P1,base,Analysis 29,1.53
+C298,Y:\From confocal\Dominika\Analysis 29\AR574 Ocm Calb2 Phall P1 60X MIDDLE.nd2,AR574,P1,middle,Analysis 29,2.09
+C299,Y:\From confocal\Dominika\Analysis 29\AR574 Ocm Calb2 Phall P3 60X.nd2,AR574,P3,,Analysis 29,1.02
+C300,Y:\From confocal\Dominika\Analysis 29\AR575 Ocm Calb2 Phall P1 60X APEX.nd2,AR575,P1,apex,Analysis 29,1.77
+C301,Y:\From confocal\Dominika\Analysis 29\AR575 Ocm Calb2 Phall P1 60X BASE.nd2,AR575,P1,base,Analysis 29,1.48
+C302,Y:\From confocal\Dominika\Analysis 29\AR575 Ocm Calb2 Phall P1 60X MIDDLE.nd2,AR575,P1,middle,Analysis 29,1.42
+C303,Y:\From confocal\Dominika\Analysis 29\AR575 Ocm Calb2 Phall P3 60X.nd2,AR575,P3,,Analysis 29,1.54
+C304,Y:\From confocal\Dominika\Analysis 29\AR576 Ocm Calb2 Phall P1 60X APEX.nd2,AR576,P1,apex,Analysis 29,1.55
+C305,Y:\From confocal\Dominika\Analysis 29\AR576 Ocm Calb2 Phall P1 60X BASE.nd2,AR576,P1,base,Analysis 29,1.6
+C306,Y:\From confocal\Dominika\Analysis 29\AR576 Ocm Calb2 Phall P1 60X MIDDLE.nd2,AR576,P1,middle,Analysis 29,1.57
+C307,Y:\From confocal\Dominika\Analysis 29\AR576 Ocm Calb2 Phall P3 60X.nd2,AR576,P3,,Analysis 29,1.47
+C308,"Y:\From confocal\Dominika\Analysis 2\AR127 P1 Oncm, Calb2, phall 60x apical.nd2",AR127,P1,apex,Analysis 2,1.38
+C309,"Y:\From confocal\Dominika\Analysis 2\AR127 P1 Oncm, Calb2, phall 60x basal.nd2",AR127,P1,base,Analysis 2,1.37
+C310,"Y:\From confocal\Dominika\Analysis 2\AR127 P1 Oncm, Calb2, phall 60x middle.nd2",AR127,P1,middle,Analysis 2,1.29
+C311,"Y:\From confocal\Dominika\Analysis 2\AR127 P3 Oncm, Calb2, phall 60x.nd2",AR127,P3,,Analysis 2,1.44
+C312,"Y:\From confocal\Dominika\Analysis 2\AR232 P1 Oncm, Calb2, phall 60x apical.nd2",AR232,P1,apex,Analysis 2,1.39
+C313,"Y:\From confocal\Dominika\Analysis 2\AR232 P1 Oncm, Calb2, phall 60x middle.nd2",AR232,P1,middle,Analysis 2,1.32
+C314,"Y:\From confocal\Dominika\Analysis 2\AR232 P3 Oncm, Calb2, phall 60x.nd2",AR232,P3,,Analysis 2,1.81
+C315,"Y:\From confocal\Dominika\Analysis 2\AR375 P1 Oncm, Calb2, phall 60x apical.nd2",AR375,P1,apex,Analysis 2,2.14
+C316,"Y:\From confocal\Dominika\Analysis 2\AR375 P1 Oncm, Calb2, phall 60x basal.nd2",AR375,P1,base,Analysis 2,1.83
+C317,"Y:\From confocal\Dominika\Analysis 2\AR375 P1 Oncm, Calb2, phall 60x middle.nd2",AR375,P1,middle,Analysis 2,1.75
+C318,"Y:\From confocal\Dominika\Analysis 2\AR375 P3 Oncm, Calb2, phall 60x.nd2",AR375,P3,,Analysis 2,1.51
+C319,"Y:\From confocal\Dominika\Analysis 2\AR376 P1 Oncm, Calb2, phall 60x apical.nd2",AR376,P1,apex,Analysis 2,1.75
+C320,"Y:\From confocal\Dominika\Analysis 2\AR376 P1 Oncm, Calb2, phall 60x basal.nd2",AR376,P1,base,Analysis 2,1.65
+C321,"Y:\From confocal\Dominika\Analysis 2\AR376 P1 Oncm, Calb2, phall 60x middle.nd2",AR376,P1,middle,Analysis 2,1.8
+C322,"Y:\From confocal\Dominika\Analysis 2\AR376 P3 Oncm, Calb2, phall 60x.nd2",AR376,P3,,Analysis 2,1.6
+C323,"Y:\From confocal\Dominika\Analysis 2\AR377 P1 Oncm, Calb2, phall 60x apical.nd2",AR377,P1,apex,Analysis 2,1.55
+C324,"Y:\From confocal\Dominika\Analysis 2\AR377 P1 Oncm, Calb2, phall 60x basal.nd2",AR377,P1,base,Analysis 2,1.51
+C325,"Y:\From confocal\Dominika\Analysis 2\AR377 P1 Oncm, Calb2, phall 60x middle.nd2",AR377,P1,middle,Analysis 2,1.57
+C326,"Y:\From confocal\Dominika\Analysis 2\AR377 P3 Oncm, Calb2, phall 60x.nd2",AR377,P3,,Analysis 2,1.97
+C327,"Y:\From confocal\Dominika\Analysis 2\AR379 P1 Oncm, Calb2, phall 60x apical.nd2",AR379,P1,apex,Analysis 2,1.31
+C328,"Y:\From confocal\Dominika\Analysis 2\AR379 P1 Oncm, Calb2, phall 60x basal.nd2",AR379,P1,base,Analysis 2,1.49
+C329,"Y:\From confocal\Dominika\Analysis 2\AR379 P1 Oncm, Calb2, phall 60x middle.nd2",AR379,P1,middle,Analysis 2,1.57
+C330,"Y:\From confocal\Dominika\Analysis 2\AR379 P3 Oncm, Calb2, phall 60x.nd2",AR379,P3,,Analysis 2,1.55
+C331,"Y:\From confocal\Dominika\Analysis 3 + 4\AR127 P1 laminin, ESP8, Phall 60x.nd2",AR127,P1,,Analysis 3 + 4,2.18
+C332,"Y:\From confocal\Dominika\Analysis 3 + 4\AR161 P1 laminin, ESP8, Phall 60x.nd2",AR161,P1,,Analysis 3 + 4,2.32
+C333,Y:\From confocal\Dominika\Analysis 32\AR845 Ocm Calb2 Phall P1 APEX (2) 60X.nd2,AR845,P1,apex,Analysis 32,1.08
+C334,Y:\From confocal\Dominika\Analysis 32\AR845 Ocm Calb2 Phall P1 APEX 60X.nd2,AR845,P1,apex,Analysis 32,1.49
+C335,Y:\From confocal\Dominika\Analysis 32\AR845 Ocm Calb2 Phall P1 BASE (2) 60X.nd2,AR845,P1,base,Analysis 32,0.99
+C336,Y:\From confocal\Dominika\Analysis 32\AR845 Ocm Calb2 Phall P1 BASE 60X.nd2,AR845,P1,base,Analysis 32,1.02
+C337,Y:\From confocal\Dominika\Analysis 32\AR845 Ocm Calb2 Phall P1 MIDDLE (2) 60X.nd2,AR845,P1,middle,Analysis 32,0.89
+C338,Y:\From confocal\Dominika\Analysis 32\AR845 Ocm Calb2 Phall P1 MIDDLE 60X.nd2,AR845,P1,middle,Analysis 32,1.16
+C339,Y:\From confocal\Dominika\Analysis 32\AR845 Ocm Calb2 Phall P3 (2) 60X.nd2,AR845,P3,,Analysis 32,0.97
+C340,Y:\From confocal\Dominika\Analysis 32\AR845 Ocm Calb2 Phall P3 60X.nd2,AR845,P3,,Analysis 32,1.02
+C341,Y:\From confocal\Dominika\Analysis 32\AR861 Ocm Calb2 Phall P1 APEX 60X.nd2,AR861,P1,apex,Analysis 32,1.66
+C342,Y:\From confocal\Dominika\Analysis 32\AR861 Ocm Calb2 Phall P1 APEX(2) 60X.nd2,AR861,P1,apex,Analysis 32,1.53
+C343,Y:\From confocal\Dominika\Analysis 32\AR861 Ocm Calb2 Phall P1 BASE 60X.nd2,AR861,P1,base,Analysis 32,1.13
+C344,Y:\From confocal\Dominika\Analysis 32\AR861 Ocm Calb2 Phall P1 MIDDLE 60X.nd2,AR861,P1,middle,Analysis 32,1.42
+C345,Y:\From confocal\Dominika\Analysis 32\AR861 Ocm Calb2 Phall P2 60X.nd2,AR861,P2,,Analysis 32,1.08
+C346,Y:\From confocal\Dominika\Analysis 32\AR861 Ocm Calb2 Phall P3 60X.nd2,AR861,P3,,Analysis 32,1.2
+C347,Y:\From confocal\Dominika\Analysis 32\AR863 Ocm Calb2 Phall P1 APEX (2) 60X.nd2,AR863,P1,apex,Analysis 32,1.15
+C348,Y:\From confocal\Dominika\Analysis 32\AR863 Ocm Calb2 Phall P1 APEX (3) 60X.nd2,AR863,P1,apex,Analysis 32,0.93
+C349,Y:\From confocal\Dominika\Analysis 32\AR863 Ocm Calb2 Phall P1 APEX 60X.nd2,AR863,P1,apex,Analysis 32,1.45
+C350,Y:\From confocal\Dominika\Analysis 32\AR863 Ocm Calb2 Phall P1 BASE 60X.nd2,AR863,P1,base,Analysis 32,1.18
+C351,Y:\From confocal\Dominika\Analysis 32\AR863 Ocm Calb2 Phall P1 MIDDLE 60X.nd2,AR863,P1,middle,Analysis 32,0.94
+C352,Y:\From confocal\Dominika\Analysis 32\AR863 Ocm Calb2 Phall P3 60X.nd2,AR863,P3,,Analysis 32,1.33
+C353,Y:\From confocal\Dominika\Analysis 32\AR900 Ocm Calb2 Phall P1 APEX (2) 60X.nd2,AR900,P1,apex,Analysis 32,1.3
+C354,Y:\From confocal\Dominika\Analysis 32\AR900 Ocm Calb2 Phall P1 APEX 60X.nd2,AR900,P1,apex,Analysis 32,1.51
+C355,Y:\From confocal\Dominika\Analysis 32\AR900 Ocm Calb2 Phall P1 BASE 60X.nd2,AR900,P1,base,Analysis 32,1.07
+C356,Y:\From confocal\Dominika\Analysis 32\AR900 Ocm Calb2 Phall P1 MIDDLE (2) 60X.nd2,AR900,P1,middle,Analysis 32,1.31
+C357,Y:\From confocal\Dominika\Analysis 32\AR900 Ocm Calb2 Phall P1 MIDDLE 60X.nd2,AR900,P1,middle,Analysis 32,1.27
+C358,Y:\From confocal\Dominika\Analysis 32\AR900 Ocm Calb2 Phall P3 60X.nd2,AR900,P3,,Analysis 32,1.26
+C359,Y:\From confocal\Dominika\Analysis 32\AR924 Ocm Calb2 Phall P1 APEX (2) 60X.nd2,AR924,P1,apex,Analysis 32,1.56
+C360,Y:\From confocal\Dominika\Analysis 32\AR924 Ocm Calb2 Phall P1 APEX 60X.nd2,AR924,P1,apex,Analysis 32,1.84
+C361,Y:\From confocal\Dominika\Analysis 32\AR924 Ocm Calb2 Phall P1 BASE 60X.nd2,AR924,P1,base,Analysis 32,1.3
+C362,Y:\From confocal\Dominika\Analysis 32\AR924 Ocm Calb2 Phall P1 MIDDLE 60X.nd2,AR924,P1,middle,Analysis 32,1.18
+C363,Y:\From confocal\Dominika\Analysis 32\AR924 Ocm Calb2 Phall P3 60X.nd2,AR924,P3,,Analysis 32,1.34
+C364,Y:\From confocal\Dominika\Analysis 32\AR936 Ocm Calb2 Phall P1 APEX (2) 60X.nd2,AR936,P1,apex,Analysis 32,1.42
+C365,Y:\From confocal\Dominika\Analysis 32\AR936 Ocm Calb2 Phall P1 APEX 60X.nd2,AR936,P1,apex,Analysis 32,1.56
+C366,Y:\From confocal\Dominika\Analysis 32\AR936 Ocm Calb2 Phall P1 BASE 60X.nd2,AR936,P1,base,Analysis 32,1.07
+C367,Y:\From confocal\Dominika\Analysis 32\AR936 Ocm Calb2 Phall P1 MIDDLE 60X.nd2,AR936,P1,middle,Analysis 32,1.28
+C368,Y:\From confocal\Dominika\Analysis 32\AR936 Ocm Calb2 Phall P3 60X.nd2,AR936,P3,,Analysis 32,1.19
+C369,Y:\From confocal\Dominika\Analysis 45\AR781 Insm1 Vglut3 PHALL P1 60X APEX.nd2,AR781,P1,apex,Analysis 45,0.85
+C370,Y:\From confocal\Dominika\Analysis 45\AR781 Insm1 Vglut3 PHALL P1 60X BASE.nd2,AR781,P1,base,Analysis 45,0.88
+C371,Y:\From confocal\Dominika\Analysis 45\AR781 Insm1 Vglut3 PHALL P1 60X MIDDLE.nd2,AR781,P1,middle,Analysis 45,1.07
+C372,Y:\From confocal\Dominika\Analysis 45\AR781 Insm1 Vglut3 PHALL P2 60X (2).nd2,AR781,P2,,Analysis 45,0.65
+C373,Y:\From confocal\Dominika\Analysis 45\AR781 Insm1 Vglut3 PHALL P2 60X (3).nd2,AR781,P2,,Analysis 45,0.75
+C374,Y:\From confocal\Dominika\Analysis 45\AR781 Insm1 Vglut3 PHALL P2 60X.nd2,AR781,P2,,Analysis 45,0.96
+C375,Y:\From confocal\Dominika\Analysis 45\AR781 Insm1 Vglut3 PHALL P3 60X (2).nd2,AR781,P3,,Analysis 45,1.32
+C376,Y:\From confocal\Dominika\Analysis 45\AR781 Insm1 Vglut3 PHALL P3 60X.nd2,AR781,P3,,Analysis 45,0.89
+C377,Y:\From confocal\Dominika\Analysis 46\AR1059 Calb2 Ctbp2 Phall P1 60X Apex (2).nd2,AR1059,P1,apex,Analysis 46,1.32
+C378,Y:\From confocal\Dominika\Analysis 46\AR1059 Calb2 Ctbp2 Phall P1 60X Apex (3).nd2,AR1059,P1,apex,Analysis 46,1.27
+C379,Y:\From confocal\Dominika\Analysis 46\AR1059 Calb2 Ctbp2 Phall P1 60X Apex.nd2,AR1059,P1,apex,Analysis 46,1.44
+C380,Y:\From confocal\Dominika\Analysis 46\AR1059 Calb2 Ctbp2 Phall P1 60X BASE.nd2,AR1059,P1,base,Analysis 46,1.07
+C381,Y:\From confocal\Dominika\Analysis 46\AR1059 Calb2 Ctbp2 Phall P1 60X MIDDLE.nd2,AR1059,P1,middle,Analysis 46,1.13
+C382,Y:\From confocal\Dominika\Analysis 46\AR1059 Calb2 Ctbp2 Phall P3 60X(2).nd2,AR1059,P3,,Analysis 46,1.55
+C383,Y:\From confocal\Dominika\Analysis 46\AR1059 Calb2 Ctbp2 Phall P3 60X.nd2,AR1059,P3,,Analysis 46,1.46
+C384,Y:\From confocal\Dominika\Analysis 46\AR861 Calb2 Ctbp2 Phall P1 60X Apex(2).nd2,AR861,P1,apex,Analysis 46,1.85
+C385,Y:\From confocal\Dominika\Analysis 46\AR861 Calb2 Ctbp2 Phall P1 60X Apex.nd2,AR861,P1,apex,Analysis 46,1.65
+C386,Y:\From confocal\Dominika\Analysis 46\AR861 Calb2 Ctbp2 Phall P1 60X base.nd2,AR861,P1,base,Analysis 46,1.25
+C387,Y:\From confocal\Dominika\Analysis 46\AR861 Calb2 Ctbp2 Phall P1 60X middle.nd2,AR861,P1,middle,Analysis 46,1.23
+C388,Y:\From confocal\Dominika\Analysis 46\AR861 Calb2 Ctbp2 Phall P3 60X (2).nd2,AR861,P3,,Analysis 46,1.24
+C389,Y:\From confocal\Dominika\Analysis 46\AR861 Calb2 Ctbp2 Phall P3 60X.nd2,AR861,P3,,Analysis 46,1.43
+C390,Y:\From confocal\Dominika\Analysis 48\AR1062 Ocm Calb2 Phall P1 60X APEX (2).nd2,AR1062,P1,apex,Analysis 48,2.23
+C391,Y:\From confocal\Dominika\Analysis 48\AR1062 Ocm Calb2 Phall P1 60X APEX (3).nd2,AR1062,P1,apex,Analysis 48,2.06
+C392,Y:\From confocal\Dominika\Analysis 48\AR1062 Ocm Calb2 Phall P1 60X APEX.nd2,AR1062,P1,apex,Analysis 48,1.6
+C393,Y:\From confocal\Dominika\Analysis 48\AR1062 Ocm Calb2 Phall P1 60X BASE.nd2,AR1062,P1,base,Analysis 48,1.5
+C394,Y:\From confocal\Dominika\Analysis 48\AR1062 Ocm Calb2 Phall P1 60X MIDDLE.nd2,AR1062,P1,middle,Analysis 48,1.64
+C395,Y:\From confocal\Dominika\Analysis 48\AR1062 Ocm Calb2 Phall P3 60X.nd2,AR1062,P3,,Analysis 48,1.54
+C396,Y:\From confocal\Dominika\Analysis 48\AR1172 Ocm Calb2 Phall P1 60X apex (2).nd2,AR1172,P1,apex,Analysis 48,1.52
+C397,Y:\From confocal\Dominika\Analysis 48\AR1172 Ocm Calb2 Phall P1 60X apex.nd2,AR1172,P1,apex,Analysis 48,1.87
+C398,Y:\From confocal\Dominika\Analysis 48\AR1172 Ocm Calb2 Phall P1 60X base.nd2,AR1172,P1,base,Analysis 48,1.58
+C399,Y:\From confocal\Dominika\Analysis 48\AR1172 Ocm Calb2 Phall P1 60X middle.nd2,AR1172,P1,middle,Analysis 48,1.59
+C400,Y:\From confocal\Dominika\Analysis 48\AR1172 Ocm Calb2 Phall P3 60X.nd2,AR1172,P3,,Analysis 48,1.57
+C401,Y:\From confocal\Dominika\Analysis 48\AR1188 Ocm Calb2 Phall P1 60X apex(2).nd2,AR1188,P1,apex,Analysis 48,2.07
+C402,Y:\From confocal\Dominika\Analysis 48\AR1188 Ocm Calb2 Phall P1 60X apex.nd2,AR1188,P1,apex,Analysis 48,1.99
+C403,Y:\From confocal\Dominika\Analysis 48\AR1188 Ocm Calb2 Phall P1 60X base.nd2,AR1188,P1,base,Analysis 48,1.73
+C404,Y:\From confocal\Dominika\Analysis 48\AR1188 Ocm Calb2 Phall P1 60X middle.nd2,AR1188,P1,middle,Analysis 48,1.83
+C405,Y:\From confocal\Dominika\Analysis 48\AR1188 Ocm Calb2 Phall P3 60X.nd2,AR1188,P3,,Analysis 48,1.52
+C406,Y:\From confocal\Dominika\Analysis 48\AR1273 Ocm Calb2 Phall P1 60X apex (2).nd2,AR1273,P1,apex,Analysis 48,1.72
+C407,Y:\From confocal\Dominika\Analysis 48\AR1273 Ocm Calb2 Phall P1 60X apex (3).nd2,AR1273,P1,apex,Analysis 48,1.61
+C408,Y:\From confocal\Dominika\Analysis 48\AR1273 Ocm Calb2 Phall P1 60X apex.nd2,AR1273,P1,apex,Analysis 48,1.6
+C409,Y:\From confocal\Dominika\Analysis 48\AR1273 Ocm Calb2 Phall P1 60X base.nd2,AR1273,P1,base,Analysis 48,1.71
+C410,Y:\From confocal\Dominika\Analysis 48\AR1273 Ocm Calb2 Phall P1 60X middle.nd2,AR1273,P1,middle,Analysis 48,1.55
+C411,Y:\From confocal\Dominika\Analysis 48\AR1273 Ocm Calb2 Phall P3 60X.nd2,AR1273,P3,,Analysis 48,1.44
+C412,"Y:\From confocal\Dominika\Analysis 56\AR1232 Ocm, Calb2, Phall P1 60X Apex .nd2",AR1232,P1,apex,Analysis 56,1.82
+C413,"Y:\From confocal\Dominika\Analysis 56\AR1232 Ocm, Calb2, Phall P1 60X Apex(2).nd2",AR1232,P1,apex,Analysis 56,1.8
+C414,"Y:\From confocal\Dominika\Analysis 56\AR1232 Ocm, Calb2, Phall P1 60X base.nd2",AR1232,P1,base,Analysis 56,1.54
+C415,"Y:\From confocal\Dominika\Analysis 56\AR1232 Ocm, Calb2, Phall P1 60X middle.nd2",AR1232,P1,middle,Analysis 56,1.65
+C416,"Y:\From confocal\Dominika\Analysis 56\AR1232 Ocm, Calb2, Phall P3 60X.nd2",AR1232,P3,,Analysis 56,1.01
+C417,"Y:\From confocal\Dominika\Analysis 56\AR1234 Ocm, Calb2, Phall P1 60X Apex(2).nd2",AR1234,P1,apex,Analysis 56,1.43
+C418,"Y:\From confocal\Dominika\Analysis 56\AR1234 Ocm, Calb2, Phall P1 60X Apex.nd2",AR1234,P1,apex,Analysis 56,1.63
+C419,"Y:\From confocal\Dominika\Analysis 56\AR1234 Ocm, Calb2, Phall P1 60X base.nd2",AR1234,P1,base,Analysis 56,1.24
+C420,"Y:\From confocal\Dominika\Analysis 56\AR1234 Ocm, Calb2, Phall P1 60X middle.nd2",AR1234,P1,middle,Analysis 56,1.45
+C421,"Y:\From confocal\Dominika\Analysis 56\AR1234 Ocm, Calb2, Phall P3 60X.nd2",AR1234,P3,,Analysis 56,1.45
+C422,"Y:\From confocal\Dominika\Analysis 56\AR448 Ocm, Calb2, Phall P1 60X Apex (2).nd2",AR448,P1,apex,Analysis 56,1.65
+C423,"Y:\From confocal\Dominika\Analysis 56\AR448 Ocm, Calb2, Phall P1 60X Apex (3).nd2",AR448,P1,apex,Analysis 56,1.66
+C424,"Y:\From confocal\Dominika\Analysis 56\AR448 Ocm, Calb2, Phall P1 60X Apex.nd2",AR448,P1,apex,Analysis 56,1.68
+C425,"Y:\From confocal\Dominika\Analysis 56\AR448 Ocm, Calb2, Phall P1 60X base.nd2",AR448,P1,base,Analysis 56,1.12
+C426,"Y:\From confocal\Dominika\Analysis 56\AR448 Ocm, Calb2, Phall P1 60X middle.nd2",AR448,P1,middle,Analysis 56,1.5
+C427,"Y:\From confocal\Dominika\Analysis 56\AR448 Ocm, Calb2, Phall P3 60X.nd2",AR448,P3,,Analysis 56,1.51
+C428,Y:\From confocal\Dominika\Analysis 65\AR1383 Calb2 PMCA2 Phall P1 60X APEX (2).nd2,AR1383,P1,apex,Analysis 65,1.38
+C429,Y:\From confocal\Dominika\Analysis 65\AR1383 Calb2 PMCA2 Phall P1 60X APEX (3).nd2,AR1383,P1,apex,Analysis 65,1.42
+C430,Y:\From confocal\Dominika\Analysis 65\AR1383 Calb2 PMCA2 Phall P1 60X APEX (4).nd2,AR1383,P1,apex,Analysis 65,1.23
+C431,Y:\From confocal\Dominika\Analysis 65\AR1383 Calb2 PMCA2 Phall P1 60X APEX.nd2,AR1383,P1,apex,Analysis 65,1.3
+C432,Y:\From confocal\Dominika\Analysis 65\AR1383 Calb2 PMCA2 Phall P1 60X BASE.nd2,AR1383,P1,base,Analysis 65,0.97
+C433,Y:\From confocal\Dominika\Analysis 65\AR1383 Calb2 PMCA2 Phall P1 60X MIDDLE.nd2,AR1383,P1,middle,Analysis 65,0.97
+C434,Y:\From confocal\Dominika\Analysis 65\AR1383 Calb2 PMCA2 Phall P3 60X.nd2,AR1383,P3,,Analysis 65,1.44
+C435,Y:\From confocal\Dominika\Analysis 65\AR1383-2 Calb2 PMCA2 Phall P1 60X APEX (2).nd2,AR1383-2,P1,apex,Analysis 65,1.57
+C436,Y:\From confocal\Dominika\Analysis 65\AR1383-2 Calb2 PMCA2 Phall P1 60X APEX (3).nd2,AR1383-2,P1,apex,Analysis 65,1.38
+C437,Y:\From confocal\Dominika\Analysis 65\AR1383-2 Calb2 PMCA2 Phall P1 60X APEX (4).nd2,AR1383-2,P1,apex,Analysis 65,1.49
+C438,Y:\From confocal\Dominika\Analysis 65\AR1383-2 Calb2 PMCA2 Phall P1 60X APEX.nd2,AR1383-2,P1,apex,Analysis 65,1.65
+C439,Y:\From confocal\Dominika\Analysis 65\AR1383-2 Calb2 PMCA2 Phall P1 60X BASE.nd2,AR1383-2,P1,base,Analysis 65,1.23
+C440,Y:\From confocal\Dominika\Analysis 65\AR1383-2 Calb2 PMCA2 Phall P1 60X MIDDLE.nd2,AR1383-2,P1,middle,Analysis 65,1.24
+C441,Y:\From confocal\Dominika\Analysis 65\AR1383-2 Calb2 PMCA2 Phall P3 60X (2).nd2,AR1383-2,P3,,Analysis 65,1.04
+C442,Y:\From confocal\Dominika\Analysis 65\AR1383-2 Calb2 PMCA2 Phall P3 60X.nd2,AR1383-2,P3,,Analysis 65,1.13
+C443,Y:\From confocal\Dominika\Analysis 65\AR454 Calb2 PMCA2 Phall P1 60X APEX (2).nd2,AR454,P1,apex,Analysis 65,0.88
+C444,Y:\From confocal\Dominika\Analysis 65\AR454 Calb2 PMCA2 Phall P1 60X APEX (3).nd2,AR454,P1,apex,Analysis 65,1.02
+C445,Y:\From confocal\Dominika\Analysis 65\AR454 Calb2 PMCA2 Phall P1 60X APEX.nd2,AR454,P1,apex,Analysis 65,1.19
+C446,Y:\From confocal\Dominika\Analysis 65\AR454 Calb2 PMCA2 Phall P1 60X BASE.nd2,AR454,P1,base,Analysis 65,0.97
+C447,Y:\From confocal\Dominika\Analysis 65\AR454 Calb2 PMCA2 Phall P1 60X MIDDLE.nd2,AR454,P1,middle,Analysis 65,1.08
+C448,Y:\From confocal\Dominika\Analysis 65\AR454 Calb2 PMCA2 Phall P3 60X.nd2,AR454,P3,,Analysis 65,1.39
+C449,Y:\From confocal\Dominika\Analysis 65\AR47 Calb2 PMCA2 Phall P1 60X APEX (2).nd2,AR47,P1,apex,Analysis 65,1.2
+C450,Y:\From confocal\Dominika\Analysis 65\AR47 Calb2 PMCA2 Phall P1 60X APEX.nd2,AR47,P1,apex,Analysis 65,1.15
+C451,Y:\From confocal\Dominika\Analysis 65\AR47 Calb2 PMCA2 Phall P1 60X BASE.nd2,AR47,P1,base,Analysis 65,1.3
+C452,Y:\From confocal\Dominika\Analysis 65\AR47 Calb2 PMCA2 Phall P1 60X MIDDLE.nd2,AR47,P1,middle,Analysis 65,1.13
+C453,Y:\From confocal\Dominika\Analysis 65\AR47 Calb2 PMCA2 Phall P3 60X.nd2,AR47,P3,,Analysis 65,1.39
+C454,Y:\From confocal\Dominika\Analysis 65\AR864 Calb2 PMCA2 Phall P1 60X APEX (2).nd2,AR864,P1,apex,Analysis 65,1.29
+C455,Y:\From confocal\Dominika\Analysis 65\AR864 Calb2 PMCA2 Phall P1 60X APEX.nd2,AR864,P1,apex,Analysis 65,1.03
+C456,Y:\From confocal\Dominika\Analysis 65\AR864 Calb2 PMCA2 Phall P1 60X BASE.nd2,AR864,P1,base,Analysis 65,1.28
+C457,Y:\From confocal\Dominika\Analysis 65\AR864 Calb2 PMCA2 Phall P1 60X MIDDLE.nd2,AR864,P1,middle,Analysis 65,1.14
+C458,Y:\From confocal\Dominika\Analysis 65\AR864 Calb2 PMCA2 Phall P3 60X (2).nd2,AR864,P3,,Analysis 65,1.47
+C459,Y:\From confocal\Dominika\Analysis 65\AR864 Calb2 PMCA2 Phall P3 60X.nd2,AR864,P3,,Analysis 65,1.75
+C460,Y:\From confocal\Dominika\Analysis 65\JW5436 (2)Calb2 PMCA2 Phall P1 60X APEX (2).nd2,JW5436,P1,apex,Analysis 65,1.56
+C461,Y:\From confocal\Dominika\Analysis 65\JW5436 (2)Calb2 PMCA2 Phall P1 60X APEX (3).nd2,JW5436,P1,apex,Analysis 65,1.44
+C462,Y:\From confocal\Dominika\Analysis 65\JW5436 (2)Calb2 PMCA2 Phall P1 60X APEX (4).nd2,JW5436,P1,apex,Analysis 65,1.3
+C463,Y:\From confocal\Dominika\Analysis 65\JW5436 (2)Calb2 PMCA2 Phall P1 60X APEX.nd2,JW5436,P1,apex,Analysis 65,1.72
+C464,Y:\From confocal\Dominika\Analysis 65\JW5436 (2)Calb2 PMCA2 Phall P1 60X BASE.nd2,JW5436,P1,base,Analysis 65,1.32
+C465,Y:\From confocal\Dominika\Analysis 65\JW5436 (2)Calb2 PMCA2 Phall P1 60X MIDDLE.nd2,JW5436,P1,middle,Analysis 65,1.38
+C466,Y:\From confocal\Dominika\Analysis 65\JW5436 (2)Calb2 PMCA2 Phall P3 60X.nd2,JW5436,P3,,Analysis 65,1.06
+C467,Y:\From confocal\Dominika\Analysis 65\JW5436 Calb2 PMCA2 Phall P1 60X Apex (2).nd2,JW5436,P1,apex,Analysis 65,1.49
+C468,Y:\From confocal\Dominika\Analysis 65\JW5436 Calb2 PMCA2 Phall P1 60X Apex (3).nd2,JW5436,P1,apex,Analysis 65,1.14
+C469,Y:\From confocal\Dominika\Analysis 65\JW5436 Calb2 PMCA2 Phall P1 60X Apex.nd2,JW5436,P1,apex,Analysis 65,1.49
+C470,Y:\From confocal\Dominika\Analysis 65\JW5436 Calb2 PMCA2 Phall P1 60X base.nd2,JW5436,P1,base,Analysis 65,1.1
+C471,Y:\From confocal\Dominika\Analysis 65\JW5436 Calb2 PMCA2 Phall P1 60X middle.nd2,JW5436,P1,middle,Analysis 65,1.28
+C472,Y:\From confocal\Dominika\Analysis 65\JW5436 Calb2 PMCA2 Phall P3 60X.nd2,JW5436,P3,,Analysis 65,1.33
+C473,Y:\From confocal\Dominika\Analysis 68\AR1315 PMCA2 Phall Calb2 P1 60X APEX (2).nd2,AR1315,P1,apex,Analysis 68,1.45
+C474,Y:\From confocal\Dominika\Analysis 68\AR1315 PMCA2 Phall Calb2 P1 60X APEX (3).nd2,AR1315,P1,apex,Analysis 68,1.32
+C475,Y:\From confocal\Dominika\Analysis 68\AR1315 PMCA2 Phall Calb2 P1 60X APEX (4).nd2,AR1315,P1,apex,Analysis 68,1.46
+C476,Y:\From confocal\Dominika\Analysis 68\AR1315 PMCA2 Phall Calb2 P1 60X APEX.nd2,AR1315,P1,apex,Analysis 68,1.63
+C477,Y:\From confocal\Dominika\Analysis 68\AR1315 PMCA2 Phall Calb2 P1 60X base.nd2,AR1315,P1,base,Analysis 68,1.25
+C478,Y:\From confocal\Dominika\Analysis 68\AR1315 PMCA2 Phall Calb2 P1 60X middle (2).nd2,AR1315,P1,middle,Analysis 68,1.21
+C479,Y:\From confocal\Dominika\Analysis 68\AR1315 PMCA2 Phall Calb2 P1 60X middle.nd2,AR1315,P1,middle,Analysis 68,1.06
+C480,Y:\From confocal\Dominika\Analysis 68\AR1315 PMCA2 Phall Calb2 P3 60X.nd2,AR1315,P3,,Analysis 68,1.16
+C481,"Y:\From confocal\Dominika\Analysis 7 + 8\AR12 P2 Calb2 NF200, Phall 60x.nd2",AR12,P2,,Analysis 7 + 8,2.31
+C482,"Y:\From confocal\Dominika\Analysis 7 + 8\AR12 P3 Calb2 CTBP2, Phall 60x.nd2",AR12,P3,,Analysis 7 + 8,2.21
+C483,"Y:\From confocal\Dominika\Analysis 7 + 8\JW4407 P2 Calb2 NF200, Phall 60x.nd2",JW4407,P2,,Analysis 7 + 8,2.65
+C484,"Y:\From confocal\Dominika\Analysis 7 + 8\JW4407 P3 CTBP2 Calb2, Phall 60x.nd2",JW4407,P3,,Analysis 7 + 8,2.9
+C485,"Y:\From confocal\Dominika\Analysis 7 + 8\JW5151 P2 Calb2 NF200, Phall 60x.nd2",JW5151,P2,,Analysis 7 + 8,2.2
+C486,"Y:\From confocal\Dominika\Analysis 7 + 8\JW5151 P3 Calb2, CTBP2 , Phall 60x.nd2",JW5151,P3,,Analysis 7 + 8,2.25
+C487,"Y:\From confocal\Dominika\Analysis 7 + 8\JW5248 P2 Calb2 NF200, Phall 60x.nd2",JW5248,P2,,Analysis 7 + 8,2.28
+C488,"Y:\From confocal\Dominika\Analysis 7 + 8\JW5248 P3 Calb2 CTBP2, Phall 60x.nd2",JW5248,P3,,Analysis 7 + 8,2.27
+C489,"Y:\From confocal\Dominika\Analysis 7 + 8\JW5303 P2 Calb2 NF200, Phall 60x.nd2",JW5303,P2,,Analysis 7 + 8,1.98
+C490,"Y:\From confocal\Dominika\Analysis 7 + 8\JW5303 P3 Calb2 CTBP2, Phall 60x.nd2",JW5303,P3,,Analysis 7 + 8,2.13
+C491,"Y:\From confocal\Dominika\Analysis 7 + 8\JW5307 P2 Calb2 NF200, Phall 60x.nd2",JW5307,P2,,Analysis 7 + 8,2.36
+C492,"Y:\From confocal\Dominika\Analysis 7 + 8\JW5307 P3 Calb2 CTBP2, Phall 60x.nd2",JW5307,P3,,Analysis 7 + 8,1.76
+C493,Y:\From confocal\Dominika\Analysis 72\AR1233 Calb2 Prestin Phall P1 60X APEX (2).nd2,AR1233,P1,apex,Analysis 72,1.7
+C494,Y:\From confocal\Dominika\Analysis 72\AR1233 Calb2 Prestin Phall P1 60X APEX (3).nd2,AR1233,P1,apex,Analysis 72,1.8
+C495,Y:\From confocal\Dominika\Analysis 72\AR1233 Calb2 Prestin Phall P1 60X APEX (4).nd2,AR1233,P1,apex,Analysis 72,1.77
+C496,Y:\From confocal\Dominika\Analysis 72\AR1233 Calb2 Prestin Phall P1 60X APEX.nd2,AR1233,P1,apex,Analysis 72,1.61
+C497,Y:\From confocal\Dominika\Analysis 72\AR1233 Calb2 Prestin Phall P1 60X BASE.nd2,AR1233,P1,base,Analysis 72,1.26
+C498,Y:\From confocal\Dominika\Analysis 72\AR1233 Calb2 Prestin Phall P1 60X MIDDLE (2).nd2,AR1233,P1,middle,Analysis 72,1.3
+C499,Y:\From confocal\Dominika\Analysis 72\AR1233 Calb2 Prestin Phall P1 60X MIDDLE (3).nd2,AR1233,P1,middle,Analysis 72,1.27
+C500,Y:\From confocal\Dominika\Analysis 72\AR1233 Calb2 Prestin Phall P1 60X MIDDLE.nd2,AR1233,P1,middle,Analysis 72,1.43
+C501,Y:\From confocal\Dominika\Analysis 72\AR1518 Calb2 Prestin Phall P1 60X APEX (2).nd2,AR1518,P1,apex,Analysis 72,1.38
+C502,Y:\From confocal\Dominika\Analysis 72\AR1518 Calb2 Prestin Phall P1 60X APEX (3).nd2,AR1518,P1,apex,Analysis 72,1.07
+C503,Y:\From confocal\Dominika\Analysis 72\AR1518 Calb2 Prestin Phall P1 60X APEX.nd2,AR1518,P1,apex,Analysis 72,1.23
+C504,Y:\From confocal\Dominika\Analysis 72\AR1518 Calb2 Prestin Phall P1 60X BASE.nd2,AR1518,P1,base,Analysis 72,1.18
+C505,Y:\From confocal\Dominika\Analysis 72\AR1518 Calb2 Prestin Phall P1 60X MIDDLE.nd2,AR1518,P1,middle,Analysis 72,1.2
+C506,Y:\From confocal\Dominika\Analysis 72\AR1519 Calb2 Prestin Phall P1 60X APEX (2).nd2,AR1519,P1,apex,Analysis 72,1.54
+C507,Y:\From confocal\Dominika\Analysis 72\AR1519 Calb2 Prestin Phall P1 60X APEX (3).nd2,AR1519,P1,apex,Analysis 72,1.42
+C508,Y:\From confocal\Dominika\Analysis 72\AR1519 Calb2 Prestin Phall P1 60X APEX (4).nd2,AR1519,P1,apex,Analysis 72,1.35
+C509,Y:\From confocal\Dominika\Analysis 72\AR1519 Calb2 Prestin Phall P1 60X APEX.nd2,AR1519,P1,apex,Analysis 72,1.55
+C510,Y:\From confocal\Dominika\Analysis 72\AR1519 Calb2 Prestin Phall P1 60X BASE.nd2,AR1519,P1,base,Analysis 72,1.19
+C511,Y:\From confocal\Dominika\Analysis 72\AR1519 Calb2 Prestin Phall P1 60X MIDDLE.nd2,AR1519,P1,middle,Analysis 72,1.15
+C512,Y:\From confocal\Dominika\Analysis 72\AR1519 Calb2 Prestin Phall P3 60X.nd2,AR1519,P3,,Analysis 72,1.46
+C513,Y:\From confocal\Dominika\Analysis 72\AR557 Calb2 Prestin Phall P1 60X APEX (2).nd2,AR557,P1,apex,Analysis 72,1.29
+C514,Y:\From confocal\Dominika\Analysis 72\AR557 Calb2 Prestin Phall P1 60X APEX (3).nd2,AR557,P1,apex,Analysis 72,1.2
+C515,Y:\From confocal\Dominika\Analysis 72\AR557 Calb2 Prestin Phall P1 60X APEX (4).nd2,AR557,P1,apex,Analysis 72,0.97
+C516,Y:\From confocal\Dominika\Analysis 72\AR557 Calb2 Prestin Phall P1 60X APEX.nd2,AR557,P1,apex,Analysis 72,1.17
+C517,Y:\From confocal\Dominika\Analysis 72\AR557 Calb2 Prestin Phall P1 60X BASE.nd2,AR557,P1,base,Analysis 72,0.97
+C518,Y:\From confocal\Dominika\Analysis 72\AR557 Calb2 Prestin Phall P1 60X MOIDDLE.nd2,AR557,P1,,Analysis 72,1.08
+C519,Y:\From confocal\Dominika\Analysis 72\AR557 Calb2 Prestin Phall P3 60X (2).nd2,AR557,P3,,Analysis 72,1.51
+C520,Y:\From confocal\Dominika\Analysis 72\AR557 Calb2 Prestin Phall P3 60X.nd2,AR557,P3,,Analysis 72,1.43
+C521,Y:\From confocal\Dominika\Analysis 72\AR560 Calb2 Prestin Phall P1 60X APEX (2).nd2,AR560,P1,apex,Analysis 72,1.57
+C522,Y:\From confocal\Dominika\Analysis 72\AR560 Calb2 Prestin Phall P1 60X APEX (3).nd2,AR560,P1,apex,Analysis 72,1.73
+C523,Y:\From confocal\Dominika\Analysis 72\AR560 Calb2 Prestin Phall P1 60X APEX (4).nd2,AR560,P1,apex,Analysis 72,1.58
+C524,Y:\From confocal\Dominika\Analysis 72\AR560 Calb2 Prestin Phall P1 60X APEX (5).nd2,AR560,P1,apex,Analysis 72,1.61
+C525,Y:\From confocal\Dominika\Analysis 72\AR560 Calb2 Prestin Phall P1 60X APEX.nd2,AR560,P1,apex,Analysis 72,1.47
+C526,Y:\From confocal\Dominika\Analysis 72\AR560 Calb2 Prestin Phall P1 60X BASE.nd2,AR560,P1,base,Analysis 72,1.68
+C527,Y:\From confocal\Dominika\Analysis 72\AR560 Calb2 Prestin Phall P1 60X MIDDLE.nd2,AR560,P1,middle,Analysis 72,1.58
+C528,Y:\From confocal\Dominika\Analysis 72\AR560 Calb2 Prestin Phall P3 60X.nd2,AR560,P3,,Analysis 72,1.61
+C529,Y:\From confocal\Dominika\Analysis 72\GP456 Calb2 Prestin Phall P1 60X APEX (2).nd2,GP456,P1,apex,Analysis 72,1.28
+C530,Y:\From confocal\Dominika\Analysis 72\GP456 Calb2 Prestin Phall P1 60X APEX (3).nd2,GP456,P1,apex,Analysis 72,1.36
+C531,Y:\From confocal\Dominika\Analysis 72\GP456 Calb2 Prestin Phall P1 60X APEX (4).nd2,GP456,P1,apex,Analysis 72,1.42
+C532,Y:\From confocal\Dominika\Analysis 72\GP456 Calb2 Prestin Phall P1 60X APEX.nd2,GP456,P1,apex,Analysis 72,1.36
+C533,Y:\From confocal\Dominika\Analysis 72\GP456 Calb2 Prestin Phall P1 60X BASE.nd2,GP456,P1,base,Analysis 72,1.42
+C534,Y:\From confocal\Dominika\Analysis 72\GP456 Calb2 Prestin Phall P1 60X MIDDLE.nd2,GP456,P1,middle,Analysis 72,1.44
+C535,Y:\From confocal\Dominika\Analysis 74\AR1058 Calb2 Ocm Phall P1 60X APEX (2).nd2,AR1058,P1,apex,Analysis 74,1.21
+C536,Y:\From confocal\Dominika\Analysis 74\AR1058 Calb2 Ocm Phall P1 60X APEX (3).nd2,AR1058,P1,apex,Analysis 74,1.12
+C537,Y:\From confocal\Dominika\Analysis 74\AR1058 Calb2 Ocm Phall P1 60X APEX (4).nd2,AR1058,P1,apex,Analysis 74,1.11
+C538,Y:\From confocal\Dominika\Analysis 74\AR1058 Calb2 Ocm Phall P1 60X APEX (5).nd2,AR1058,P1,apex,Analysis 74,1.14
+C539,Y:\From confocal\Dominika\Analysis 74\AR1058 Calb2 Ocm Phall P1 60X APEX (6).nd2,AR1058,P1,apex,Analysis 74,1.08
+C540,Y:\From confocal\Dominika\Analysis 74\AR1058 Calb2 Ocm Phall P1 60X APEX.nd2,AR1058,P1,apex,Analysis 74,1.21
+C541,Y:\From confocal\Dominika\Analysis 74\AR1058 Calb2 Ocm Phall P1 60X BASE.nd2,AR1058,P1,base,Analysis 74,1.16
+C542,Y:\From confocal\Dominika\Analysis 74\AR1058 Calb2 Ocm Phall P1 60X MIDDLE (2).nd2,AR1058,P1,middle,Analysis 74,0.97
+C543,Y:\From confocal\Dominika\Analysis 74\AR1058 Calb2 Ocm Phall P1 60X MIDDLE.nd2,AR1058,P1,middle,Analysis 74,1.0
+C544,Y:\From confocal\Dominika\Analysis 74\AR1058 Calb2 Ocm Phall P3 60X (2).nd2,AR1058,P3,,Analysis 74,1.23
+C545,Y:\From confocal\Dominika\Analysis 74\AR1058 Calb2 Ocm Phall P3 60X.nd2,AR1058,P3,,Analysis 74,1.04
+C546,Y:\From confocal\Dominika\Analysis 74\AR1386 Calb2 Ocm Phall P1 60X apex (2).nd2,AR1386,P1,apex,Analysis 74,1.16
+C547,Y:\From confocal\Dominika\Analysis 74\AR1386 Calb2 Ocm Phall P1 60X apex (3).nd2,AR1386,P1,apex,Analysis 74,1.22
+C548,Y:\From confocal\Dominika\Analysis 74\AR1386 Calb2 Ocm Phall P1 60X apex.nd2,AR1386,P1,apex,Analysis 74,1.27
+C549,Y:\From confocal\Dominika\Analysis 74\AR1386 Calb2 Ocm Phall P1 60X base.nd2,AR1386,P1,base,Analysis 74,1.02
+C550,Y:\From confocal\Dominika\Analysis 74\AR1386 Calb2 Ocm Phall P1 60X middle (2).nd2,AR1386,P1,middle,Analysis 74,0.93
+C551,Y:\From confocal\Dominika\Analysis 74\AR1386 Calb2 Ocm Phall P1 60X middle.nd2,AR1386,P1,middle,Analysis 74,0.87
+C552,Y:\From confocal\Dominika\Analysis 74\AR1386 Calb2 Ocm Phall P3 60X.nd2,AR1386,P3,,Analysis 74,1.26
+C553,Y:\From confocal\Dominika\Analysis 74\AR1392 Calb2 Ocm Phall P1 60X APEX (2).nd2,AR1392,P1,apex,Analysis 74,1.49
+C554,Y:\From confocal\Dominika\Analysis 74\AR1392 Calb2 Ocm Phall P1 60X APEX (3).nd2,AR1392,P1,apex,Analysis 74,1.58
+C555,Y:\From confocal\Dominika\Analysis 74\AR1392 Calb2 Ocm Phall P1 60X APEX (4).nd2,AR1392,P1,apex,Analysis 74,1.34
+C556,Y:\From confocal\Dominika\Analysis 74\AR1392 Calb2 Ocm Phall P1 60X APEX.nd2,AR1392,P1,apex,Analysis 74,1.4
+C557,Y:\From confocal\Dominika\Analysis 74\AR1392 Calb2 Ocm Phall P1 60X MIDDLE.nd2,AR1392,P1,middle,Analysis 74,1.18
+C558,Y:\From confocal\Dominika\Analysis 74\AR1392 Calb2 Ocm Phall P1 60X base (2).nd2,AR1392,P1,base,Analysis 74,1.03
+C559,Y:\From confocal\Dominika\Analysis 74\AR1392 Calb2 Ocm Phall P1 60X base.nd2,AR1392,P1,base,Analysis 74,1.32
+C560,Y:\From confocal\Dominika\Analysis 74\AR1392 Calb2 Ocm Phall P3 60X (2).nd2,AR1392,P3,,Analysis 74,1.52
+C561,Y:\From confocal\Dominika\Analysis 74\AR1392 Calb2 Ocm Phall P3 60X.nd2,AR1392,P3,,Analysis 74,1.3
+C562,Y:\From confocal\Dominika\Analysis 75\AR1233 B-cat APC Myo7a Phall P4 60X.nd2,AR1233,P4,,Analysis 75,1.39
+C563,Y:\From confocal\Dominika\Analysis 75\AR522 B-cat APC Myo7a Phall P4 60X.nd2,AR522,P4,,Analysis 75,1.7
+C564,"Y:\From confocal\Dominika\Analysis 9\AR232 P2 Oncm, Calb2, Phall 60x.nd2",AR232,P2,,Analysis 9,2.43
+C565,"Y:\From confocal\Dominika\Analysis 9\JW3597 P1 Oncm, Calb2, Phall 60x.nd2",JW3597,P1,,Analysis 9,2.12
+C566,"Y:\From confocal\Dominika\Analysis 9\JW3659 P1 Oncm, Calb2, Phall 60x apical.nd2",JW3659,P1,apex,Analysis 9,2.79
+C567,"Y:\From confocal\Dominika\Analysis 9\JW3659 P1 Oncm, Calb2, Phall 60x middle-base.nd2",JW3659,P1,middle,Analysis 9,2.32
+C568,"Y:\From confocal\Dominika\Analysis 9\JW3853 P1 Oncm, Calb2, Phall 60x apical.nd2",JW3853,P1,apex,Analysis 9,4.63
+C569,"Y:\From confocal\Dominika\Analysis 9\JW3853 P1 Oncm, Calb2, Phall 60x basal.nd2",JW3853,P1,base,Analysis 9,3.37
+C570,"Y:\From confocal\Dominika\Analysis 9\JW3853 P1 Oncm, Calb2, Phall 60x middle.nd2",JW3853,P1,middle,Analysis 9,3.82
+C571,"Y:\From confocal\Dominika\Analysis 9\JW5251 P1 Oncm, Calb2, Phall 60x apical.nd2",JW5251,P1,apex,Analysis 9,3.98
+C572,"Y:\From confocal\Dominika\Analysis 9\JW5251 P1 Oncm, Calb2, Phall 60x middle basae.nd2",JW5251,P1,middle,Analysis 9,3.29
+C573,"Y:\From confocal\Dominika\Analysis 9\JW5508 P1 Oncm, Calb2, Phall 60x apical.nd2",JW5508,P1,apex,Analysis 9,3.09
+C574,"Y:\From confocal\Dominika\Analysis 9\JW5508 P1 Oncm, Calb2, Phall 60x middle basal.nd2",JW5508,P1,middle,Analysis 9,2.81
+C575,Y:\From confocal\Dominika\Reimage of ar47\AR47 PMCA2 Calb2 Phall P1 APEX 60X.nd2,AR47,P1,apex,Reimage of ar47,0.76
+C576,Y:\From confocal\Dominika\Reimage of ar47\AR47 PMCA2 Calb2 Phall P1 BASE (2) 60X.nd2,AR47,P1,base,Reimage of ar47,0.92
+C577,Y:\From confocal\Dominika\Reimage of ar47\AR47 PMCA2 Calb2 Phall P1 BASE (3) 60X.nd2,AR47,P1,base,Reimage of ar47,0.9
+C578,Y:\From confocal\Dominika\Reimage of ar47\AR47 PMCA2 Calb2 Phall P1 BASE (4) 60X.nd2,AR47,P1,base,Reimage of ar47,0.86
+C579,Y:\From confocal\Dominika\Reimage of ar47\AR47 PMCA2 Calb2 Phall P1 BASE 60X.nd2,AR47,P1,base,Reimage of ar47,0.91
+C580,Y:\From confocal\Dominika\Reimage of ar47\AR47 PMCA2 Calb2 Phall P1 MIDDLE (2) 60X.nd2,AR47,P1,middle,Reimage of ar47,0.91
+C581,Y:\From confocal\Dominika\Reimage of ar47\AR47 PMCA2 Calb2 Phall P1 MIDDLE 60X.nd2,AR47,P1,middle,Reimage of ar47,0.76
+C582,Y:\From confocal\Dominika\Riley analysis 4\AR1014 Calb2 PMCA2 Phall P1 60X APEX (2).nd2,AR1014,P1,apex,Riley analysis 4,1.83
+C583,Y:\From confocal\Dominika\Riley analysis 4\AR1014 Calb2 PMCA2 Phall P1 60X APEX.nd2,AR1014,P1,apex,Riley analysis 4,1.65
+C584,Y:\From confocal\Dominika\Riley analysis 4\AR1014 Calb2 PMCA2 Phall P1 60X BASE.nd2,AR1014,P1,base,Riley analysis 4,1.61
+C585,Y:\From confocal\Dominika\Riley analysis 4\AR1014 Calb2 PMCA2 Phall P1 60X MIDDLE.nd2,AR1014,P1,middle,Riley analysis 4,1.61
+C586,Y:\From confocal\Dominika\Riley analysis 4\AR1014 Calb2 PMCA2 Phall P3 60X (2).nd2,AR1014,P3,,Riley analysis 4,1.39
+C587,Y:\From confocal\Dominika\Riley analysis 4\AR1014 Calb2 PMCA2 Phall P3 60X.nd2,AR1014,P3,,Riley analysis 4,1.13
+C588,Y:\From confocal\Dominika\Riley analysis 4\AR1073 Calb2 PMCA2 Phall P1 60X APEX (2).nd2,AR1073,P1,apex,Riley analysis 4,1.31
+C589,Y:\From confocal\Dominika\Riley analysis 4\AR1073 Calb2 PMCA2 Phall P1 60X APEX.nd2,AR1073,P1,apex,Riley analysis 4,1.24
+C590,Y:\From confocal\Dominika\Riley analysis 4\AR1073 Calb2 PMCA2 Phall P1 60X BASE.nd2,AR1073,P1,base,Riley analysis 4,1.42
+C591,Y:\From confocal\Dominika\Riley analysis 4\AR1073 Calb2 PMCA2 Phall P1 60X MIDDLE.nd2,AR1073,P1,middle,Riley analysis 4,1.26
+C592,Y:\From confocal\Dominika\Riley analysis 4\AR1073 Calb2 PMCA2 Phall P3 60X.nd2,AR1073,P3,,Riley analysis 4,1.15
+C593,Y:\From confocal\Dominika\Riley analysis 4\AR1172 Calb2 PMCA2 Phall P1 60X APEX (2).nd2,AR1172,P1,apex,Riley analysis 4,1.99
+C594,Y:\From confocal\Dominika\Riley analysis 4\AR1172 Calb2 PMCA2 Phall P1 60X APEX.nd2,AR1172,P1,apex,Riley analysis 4,1.9
+C595,Y:\From confocal\Dominika\Riley analysis 4\AR1172 Calb2 PMCA2 Phall P1 60X BASE.nd2,AR1172,P1,base,Riley analysis 4,1.89
+C596,Y:\From confocal\Dominika\Riley analysis 4\AR1172 Calb2 PMCA2 Phall P1 60X MIDDLE.nd2,AR1172,P1,middle,Riley analysis 4,1.85
+C597,Y:\From confocal\Dominika\Riley analysis 4\AR1172 Calb2 PMCA2 Phall P3 60X.nd2,AR1172,P3,,Riley analysis 4,1.48
+C598,Y:\From confocal\Dominika\Riley\09-09-25\AR393 P2 ONCM CALB2 PHALL 60X.nd2,AR393,P2,,Riley,1.15
+C599,Y:\From confocal\Dominika\Riley\09-09-25\AR395 P1 ONCM CALB2 PHALL 60X APICAL.nd2,AR395,P1,apex,Riley,1.12
+C600,Y:\From confocal\Dominika\Riley\09-09-25\AR395 P1 ONCM CALB2 PHALL 60X BASAL.nd2,AR395,P1,base,Riley,0.96
+C601,Y:\From confocal\Dominika\Riley\09-09-25\AR395 P1 ONCM CALB2 PHALL 60X MIDDLE.nd2,AR395,P1,middle,Riley,1.21
+C602,Y:\From confocal\Dominika\Riley\09-09-25\AR395 P2 ONCM CALB2 PHALL 60X.nd2,AR395,P2,,Riley,1.41
+C603,Y:\From confocal\Dominika\Riley\09-09-25\AR421 P1 ONCM CALB2 PHALL 60X APICAL.nd2,AR421,P1,apex,Riley,1.28
+C604,Y:\From confocal\Dominika\Riley\09-09-25\AR421 P1 ONCM CALB2 PHALL 60X BASE.nd2,AR421,P1,base,Riley,1.09
+C605,Y:\From confocal\Dominika\Riley\09-09-25\AR421 P1 ONCM CALB2 PHALL 60X MIDDLE.nd2,AR421,P1,middle,Riley,1.13
+C606,Y:\From confocal\Dominika\Riley\09-23-25\AR254 P1 Calb2 Oncm Phall 60x apex.nd2,AR254,P1,apex,Riley,1.42
+C607,Y:\From confocal\Dominika\Riley\09-23-25\AR254 P1 Calb2 Oncm Phall 60x base.nd2,AR254,P1,base,Riley,1.14
+C608,Y:\From confocal\Dominika\Riley\09-23-25\AR254 P1 Calb2 Oncm Phall 60x middle.nd2,AR254,P1,middle,Riley,1.26
+C609,Y:\From confocal\Dominika\Riley\09-23-25\AR254 P4 Calb2 Oncm Phall 60x.nd2,AR254,P4,,Riley,1.48
+C610,Y:\From confocal\Dominika\Riley\09-23-25\AR475 P1 Calb2 Oncm Phall 60x apex.nd2,AR475,P1,apex,Riley,1.08
+C611,Y:\From confocal\Dominika\Riley\09-23-25\AR475 P1 Calb2 Oncm Phall 60x basal.nd2,AR475,P1,base,Riley,1.02
+C612,Y:\From confocal\Dominika\Riley\09-23-25\AR475 P1 Calb2 Oncm Phall 60x middle.nd2,AR475,P1,middle,Riley,1.08
+C613,Y:\From confocal\Dominika\Riley\09-23-25\AR475 P4 Calb2 Oncm Phall 60x.nd2,AR475,P4,,Riley,1.65
+C614,Y:\From confocal\Dominika\Riley\11-14-25\AR229 P1 NF200 CALB2 PHALL 60X APEX (2).nd2,AR229,P1,apex,Riley,0.9
+C615,Y:\From confocal\Dominika\Riley\11-14-25\AR229 P1 NF200 CALB2 PHALL 60X APEX (3).nd2,AR229,P1,apex,Riley,0.71
+C616,Y:\From confocal\Dominika\Riley\11-14-25\AR229 P1 NF200 CALB2 PHALL 60X APEX (4).nd2,AR229,P1,apex,Riley,0.81
+C617,Y:\From confocal\Dominika\Riley\11-14-25\AR229 P1 NF200 CALB2 PHALL 60X APEX.nd2,AR229,P1,apex,Riley,1.45
+C618,Y:\From confocal\Dominika\Riley\11-14-25\AR229 P1 NF200 CALB2 PHALL 60X BASALnd2.nd2,AR229,P1,,Riley,1.42
+C619,Y:\From confocal\Dominika\Riley\11-14-25\AR229 P1 NF200 CALB2 PHALL 60X MIDDLE.nd2,AR229,P1,middle,Riley,1.27
+C620,Y:\From confocal\Dominika\Riley\11-14-25\AR229 P4 NF200 CALB2 PHALL 60X.nd2,AR229,P4,,Riley,1.47
+C621,Y:\From confocal\Dominika\Riley\11-14-25\AR548 P1 NF200 CALB2 PHALL 60X APEX (2).nd2,AR548,P1,apex,Riley,0.98
+C622,Y:\From confocal\Dominika\Riley\11-14-25\AR548 P1 NF200 CALB2 PHALL 60X APEX (3).nd2,AR548,P1,apex,Riley,0.97
+C623,Y:\From confocal\Dominika\Riley\11-14-25\AR548 P1 NF200 CALB2 PHALL 60X APEX (4).nd2,AR548,P1,apex,Riley,1.0
+C624,Y:\From confocal\Dominika\Riley\11-14-25\AR548 P1 NF200 CALB2 PHALL 60X APEX.nd2,AR548,P1,apex,Riley,1.56
+C625,Y:\From confocal\Dominika\Riley\11-14-25\AR548 P1 NF200 CALB2 PHALL 60X MIDDLE BASE.nd2,AR548,P1,middle,Riley,1.37
+C626,Y:\From confocal\Dominika\Riley\11-14-25\AR548 P4 NF200 CALB2 PHALL 60X.nd2,AR548,P4,,Riley,1.67

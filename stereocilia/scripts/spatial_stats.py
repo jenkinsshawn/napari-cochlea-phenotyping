@@ -243,7 +243,13 @@ def symmetry_directions(field, types):
                     rec.update(sym_deg=ang if best[0] >= SYM_MIN_SCORE else np.nan, sym_axis_deg=ang, sym_score=float(best[0]), v_vertex_outward=pol,
                                sym_status="clean V" if best[0] >= SYM_MIN_SCORE else "irregular V")
         rows.append(rec)
-    return pd.DataFrame(rows)
+    if not rows:                                       # a field with no outer hair cells: empty table, numeric columns
+        return pd.DataFrame({"cell": pd.Series(dtype=int), "sym_status": pd.Series(dtype=object),
+                             **{k: pd.Series(dtype=float) for k in ["sym_deg", "sym_axis_deg", "sym_score", "top_contrast",
+                                                                     "above_ratio", "v_vertex_outward"]}})
+    cols_all = ["cell", "sym_deg", "sym_axis_deg", "sym_score", "sym_status", "top_contrast", "above_ratio", "v_vertex_outward"]
+    out = pd.DataFrame(rows)
+    return out.reindex(columns=cols_all + [c for c in out.columns if c not in cols_all])   # every column, even if no cell reached it
 
 
 def bundle_axes(field, b, types):
@@ -345,6 +351,7 @@ def axial_summary(deg):
 
 
 def circ_summary(deg):
+    deg = np.asarray(deg, dtype=float)
     t = np.radians(deg[np.isfinite(deg)]); n = len(t)
     if n < 3:
         return dict(n=n, mean_deg=np.nan, R=np.nan, circ_sd_deg=np.nan, rayleigh_p=np.nan)
@@ -584,6 +591,8 @@ def run_field(field, c=None, draw=True):
     c = load_field(field) if c is None else c.reset_index(drop=True)
     for col in ("notch_deg", "axis_deg", "shape_check"):
         if col not in c: c[col] = np.nan
+    for col in c.columns:          # columns left empty by a merge (e.g. no outer hair cell bundles) come back as object
+        if c[col].dtype == object and c[col].isna().all(): c[col] = c[col].astype(float)
     if len(c) < 10:
         return None, None, None
     nb, hull = neighbor_graph(c)
@@ -595,8 +604,8 @@ def run_field(field, c=None, draw=True):
     c["flag_misoriented"] = c.dev_deg.abs() > MISORIENT_DEG
     c["flag_shape"] = c.shape_check == "doubtful"
     c["flag_no_bundle"] = c.shape_check == "not found"
-    prev_gap = c.groupby("row", group_keys=False).apply(lambda s: s.sort_values("along_um").gap_next.shift(1).fillna(False))
-    c["flag_next_to_gap"] = c.gap_next | prev_gap.reindex(c.index).fillna(False).astype(bool)
+    prev_gap = c.sort_values("along_um").groupby("row").gap_next.shift(1)    # one column even when a field has one row
+    c["flag_next_to_gap"] = c.gap_next.fillna(False).astype(bool) | prev_gap.reindex(c.index).fillna(False).astype(bool)
     c["flag_any"] = c.flag_misoriented | c.flag_shape | c.flag_no_bundle
     E = edges_of(nb); valid = np.ones(len(c), bool)
     rec = dict(field=field, damaged=DAMAGED.get(field, ""), hair_cells=len(c), **{f"cells_{r}": int((c.row == r).sum()) for r in ROWS})

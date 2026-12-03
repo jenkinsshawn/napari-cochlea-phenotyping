@@ -78,13 +78,13 @@ def cutout(vol, x, y, ang, sign, half_um=None):
 
 def run_field(field):
     dst = os.path.join(OUT, field + ".npz")
-    if os.path.exists(dst):
+    if PS.is_current(dst, field):
         return "already done"
     rp = raw_path(field)
     if rp is None:
         return "no image file"
     zf, st = hr._field(field)
-    if "Calb2" not in st or "Phalloidin" not in st:
+    if "hc_body" not in st or "actin" not in st:
         return "no Calb2 and phalloidin"
     F = bt.field_maps_bowl(field)
     if FRAME == "v2":
@@ -100,8 +100,8 @@ def run_field(field):
     arr = PS.read_raw(field)
     offs = np.arange(int(round(LO_UM / DZ)), int(round(HI_UM / DZ)) + 1)
     surf = zf["surface"]
-    ph = flattened(arr[:, st.index("Phalloidin")], surf, offs)
-    pm = flattened(arr[:, st.index("PMCA2")], surf, offs) if "PMCA2" in st else None
+    ph = flattened(arr[:, st.index("actin")], surf, offs)
+    pm = flattened(arr[:, st.index("bundle_marker")], surf, offs) if "bundle_marker" in st else None
     del arr
     # across direction points toward the outer hair cells (positive distance from the Calb2 edge)
     ohc = z[z.row.isin(["OHC1", "OHC2", "OHC3"])][["x", "y"]].values.mean(0) if (z.row.isin(["OHC1", "OHC2", "OHC3"])).any() else None
@@ -139,7 +139,8 @@ def main():
         try:
             msg = run_field(f)
         except Exception as e:
-            msg = f"failed: {e}"
+            import traceback
+            msg = f"failed: {e!r}\n" + "".join("        " + ln for ln in traceback.format_exc().splitlines(True))
         return f, msg, time.time() - t
     with ThreadPoolExecutor(WORKERS) as ex:        # fields are independent; several are read at once
         for i, fut in enumerate(as_completed([ex.submit(one, f) for f in fields]), 1):

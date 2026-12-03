@@ -55,8 +55,8 @@ def first_outer_e(stk):
 
 def field_geom(fl):
     if fl in GEOM: return GEOM[fl]
-    z = np.load(os.path.join(FIELDS, fl + ".npz")); st = [str(s) for s in z["stains"]]
-    ph = z["surface_layers"][st.index("Phalloidin")].astype(float)
+    z = np.load(os.path.join(FIELDS, fl + ".npz")); st = S.roles(z["stains"])
+    ph = z["surface_layers"][st.index("actin")].astype(float)
     if fl not in FMAP: FMAP[fl] = bt.field_maps_bowl(fl)
     pk, stk, co = hcr.outer_rows(fl, FMAP[fl]); e1 = first_outer_e(stk)
     H, Wd = ph.shape; yy, xx = np.mgrid[0:H, 0:Wd]; e, u, ok = co(xx.ravel(), yy.ravel())
@@ -137,7 +137,7 @@ def train():
     LA = []
     for m in SP.mouse.unique():
         b_ = SP[SP.mouse != m].groupby("gp")["crit"].mean().idxmax(); LA.append(SP[(SP.mouse == m) & (SP.gp == b_)].assign(chosen=str(b_)))
-    LA = pd.concat(LA); LA["turn"] = LA.field.str.lower().str.extract(r"(apex|middle|base)")[0]
+    LA = pd.concat(LA); LA["turn"] = LA.field.map(S.turn_of)
     gp_final = eval(Counter(LA.chosen).most_common(1)[0][0])
     tr = (XA.label >= 0) & XA["cov"]; clf_final = HistGradientBoostingClassifier(**CLF).fit(XA.loc[tr, FEATS], XA.loc[tr, "label"])
     return clf_final, FEATS, gp_final, LA
@@ -157,8 +157,8 @@ def study_fields():
     fs = sorted(f[:-4] for f in os.listdir(FIELDS) if f.endswith(".npz"))
     out = []
     for f in fs:
-        z = np.load(os.path.join(FIELDS, f + ".npz")); st = [str(s) for s in z["stains"]]
-        if S.group_of(f) is not None and "Phalloidin" in st and "Calb2" in st: out.append(f)
+        z = np.load(os.path.join(FIELDS, f + ".npz")); st = S.roles(z["stains"])
+        if S.group_of(f) is not None and "actin" in st and "hc_body" in st: out.append(f)
     return out
 
 
