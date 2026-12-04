@@ -1,10 +1,10 @@
-r"""Banner and icon for Harp: the fitted outer hair cell bundle curves (rows 1 and 2) on the phalloidin image of a
+r"""Banner and icon for Harp: the fitted outer hair cell bundle curves (rows 1, 2 and 3) on the phalloidin image of a
 control field, the rows turned to run across.
 
 Each curve is Harp's own V fit (stereocilia\scripts\bundle_trace.fit_bowl on the cell's outline, the fit behind span,
 bend depth and opening angle in ohc_bundles_v2_cells.csv), drawn only for cells whose fit is readable
 (curve_q20 >= 0.55). These curves do not use the bundle detector masks, so masks that close the V into a ring
-cannot show up here. A row 1 or row 2 hair cell without a readable fit counts as a gap. The script looks at every
+cannot show up here. An outer hair cell (any row) without a readable fit counts as a gap. The script looks at every
 control field given and every window along the rows, uses the window with the fewest gaps and the most curves, and
 prints what it chose.
 
@@ -33,7 +33,7 @@ ap.add_argument("--cells", default=os.path.join(RESULTS, "ohc_bundles_v2_cells.c
 ap.add_argument("--fields", default=";".join(CONTROLS), help="fields to choose from, separated by ;")
 a = ap.parse_args()
 RES = os.path.join(os.path.dirname(OUT), "src", "napari_cochlea_phenotyping", "resources")
-COL = {"OHC1": (0.25, 0.95, 0.80), "OHC2": (1.0, 0.80, 0.25)}
+COL = {"OHC1": (0.25, 0.95, 0.80), "OHC2": (1.0, 0.80, 0.25), "OHC3": (1.0, 0.45, 0.85)}
 V = pd.read_csv(a.cells)
 V = V[V.row.isin(list(COL))].copy()
 V["ok"] = (V.status == "fitted") & (V.readable.astype(str) == "True")
@@ -66,11 +66,16 @@ pz = np.load(os.path.join(a.work, "paint_stacks", field + ".npz")); off = pz["of
 top = pz["phal"][sel].astype(np.float32).max(axis=0); lo, hi = np.percentile(top, [1, 99.7]); top = np.clip((top - lo) / (hi - lo), 0, 1) ** 1.6
 rgb = np.repeat(top[..., None], 3, axis=2) * 0.75
 F = bt.field_maps_bowl(field)
+import pipeline_settings as PS                       # outlines used by ohc_bundles_v2.py (split and stand-in parts)
+_ol = os.path.join(PS.WORK, "ohc_bundle_outlines", field + ".npy")
+if os.path.exists(_ol):
+    F["lab"] = np.load(_ol)
 t = V[(V.field == field) & V.ok]
 s = (t[["x", "y"]].to_numpy(float) - c0) @ u
 drawn = 0
 for (_, c), si in zip(t.iterrows(), s):
     if not (s0 - 2 <= si <= s0 + width + 2): continue
+    if not (F["lab"] == int(c.outline)).any(): continue    # outline not in this map (table from an older run)
     fit = bt.fit_bowl(F["I_bowl"], F["lab"], int(c.outline))
     if fit is None: continue
     P = np.round(fit["points"]).astype(int); m = np.zeros(top.shape, bool)
